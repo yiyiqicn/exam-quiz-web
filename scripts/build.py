@@ -9,7 +9,7 @@
     python scripts/build.py --data a.js --out dist/quiz.html --skip-validate
 
 说明:
-    - data 支持 .js（定义 META / SECTIONS / PAPERS / SYLLABUS 四个常量）或 .json（同名键）
+    - data 支持 .js（定义 META / SECTIONS / BANK / SYLLABUS，或旧格式 PAPERS）或 .json（同名键）
     - 打包前调用 scripts/validate.js 校验数据结构（需要 Node.js；--skip-validate 可跳过）
     - 输出为单文件 HTML，无任何外部依赖，双击即可在浏览器中使用
 """
@@ -38,19 +38,24 @@ def json_to_js(path):
     with io.open(path, encoding='utf-8') as f:
         obj = json.load(f)
     if not isinstance(obj, dict):
-        fail('JSON 数据顶层必须是对象，包含 meta / sections / papers / syllabus')
+        fail('JSON 数据顶层必须是对象，包含 meta / sections / bank（或 papers）/ syllabus')
     meta = obj.get('meta') or obj.get('META') or {}
     sections = obj.get('sections') or obj.get('SECTIONS') or []
+    bank = obj.get('bank') if 'bank' in obj else obj.get('BANK')
     papers = obj.get('papers') or obj.get('PAPERS') or []
     syllabus = obj.get('syllabus') or obj.get('SYLLABUS') or []
     dump = lambda v: json.dumps(v, ensure_ascii=False, indent=2)
-    return (
+    out = (
         '/* 由 JSON 题库自动转换生成 */\n'
         'const META = ' + dump(meta) + ';\n\n'
         'const SECTIONS = ' + dump(sections) + ';\n\n'
-        'const PAPERS = ' + dump(papers) + ';\n\n'
-        'const SYLLABUS = ' + dump(syllabus) + ';\n'
     )
+    if bank is not None:
+        out += 'const BANK = ' + dump(bank) + ';\n\n'
+    if papers or bank is None:
+        out += 'const PAPERS = ' + dump(papers) + ';\n\n'
+    out += 'const SYLLABUS = ' + dump(syllabus) + ';\n'
+    return out
 
 
 def run_validate(script, data_path):
@@ -137,9 +142,17 @@ def main():
     size_kb = os.path.getsize(out_path) / 1024
     print('✓ 已生成: ' + out_path + '  (%.1f KB)' % size_kb)
     if stats:
-        print('  试卷 %d 套 · 题目 %d 道 · 满分 %s' % (
-            stats.get('papers', 0), stats.get('questions', 0),
-            ' / '.join('%s %s 分' % (p['name'], p['points']) for p in stats.get('byPaper', []))))
+        if stats.get('bank'):
+            bp = stats.get('blueprint') or {}
+            secs = '、'.join('%s %d 题' % (x['name'], x['count']) for x in stats.get('bySection', []))
+            print('  题库 %d 题（%s）· 模拟考试组卷 %s 题 / %s 分' % (
+                stats.get('questions', 0), secs, bp.get('questions', 0), bp.get('points', 0)))
+        else:
+            bp = stats.get('blueprint') or {}
+            print('  旧格式多套卷 %d 套已合并为题库 · 题目 %d 道 · 模拟考试组卷 %s 题 / %s 分' % (
+                stats.get('papers', 0), stats.get('questions', 0),
+                bp.get('questions', 0), bp.get('points', 0)))
+            print('  模拟考试按题型结构从题库随机抽题，每次生成 1 套新试卷')
     if not report and not args.skip_validate:
         print('  （未获得校验统计：可能未安装 Node.js）')
 

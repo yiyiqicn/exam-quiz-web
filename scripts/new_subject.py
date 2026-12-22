@@ -3,6 +3,12 @@
 """
 换学科脚手架：为新学科生成一份可直接填写的题库数据文件（data.js）。
 
+数据模型（v3）：
+  - SECTIONS 定义题型结构与组卷蓝图（from/to 决定模拟考试每种题型抽多少题、per 为每题分值）
+  - BANK 是大型题库（所有题目平铺，每题有唯一 id 与 type），练习模式自由浏览整个题库
+  - 模拟考试按 SECTIONS 的题型结构从 BANK 随机抽题组卷，生成试卷
+  - --papers 表示题库按题型结构准备几组题：题库总题数 = 套数 × 每卷题数
+
 题型结构优先按文档来定，两种方式任选：
   1) --structure "single:10:2,judge:10:1,term:5:4,short:5:6,essay:2:10"
      直接按“题型:题数:每题分值”描述文档里的题型结构（可加第 4 段指定作答方式）
@@ -156,60 +162,58 @@ def q(obj):
     return json.dumps(obj, ensure_ascii=False)
 
 
-def skeleton_questions(sec, paper_name):
-    out = []
+def skeleton_question(sec, set_label, within, qid):
+    """生成一道占位题；qid 是题库内唯一 id（如 single-01）。"""
     kind = sec.get('kind') or LEGACY_KIND.get(sec['id'], sec['id'])
     per = sec['per']
-    for qid in range(sec['from'], sec['to'] + 1):
-        if kind == 'single':
-            out.append({
-                'id': qid, 'type': sec['id'],
-                'stem': '【待编写】%s 第 %d 题（%s）题干（　）。' % (paper_name, qid, sec['short']),
-                'options': ['选项 A', '选项 B', '选项 C', '选项 D'],
-                'answer': 'A',
-                'knowledge': '【待填写】知识点',
-                'analysis': '【待编写】解析：说明正确项为什么对、干扰项错在哪。',
-                'tip': '【可选】易错提醒'
-            })
-        elif kind == 'multi':
-            out.append({
-                'id': qid, 'type': sec['id'],
-                'stem': '【待编写】%s 第 %d 题（%s）题干（　）。' % (paper_name, qid, sec['short']),
-                'options': ['选项 A', '选项 B', '选项 C', '选项 D', '选项 E'],
-                'answer': ['A', 'B'],
-                'knowledge': '【待填写】知识点',
-                'analysis': '【待编写】解析：逐项说明正误。',
-                'tip': '【可选】易错提醒'
-            })
-        elif kind == 'judge':
-            out.append({
-                'id': qid, 'type': sec['id'],
-                'stem': '【待编写】%s 第 %d 题（%s）陈述句。' % (paper_name, qid, sec['short']),
-                'answer': True,
-                'knowledge': '【待填写】知识点',
-                'analysis': '【待编写】解析：说明判断依据。'
-            })
-        elif kind == 'fill':
-            out.append({
-                'id': qid, 'type': sec['id'],
-                'stem': '【待编写】%s 第 %d 题（%s）题干，第一个空 {{1}}，第二个空 {{2}}。' % (paper_name, qid, sec['short']),
-                'answer': [['答案一'], ['答案二']],
-                'knowledge': '【待填写】知识点',
-                'analysis': '【待编写】解析。'
-            })
-        else:
-            half = num(per / 2)
-            out.append({
-                'id': qid, 'type': sec['id'],
-                'stem': '【待编写】%s 第 %d 题（%s）题干' % (paper_name, qid, sec['short']),
-                'knowledge': '【待填写】知识点',
-                'model': '<p>【待编写】参考答案，分点分段，关键术语加粗。</p>',
-                'rubric': [
-                    {'s': '%s 分' % half, 'p': '【待编写】评分要点 1'},
-                    {'s': '%s 分' % num(per - half), 'p': '【待编写】评分要点 2'}
-                ]
-            })
-    return out
+    stem_prefix = '【待编写】%s 第 %d 题（%s）' % (set_label, within, sec['short'])
+    if kind == 'single':
+        return {
+            'id': qid, 'type': sec['id'],
+            'stem': stem_prefix + '题干（　）。',
+            'options': ['选项 A', '选项 B', '选项 C', '选项 D'],
+            'answer': 'A',
+            'knowledge': '【待填写】知识点',
+            'analysis': '【待编写】解析：说明正确项为什么对、干扰项错在哪。',
+            'tip': '【可选】易错提醒'
+        }
+    if kind == 'multi':
+        return {
+            'id': qid, 'type': sec['id'],
+            'stem': stem_prefix + '题干（　）。',
+            'options': ['选项 A', '选项 B', '选项 C', '选项 D', '选项 E'],
+            'answer': ['A', 'B'],
+            'knowledge': '【待填写】知识点',
+            'analysis': '【待编写】解析：逐项说明正误。',
+            'tip': '【可选】易错提醒'
+        }
+    if kind == 'judge':
+        return {
+            'id': qid, 'type': sec['id'],
+            'stem': stem_prefix + '陈述句。',
+            'answer': True,
+            'knowledge': '【待填写】知识点',
+            'analysis': '【待编写】解析：说明判断依据。'
+        }
+    if kind == 'fill':
+        return {
+            'id': qid, 'type': sec['id'],
+            'stem': stem_prefix + '题干，第一个空 {{1}}，第二个空 {{2}}。',
+            'answer': [['答案一'], ['答案二']],
+            'knowledge': '【待填写】知识点',
+            'analysis': '【待编写】解析。'
+        }
+    half = num(per / 2)
+    return {
+        'id': qid, 'type': sec['id'],
+        'stem': stem_prefix + '题干',
+        'knowledge': '【待填写】知识点',
+        'model': '<p>【待编写】参考答案，分点分段，关键术语加粗。</p>',
+        'rubric': [
+            {'s': '%s 分' % half, 'p': '【待编写】评分要点 1'},
+            {'s': '%s 分' % num(per - half), 'p': '【待编写】评分要点 2'}
+        ]
+    }
 
 
 def main():
@@ -217,13 +221,13 @@ def main():
     ap.add_argument('--title', required=True, help='页面标题，如 "高等数学 · 自测题库"')
     ap.add_argument('--seal', default='题', help='印章字（单字）')
     ap.add_argument('--store-key', default='', help='localStorage 键名（建议每个学科唯一，如 math-quiz）')
-    ap.add_argument('--preset', default='standard-100', help='试卷结构预设（standard-100 / compact-60 / general-100 / 自定义 JSON 路径）')
+    ap.add_argument('--preset', default='standard-100', help='题型结构预设（standard-100 / compact-60 / general-100 / 自定义 JSON 路径）')
     ap.add_argument('--structure', default='', help='按文档题型结构生成，如 "single:10:2,judge:10:1,term:5:4,short:5:6,essay:2:10"（优先于 --preset）')
-    ap.add_argument('--papers', type=int, default=3, help='模拟卷套数（默认 3）')
+    ap.add_argument('--papers', type=int, default=3, help='题库按题型结构准备几组题（默认 3；题库总题数 = 组数 × 每卷题数，模拟考试每次抽 1 组）')
     ap.add_argument('--minutes', type=int, default=120, help='模拟考试限时（分钟）')
     ap.add_argument('--syllabus', default='', help='考点清单文件（Markdown/文本，## 分组，- 条目）')
     ap.add_argument('--subtitle', default='', help='页面副标题（默认自动生成）')
-    ap.add_argument('--paper-prefix', default='模拟卷', help='试卷名前缀（默认“模拟卷”）')
+    ap.add_argument('--paper-prefix', default='模拟卷', help='题组名前缀（用于占位题干的来源标识，默认“模拟卷”）')
     ap.add_argument('--out', required=True, help='输出 data.js 路径')
     ap.add_argument('--force', action='store_true', help='覆盖已存在的输出文件')
     args = ap.parse_args()
@@ -257,8 +261,7 @@ def main():
         base = os.path.splitext(os.path.basename(out_path))[0]
         base = re.sub(r'[^A-Za-z0-9_-]+', '-', base).strip('-_')
         store_key = 'quiz-' + (base or 'subject')
-    subtitle = args.subtitle or ('%d 套%s · 共 %d 题 · 满分 %d 分' % (args.papers, args.paper_prefix, args.papers * total_q, total_pts))
-    paper_note = '%d 套%s · 共 %d 题' % (args.papers, args.paper_prefix, args.papers * total_q)
+    subtitle = args.subtitle or ('题库 %d 题 · 模拟考试组卷 %d 题 / %d 分' % (args.papers * total_q, total_q, total_pts))
 
     syllabus = []
     if args.syllabus:
@@ -269,14 +272,13 @@ def main():
         syllabus = [{'title': '知识板块一', 'items': ['【待编写】考点 1', '【待编写】考点 2']}]
 
     cn = '一二三四五六七八九十'
-    tags = ['基础巩固', '强化提升', '冲刺提分', '综合应用', '查漏补缺', '模拟实战']
-    descs = ['覆盖主要考点，难度贴近常规考试。', '侧重重点与难点，强化知识运用。', '综合性较强，侧重知识串联与易错点。',
-             '侧重计算、判读与综合应用。', '聚焦易混概念，适合考前查漏补缺。', '按正式考试节奏完整演练。']
 
     L = []
     L.append('/* ============================================================')
     L.append(' * %s' % args.title)
     L.append(' * 由 scripts/new_subject.py 生成（题型结构：%s）' % preset_name)
+    L.append(' * 题库 = %d 组 × 每卷 %d 题 = %d 题；模拟考试按 SECTIONS 结构从题库随机抽题组卷（%d 题 / %d 分）' % (
+        args.papers, total_q, args.papers * total_q, total_q, total_pts))
     L.append(' * 把所有【待编写】【待填写】【可选】占位内容替换为真实题目后，运行：')
     L.append(' *   python scripts/build.py --data %s --out dist/quiz.html' % args.out.replace('\\', '/'))
     L.append(' * ============================================================ */')
@@ -285,7 +287,6 @@ def main():
     L.append("  title: %s," % q(args.title))
     L.append("  seal: %s," % q(seal))
     L.append("  subtitle: %s," % q(subtitle))
-    L.append("  paperNote: %s," % q(paper_note))
     L.append("  examMinutes: %d," % args.minutes)
     L.append("  storeKey: %s" % q(store_key))
     L.append('};')
@@ -296,28 +297,21 @@ def main():
         L.append('  ' + q(s) + comma)
     L.append('];')
     L.append('')
-
-    for pi in range(args.papers):
-        name = '%s%s' % (args.paper_prefix, cn[pi] if pi < len(cn) else str(pi + 1))
-        var = 'PAPER%d_QUESTIONS' % (pi + 1)
-        L.append('/* ---------------- %s ---------------- */' % name)
-        L.append('const %s = [' % var)
-        for si, sec in enumerate(sections):
-            L.append('  /* ---- %s ---- */' % sec['name'])
-            qs = skeleton_questions(sec, name)
-            for qi, item in enumerate(qs):
-                last_q = (si == len(sections) - 1 and qi == len(qs) - 1)
-                L.append('  ' + q(item) + ('' if last_q else ','))
-        L.append('];')
-        L.append('')
-
-    L.append('const PAPERS = [')
-    for pi in range(args.papers):
-        name = '%s%s' % (args.paper_prefix, cn[pi] if pi < len(cn) else str(pi + 1))
-        comma = ',' if pi < args.papers - 1 else ''
-        short = '卷' + (cn[pi] if pi < len(cn) else str(pi + 1))
-        L.append('  { id: \'p%d\', name: %s, shortName: %s, tag: %s, desc: %s, questions: PAPER%d_QUESTIONS }%s' % (
-            pi + 1, q(name), q(short), q(tags[pi % len(tags)]), q(descs[pi % len(descs)]), pi + 1, comma))
+    L.append('/* ---------------- 题库（练习模式自由浏览；模拟考试按题型结构抽题组卷） ---------------- */')
+    L.append('const BANK = [')
+    for si, sec in enumerate(sections):
+        count = sec['to'] - sec['from'] + 1
+        total_in_sec = count * args.papers
+        L.append('  /* ---- %s：题库 %d 题（每卷 %d 题 × %d 组），模拟考试每次抽 %d 题 ---- */' % (
+            sec['name'], total_in_sec, count, args.papers, count))
+        for i in range(total_in_sec):
+            set_idx = i // count
+            within = i % count + 1
+            name = '%s%s' % (args.paper_prefix, cn[set_idx] if set_idx < len(cn) else str(set_idx + 1))
+            qid = '%s-%02d' % (sec['id'], i + 1)
+            item = skeleton_question(sec, name, within, qid)
+            last_overall = (si == len(sections) - 1 and i == total_in_sec - 1)
+            L.append('  ' + q(item) + ('' if last_overall else ','))
     L.append('];')
     L.append('')
     L.append('/* 考点速查（依据资料整理） */')
@@ -336,9 +330,9 @@ def main():
         f.write('\n'.join(L))
 
     print('✓ 已生成脚手架: ' + out_path)
-    print('  题型结构: %s | %d 套卷 × %d 题 = %d 题 | 每套满分 %d 分 | 限时 %d 分钟' % (
-        preset_name, args.papers, total_q, args.papers * total_q, total_pts, args.minutes))
-    print('  分节: ' + '；'.join('%s(%s) %d–%d 题 × %s 分' % (s['name'], s['kind'], s['from'], s['to'], s['per']) for s in sections))
+    print('  题型结构: %s | 题库 %d 题（%d 组 × 每卷 %d 题）| 模拟考试组卷 %d 题 / %d 分 | 限时 %d 分钟' % (
+        preset_name, args.papers * total_q, args.papers, total_q, total_q, total_pts, args.minutes))
+    print('  分节（组卷蓝图）: ' + '；'.join('%s(%s) 抽 %d–%d 共 %d 题 × %s 分' % (s['name'], s['kind'], s['from'], s['to'], s['to'] - s['from'] + 1, s['per']) for s in sections))
     print('  存储键: ' + store_key)
     print('  下一步: 填写题目内容（搜索【待编写】）→ python scripts/build.py --data %s --out dist/quiz.html' % args.out.replace('\\', '/'))
 

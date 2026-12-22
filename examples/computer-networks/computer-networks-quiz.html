@@ -121,7 +121,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
 .filter-chips{display:flex;gap:2px;background:var(--paper-3);padding:2px;border-radius:99px;}
 .filter-chips button{border:0;background:transparent;font-size:11.5px;padding:4px 9px;border-radius:99px;color:var(--ink-2);cursor:pointer;font-weight:600;white-space:nowrap;}
 .filter-chips button.is-active{background:#fff;color:var(--ink);box-shadow:0 2px 6px -3px rgba(0,0,0,.25);}
-body.exam-live .filter-chips{display:none;}
+body.exam-live .filter-chips,body.exam-mode .filter-chips{display:none;}
+.pal-empty{font-size:12.5px;color:var(--ink-3);line-height:1.7;padding:8px 2px;}
 .pal-group{margin-bottom:10px;}
 .pal-group:last-child{margin-bottom:0;}
 .pal-label{font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
@@ -148,25 +149,15 @@ body.exam-live .filter-chips{display:none;}
 .tool-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:#FDFBF6;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.15s;white-space:nowrap;}
 .tool-btn:hover{border-color:var(--accent);color:var(--accent);background:#fff;}
 
-/* ---------- Paper bar ---------- */
-.paper-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
-.paper-tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;}
-.paper-tabs::-webkit-scrollbar{display:none;}
-.paper-tab{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(252,250,244,.82);cursor:pointer;font-size:13px;color:var(--ink-2);white-space:nowrap;transition:.16s;}
-.paper-tab:hover{border-color:var(--accent);color:var(--accent);background:#fff;}
-.paper-tab .pt-name{font-weight:700;font-family:var(--serif);letter-spacing:.03em;font-size:13.5px;}
-.paper-tab .pt-tag{font-size:11px;color:var(--ink-3);}
-.paper-tab .pt-count{font-family:var(--num);font-size:11.5px;color:var(--ink-3);background:var(--paper-3);border-radius:99px;padding:1px 7px;}
-.paper-tab .pt-short{display:none;}
-.paper-tab.is-active{background:var(--ink);border-color:var(--ink);color:#FBF8F0;box-shadow:0 8px 16px -12px rgba(34,48,46,.8);}
-.paper-tab.is-active .pt-tag,.paper-tab.is-active .pt-count{color:rgba(251,248,240,.78);}
-.paper-tab.is-active .pt-count{background:rgba(255,255,255,.16);}
-.paper-note{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap;}
-@media (min-width:721px){
-  .paper-bar.many .paper-tabs{flex:1;}
-  .paper-bar.many .paper-tab{flex:1;justify-content:center;padding:6px 8px;gap:5px;}
-  .paper-bar.many .pt-tag,.paper-bar.many .paper-note{display:none;}
-}
+/* ---------- Context bar（练习=题库信息 / 考试=组卷信息） ---------- */
+.ctx-bar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;min-height:38px;}
+.ctx-tag{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--ink);color:#FBF8F0;font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap;}
+.ctx-bar.bank .ctx-tag{background:var(--accent);}
+.ctx-bar.exam .ctx-tag{background:var(--gold);color:#fff;}
+.ctx-bar.exam.done .ctx-tag{background:var(--accent);}
+.ctx-main{font-size:13.5px;color:var(--ink-2);font-weight:600;}
+.ctx-main b{font-family:var(--num);font-size:15px;color:var(--ink);}
+.ctx-note{margin-left:auto;font-size:11.5px;color:var(--ink-3);letter-spacing:.04em;white-space:nowrap;}
 
 /* ---------- Stage ---------- */
 .stage{min-width:0;}
@@ -206,7 +197,7 @@ body.exam-live .filter-chips{display:none;}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:11px 22px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.16s;white-space:nowrap;line-height:1.4;}
 .btn.primary{background:var(--ink);color:#FBF8F0;box-shadow:0 10px 20px -14px rgba(34,48,46,.9);}
 .btn.primary:hover:not(:disabled){background:#1A2725;transform:translateY(-1px);}
-.btn.primary:disabled{opacity:.32;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn.primary:disabled,.btn:disabled{opacity:.32;cursor:not-allowed;transform:none;box-shadow:none;}
 .btn.accent{background:var(--accent);color:#fff;box-shadow:0 10px 20px -14px rgba(31,92,79,.9);}
 .btn.accent:hover:not(:disabled){background:#184C41;transform:translateY(-1px);}
 .btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2);}
@@ -290,6 +281,19 @@ body.exam-live .filter-chips{display:none;}
 .empty-mark{width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,#C6583E,#9C3A26);color:#FBF3E6;font-family:var(--serif);font-size:28px;font-weight:700;display:grid;place-items:center;margin:0 auto 18px;box-shadow:inset 0 0 0 2px rgba(255,248,235,.3);}
 .empty-card h2{font-family:var(--serif);font-size:21px;margin:0 0 8px;letter-spacing:.04em;}
 .empty-card p{font-size:14px;color:var(--ink-3);margin:0 0 20px;line-height:1.7;}
+
+/* ---------- Exam setup（模拟考试组卷界面） ---------- */
+.exam-setup{padding:2px 0;}
+.setup-title{font-family:var(--serif);font-size:22px;line-height:1.5;margin:0 0 10px;letter-spacing:.03em;}
+.setup-lead{font-size:14.5px;line-height:1.85;color:#33423F;margin:0 0 16px;text-align:justify;}
+.setup-lead b{font-family:var(--num);color:var(--ink);font-size:16px;}
+.setup-table{margin:0 0 12px;}
+.setup-table td:nth-child(2),.setup-table td:nth-child(3),.setup-table td:nth-child(4),.setup-table td:nth-child(5){white-space:nowrap;}
+.setup-warn{margin-top:4px;}
+.setup-rules{display:flex;flex-wrap:wrap;gap:7px 10px;margin:14px 0 18px;}
+.setup-rules span{font-size:12.5px;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.5;}
+.setup-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+body.exam-setup-mode .stage-nav{display:none;}
 
 /* ---------- Modal ---------- */
 .modal-root{position:fixed;inset:0;z-index:90;background:rgba(22,32,30,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;overflow-y:auto;}
@@ -388,14 +392,12 @@ body.modal-open{overflow:hidden;}
   .analysis{padding:14px 14px 12px;border-radius:13px;}
   .analysis p,.model-body p{font-size:14.5px;line-height:1.85;}
   .kbd-hint{display:none;}
-  .paper-bar{margin-bottom:10px;}
-  .paper-tabs{width:100%;gap:3px;}
-  .paper-tab{flex:1;justify-content:center;padding:5px 4px;gap:2px;}
-  .paper-tab .pt-name{font-size:12px;letter-spacing:0;}
-  .paper-tab .pt-count{font-size:10px;padding:1px 4px;}
-  .paper-tab .pt-tag,.paper-note{display:none;}
-  .paper-tab .pt-name{display:none;}
-  .paper-tab .pt-name.pt-short{display:inline;}
+  .ctx-bar{gap:6px;margin-bottom:10px;min-height:0;}
+  .ctx-main{font-size:12.5px;}
+  .ctx-main b{font-size:13.5px;}
+  .ctx-note{display:none;}
+  .setup-title{font-size:19px;}
+  .setup-lead{font-size:14px;}
   .stage-nav{gap:8px;}
   .nav-btn{padding:10px 14px;font-size:13px;flex:1;justify-content:center;}
   .btn{padding:10px 18px;font-size:14px;}
@@ -412,10 +414,7 @@ body.modal-open{overflow:hidden;}
   .toast{white-space:normal;max-width:86vw;text-align:center;}
 }
 @media (max-width:380px){
-  .paper-tabs{gap:3px;}
-  .paper-tab{padding:5px 3px;gap:2px;}
-  .paper-tab .pt-name{font-size:11px;}
-  .paper-tab .pt-count{font-size:9px;padding:1px 3px;}
+  .setup-rules span{font-size:11.5px;padding:3px 9px;}
 }
 </style>
 </head>
@@ -439,7 +438,7 @@ body.modal-open{overflow:hidden;}
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#" id="brandHome" aria-label="返回第 1 题">
+    <a class="brand" href="#" id="brandHome" aria-label="回到题库第 1 题">
       <span class="brand-seal" id="brandSeal">题</span>
       <span class="brand-text">
         <strong id="brandTitle">自测题库</strong>
@@ -449,8 +448,8 @@ body.modal-open{overflow:hidden;}
     <button type="button" class="icon-btn mobile-only" id="btnCard" aria-label="打开答题卡" title="答题卡"><svg class="ico"><use href="#i-card"></use></svg></button>
     <div class="topbar-ctrl">
       <div class="mode-switch" role="tablist" aria-label="模式切换">
-        <button type="button" data-mode="practice" class="is-active" role="tab">练习模式</button>
-        <button type="button" data-mode="exam" role="tab">模拟考试</button>
+        <button type="button" data-mode="practice" class="is-active" role="tab" title="练习模式：自由浏览整个题库">练习模式</button>
+        <button type="button" data-mode="exam" role="tab" title="模拟考试：从题库抽题组卷并生成试卷">模拟考试</button>
       </div>
       <div class="timer-chip" id="timerChip" hidden></div>
       <div class="stat-chips" id="statChips"></div>
@@ -508,7 +507,7 @@ body.modal-open{overflow:hidden;}
   <div class="scrim" id="scrim"></div>
 
   <main class="stage">
-    <div class="paper-bar" id="paperBar"></div>
+    <div class="ctx-bar" id="paperBar"></div>
     <div class="exam-banner" id="examBanner" hidden></div>
     <article class="q-card" id="qCard"></article>
     <div class="stage-nav">
@@ -524,286 +523,82 @@ body.modal-open{overflow:hidden;}
 
 <script>
 /* ============================================================
- * 示例题库：计算机网络基础（1 套卷 · 18 题 · 50 分）
- * 演示“题型按文档来定”：本卷按一份含 7 种题型的试卷组织——
- * 单选、多选、判断、名词解释、填空、简答、问答，共 7 个分节。
+ * 示例题库：计算机网络基础（题库 18 题 · 7 种题型 · 组卷 18 题 / 50 分）
+ * 演示“题型按文档来定”与“题库 / 组卷”职责分离：
+ *   SECTIONS 定义 7 种题型与组卷蓝图（每种题型抽几题、每题几分）；
+ *   BANK 是大型题库，练习模式自由浏览整个题库；
+ *   模拟考试按 SECTIONS 结构从题库随机抽题组卷，生成一套新试卷。
  * 字段说明见 references/data-schema.md。
  * ============================================================ */
 
 const META = {
   title: '计算机网络基础 · 自测题库',
   seal: '网',
-  subtitle: '示例题库 · 1 套模拟卷 · 18 题',
-  paperNote: '示例 · 1 套模拟卷 · 18 题',
+  subtitle: '示例题库 · 题库 18 题 · 7 种题型 · 组卷 18 题 / 50 分',
   examMinutes: 30,
   storeKey: 'demo-net-quiz'
 };
 
 const SECTIONS = [
-  { id:'single', name:'单项选择题', short:'单选', kind:'single',     from:1,  to:4,  per:2, points:8,  color:'#1F5C4F', soft:'#E2EEE8',
-    desc:'每题 2 分，共 8 分。每题只有一个正确选项。' },
-  { id:'multi',  name:'多项选择题', short:'多选', kind:'multi',      from:5,  to:7,  per:3, points:9,  color:'#8A5A2B', soft:'#F3E8D5',
-    desc:'每题 3 分，共 9 分。每题有两个或两个以上正确选项，多选、少选、错选均不得分。' },
-  { id:'judge',  name:'判断题',     short:'判断', kind:'judge',      from:8,  to:11, per:2, points:8,  color:'#4A6B3A', soft:'#E6EEDF',
-    desc:'每题 2 分，共 8 分。判断每小题的正误。' },
-  { id:'term',   name:'名词解释',   short:'名解', kind:'subjective', from:12, to:13, per:3, points:6,  color:'#7A3E5B', soft:'#F0E2EA',
-    desc:'每题 3 分，共 6 分。写出定义或要点即可，对照参考答案自评。' },
-  { id:'fill',   name:'填空题',     short:'填空', kind:'fill',       from:14, to:16, per:2, points:6,  color:'#2F5D7C', soft:'#E1EBF2',
-    desc:'每题 2 分，共 6 分。每空 1 分，按标准答案评阅。' },
-  { id:'short',  name:'简答题',     short:'简答', kind:'subjective', from:17, to:17, per:5, points:5,  color:'#9C4A2F', soft:'#F6E4DB',
-    desc:'共 5 分。写出要点即可，对照参考答案自评。' },
-  { id:'essay',  name:'问答题',     short:'问答', kind:'subjective', from:18, to:18, per:8, points:8,  color:'#5B4A7A', soft:'#ECE7F3',
-    desc:'共 8 分。要求论述完整、条理清楚，对照参考答案与评分要点自评。' }
+  {"id":"single","name":"单项选择题","short":"单选","kind":"single","from":1,"to":4,"per":2,"points":8,"color":"#1F5C4F","soft":"#E2EEE8","desc":"每题 2 分，共 8 分。每题只有一个正确选项。"},
+  {"id":"multi","name":"多项选择题","short":"多选","kind":"multi","from":5,"to":7,"per":3,"points":9,"color":"#8A5A2B","soft":"#F3E8D5","desc":"每题 3 分，共 9 分。每题有两个或两个以上正确选项，多选、少选、错选均不得分。"},
+  {"id":"judge","name":"判断题","short":"判断","kind":"judge","from":8,"to":11,"per":2,"points":8,"color":"#4A6B3A","soft":"#E6EEDF","desc":"每题 2 分，共 8 分。判断每小题的正误。"},
+  {"id":"term","name":"名词解释","short":"名解","kind":"subjective","from":12,"to":13,"per":3,"points":6,"color":"#7A3E5B","soft":"#F0E2EA","desc":"每题 3 分，共 6 分。写出定义或要点即可，对照参考答案自评。"},
+  {"id":"fill","name":"填空题","short":"填空","kind":"fill","from":14,"to":16,"per":2,"points":6,"color":"#2F5D7C","soft":"#E1EBF2","desc":"每题 2 分，共 6 分。每空 1 分，按标准答案评阅。"},
+  {"id":"short","name":"简答题","short":"简答","kind":"subjective","from":17,"to":17,"per":5,"points":5,"color":"#9C4A2F","soft":"#F6E4DB","desc":"共 5 分。写出要点即可，对照参考答案自评。"},
+  {"id":"essay","name":"问答题","short":"问答","kind":"subjective","from":18,"to":18,"per":8,"points":8,"color":"#5B4A7A","soft":"#ECE7F3","desc":"共 8 分。要求论述完整、条理清楚，对照参考答案与评分要点自评。"}
 ];
 
-const PAPER1_QUESTIONS = [
-  /* ---------------- 单项选择题 ---------------- */
-  {
-    id: 1, type: 'single',
-    stem: '在 OSI 参考模型中，负责路由选择与分组转发的是（　）。',
-    options: ['物理层', '数据链路层', '网络层', '传输层'],
-    answer: 'C',
-    knowledge: '网络体系结构 · OSI 参考模型',
-    analysis: '网络层（Network Layer）的核心功能是逻辑寻址、路由选择和分组转发，IP 协议就工作在这一层。物理层负责比特流传输；数据链路层负责相邻结点间的帧传输与介质访问控制；传输层负责端到端的进程间通信。',
-    tip: '记住关键词对应关系：比特—物理层，帧—数据链路层，分组/路由—网络层，端到端—传输层。'
-  },
-  {
-    id: 2, type: 'single',
-    stem: '下列关于 TCP 与 UDP 的说法，正确的是（　）。',
-    options: [
-      'TCP 是无连接的，UDP 是面向连接的',
-      'TCP 提供可靠交付，UDP 提供尽最大努力交付',
-      'UDP 具有拥塞控制机制，TCP 没有',
-      'TCP 首部固定为 8 字节，UDP 首部固定为 20 字节'
-    ],
-    answer: 'B',
-    knowledge: '传输层 · TCP 与 UDP',
-    analysis: 'TCP 是面向连接的、可靠的传输协议，通过序号、确认、重传、流量控制和拥塞控制保证可靠性；UDP 是无连接的、尽最大努力交付的协议，开销小、时延低，适合实时音视频和 DNS 查询等场景。TCP 首部固定部分为 20 字节，UDP 首部固定为 8 字节，选项 D 说反了；UDP 没有拥塞控制，选项 C 错误。',
-    tip: '“TCP 可靠但慢、UDP 快但不可靠”，首部长度也是常考点：TCP 20 字节起，UDP 8 字节。'
-  },
-  {
-    id: 3, type: 'single',
-    stem: '在 TCP/IP 网络中，把域名解析为 IP 地址所使用的协议是（　）。',
-    options: ['DHCP', 'DNS', 'ARP', 'ICMP'],
-    answer: 'B',
-    knowledge: '应用层 · 常用协议',
-    analysis: 'DNS（域名系统）负责把便于记忆的域名解析为对应的 IP 地址。DHCP 用于自动分配 IP 地址、子网掩码、默认网关等配置；ARP 用于把 IP 地址解析为 MAC 地址；ICMP 用于传递差错报告和网络诊断信息（如 ping 命令）。',
-    tip: '注意区分 DNS（域名 → IP）与 ARP（IP → MAC），两者方向不同。'
-  },
-  {
-    id: 4, type: 'single',
-    stem: '子网掩码 255.255.255.0 对应的网络前缀长度是（　）。',
-    options: ['/16', '/24', '/26', '/32'],
-    answer: 'B',
-    knowledge: '网络层 · IPv4 子网划分',
-    analysis: '子网掩码 255.255.255.0 的二进制形式为 24 个连续的 1 后接 8 个 0，因此网络前缀长度为 24，即 /24。它表示主机号占 8 位，每个子网可容纳 2^8 − 2 = 254 台主机。',
-    tip: '把每段 255 记作 8 个 1，255.255.255.0 就是 8×3 = 24 位。'
-  },
-
-  /* ---------------- 多项选择题 ---------------- */
-  {
-    id: 5, type: 'multi',
-    stem: '下列协议中，属于应用层协议的有（　）。',
-    options: ['HTTP', 'DNS', 'SMTP', 'FTP', 'TCP'],
-    answer: ['A', 'B', 'C', 'D'],
-    knowledge: '应用层 · 常见协议',
-    analysis: 'HTTP（超文本传输）、DNS（域名解析）、SMTP（电子邮件发送）、FTP（文件传输）都属于应用层协议；TCP 是传输层协议，为应用层提供端到端的可靠传输服务。',
-    tip: '看到 TCP、UDP、IP 就要立刻反应：它们分别属于传输层和网络层，不是应用层协议。'
-  },
-  {
-    id: 6, type: 'multi',
-    stem: '关于交换机与路由器，下列说法正确的有（　）。',
-    options: [
-      '交换机工作在数据链路层，依据 MAC 地址转发帧',
-      '路由器工作在网络层，依据 IP 地址转发分组',
-      '路由器可以隔离广播域',
-      '交换机的每个端口是一个独立的冲突域',
-      '交换机可以隔离广播域'
-    ],
-    answer: ['A', 'B', 'C', 'D'],
-    knowledge: '网络设备 · 交换机与路由器',
-    analysis: '交换机是数据链路层设备，根据 MAC 地址表转发帧，其每个端口构成一个独立的冲突域，但默认情况下所有端口同属一个广播域；路由器是网络层设备，根据路由表转发分组，不转发广播帧，因此可以隔离广播域。E 项错误。',
-    tip: '“交换机隔离冲突域、路由器隔离广播域”是选择题的高频结论。'
-  },
-  {
-    id: 7, type: 'multi',
-    stem: '下列措施中，有助于提升 Web 应用安全性的有（　）。',
-    options: [
-      '使用 HTTPS 加密传输',
-      '对用户输入进行校验，防止 SQL 注入',
-      '用户密码加盐后进行哈希存储',
-      '在 URL 中明文传递会话令牌',
-      '及时更新系统与组件补丁'
-    ],
-    answer: ['A', 'B', 'C', 'E'],
-    knowledge: '应用安全 · 常见防护措施',
-    analysis: 'HTTPS 通过 TLS 加密传输内容，防止窃听与篡改（A）；输入校验与参数化查询可以防止 SQL 注入（B）；加盐哈希使攻击者难以从泄露的数据库中还原明文密码（C）；及时打补丁可修复已知漏洞（E）。把会话令牌放在 URL 中会留在浏览器历史、代理日志和 Referer 头里，容易被窃取，D 错误。',
-    tip: '“令牌放 URL”和“密码明文存储”都是典型的不安全做法。'
-  },
-
-  /* ---------------- 判断题 ---------------- */
-  {
-    id: 8, type: 'judge',
-    stem: 'TCP 提供面向连接的、可靠的数据传输服务，而 UDP 是无连接的、尽最大努力交付的传输协议。',
-    answer: true,
-    knowledge: '传输层 · TCP 与 UDP',
-    analysis: '正确。TCP 通过三次握手建立连接，并利用序号、确认、重传、流量控制和拥塞控制保证可靠交付；UDP 不建立连接，不保证可靠到达，但首部小、时延低。'
-  },
-  {
-    id: 9, type: 'judge',
-    stem: '交换机可以隔离广播域，路由器不能隔离广播域。',
-    answer: false,
-    knowledge: '网络设备 · 交换机与路由器',
-    analysis: '错误。交换机默认所有端口同属一个广播域，只能隔离冲突域；路由器不转发广播帧，可以隔离广播域。题干把二者的作用说反了。'
-  },
-  {
-    id: 10, type: 'judge',
-    stem: 'DNS 既可以使用 UDP 传输，也可以使用 TCP 传输。',
-    answer: true,
-    knowledge: '应用层 · DNS',
-    analysis: '正确。DNS 查询通常使用 UDP 53 端口，报文较长（超过 512 字节）或区域传送（AXFR/IXFR）时使用 TCP 53 端口。'
-  },
-  {
-    id: 11, type: 'judge',
-    stem: '在 IPv4 中，子网掩码 255.255.255.192 对应的网络前缀长度是 /26。',
-    answer: true,
-    knowledge: '网络层 · 子网划分',
-    analysis: '正确。255.255.255.192 的二进制形式为 24 个 1 后接 11000000，即共 26 个连续的 1，因此前缀长度为 /26，每个子网可用主机数为 2^6 − 2 = 62。'
-  },
-
-  /* ---------------- 名词解释 ---------------- */
-  {
-    id: 12, type: 'term',
-    stem: '名词解释：OSI 参考模型。',
-    knowledge: '网络体系结构 · OSI 参考模型',
-    model: `
-      <p><b>OSI 参考模型</b>是国际标准化组织（ISO）提出的开放系统互连参考模型，它将网络通信的功能划分为七个层次：物理层、数据链路层、网络层、传输层、会话层、表示层和应用层。</p>
-      <p>该模型采用分层的思想，每一层利用下一层提供的服务并向上一层提供服务，层与层之间通过接口交互，从而把复杂的网络通信问题分解为若干相对独立、易于实现的子问题，为网络协议的设计和实现提供了统一的参考框架。</p>
-    `,
-    rubric: [
-      { s: '1.5 分', p: '指出是 ISO 提出的开放系统互连参考模型，并正确列出七层名称。' },
-      { s: '1 分', p: '说明分层思想：每层利用下层服务、向上层提供服务。' },
-      { s: '0.5 分', p: '说明其作用：为协议设计与实现提供统一参考框架。' }
-    ]
-  },
-  {
-    id: 13, type: 'term',
-    stem: '名词解释：域名系统（DNS）。',
-    knowledge: '应用层 · DNS',
-    model: `
-      <p><b>DNS（Domain Name System，域名系统）</b>是互联网中把域名解析为 IP 地址的分布式数据库系统，采用层次化的域名空间和分布式管理机制。</p>
-      <p>它通过本地缓存、递归查询和迭代查询等方式，将便于人类记忆的域名（如 www.example.com）转换为计算机通信所需的 IP 地址，是互联网应用层的基础服务之一，默认使用 UDP 53 端口，区域传送等场景使用 TCP 53 端口。</p>
-    `,
-    rubric: [
-      { s: '1.5 分', p: '指出 DNS 是把域名解析为 IP 地址的分布式数据库/系统。' },
-      { s: '1 分', p: '说明层次化域名空间或分布式管理机制。' },
-      { s: '0.5 分', p: '提到递归/迭代查询或默认使用 UDP 53 端口。' }
-    ]
-  },
-
-  /* ---------------- 填空题 ---------------- */
-  {
-    id: 14, type: 'fill',
-    stem: 'OSI 参考模型共分为 {{1}} 层；TCP/IP 体系结构常概括为应用层、传输层、{{2}} 和网络接口层四层。',
-    answer: [['7', '七'], ['网际层', '网络层', 'IP 层', 'IP层']],
-    knowledge: '网络体系结构 · 分层模型',
-    analysis: 'OSI 参考模型自下而上分为物理层、数据链路层、网络层、传输层、会话层、表示层、应用层共 7 层。TCP/IP 四层体系结构为应用层、传输层、网际层（网络层）和网络接口层。',
-    tip: '注意 TCP/IP 的四层叫法：网际层 = 网络层 = IP 层。'
-  },
-  {
-    id: 15, type: 'fill',
-    stem: 'IPv4 中 C 类地址的默认子网掩码是 {{1}}；将其等分为 4 个子网后，子网掩码变为 {{2}}。',
-    answer: [['255.255.255.0'], ['255.255.255.192', '/26']],
-    knowledge: '网络层 · 子网划分',
-    analysis: 'C 类地址默认使用 24 位网络前缀，子网掩码为 255.255.255.0。等分为 4 个子网需要从主机号中借 2 位（2^2 = 4），前缀变为 /26，掩码为 255.255.255.192（最后一段 11000000 = 192），每个子网可用主机数为 2^6 − 2 = 62 台。',
-    tip: '借 n 位可划分 2^n 个子网；掩码最后一段按“连续 1”计算：128、192、224、240、248、252、254。'
-  },
-  {
-    id: 16, type: 'fill',
-    stem: 'HTTP 的默认端口号是 {{1}}，HTTPS 的默认端口号是 {{2}}。',
-    answer: [['80'], ['443']],
-    knowledge: '应用层 · HTTP 与 HTTPS',
-    analysis: 'HTTP 默认使用 TCP 80 端口；HTTPS 是在 HTTP 与 TCP 之间加入 TLS/SSL 加密层，默认使用 TCP 443 端口。',
-    tip: '常见默认端口：HTTP 80、HTTPS 443、DNS 53、SMTP 25、FTP 21（控制）/20（数据）、SSH 22。'
-  },
-
-  /* ---------------- 简答题 ---------------- */
-  {
-    id: 17, type: 'short',
-    stem: '简述 TCP 建立连接的三次握手过程，并说明为什么需要三次握手。',
-    knowledge: '传输层 · TCP 连接管理',
-    model: `
-      <p><b>一、三次握手的过程</b></p>
-      <p><b>① 第一次握手：</b>客户端向服务器发送 SYN 报文段（SYN = 1，seq = x），请求建立连接，并声明自己的初始序号 x，随后进入 SYN-SENT 状态。</p>
-      <p><b>② 第二次握手：</b>服务器收到 SYN 后，向客户端发送 SYN+ACK 报文段（SYN = 1，ACK = 1，seq = y，ack = x + 1），既确认客户端的请求，也声明自己的初始序号 y，服务器进入 SYN-RCVD 状态。</p>
-      <p><b>③ 第三次握手：</b>客户端收到后，向服务器发送 ACK 报文段（ACK = 1，seq = x + 1，ack = y + 1），服务器收到后双方进入 ESTABLISHED 状态，连接建立完成。</p>
-      <p><b>二、为什么需要三次握手</b></p>
-      <p>① <b>确认双方的收发能力：</b>通过三次报文交互，客户端和服务器都能确认自己和对方的发送、接收功能正常。</p>
-      <p>② <b>同步初始序号：</b>双方各自声明初始序号并得到对方确认，为后续可靠传输、按序交付和重传奠定基础。</p>
-      <p>③ <b>防止已失效的连接请求：</b>若客户端某个滞留的旧连接请求报文延迟到达服务器，三次握手可以使服务器不会在未确认客户端意愿的情况下单方面建立连接，避免浪费资源。</p>
-      <div class="flow"><span>客户端 SYN (seq=x)</span><i>→</i><span>服务器 SYN+ACK (seq=y, ack=x+1)</span><i>→</i><span>客户端 ACK (ack=y+1)</span><i>→</i><span>连接建立</span></div>
-    `,
-    rubric: [
-      { s: '2 分', p: '三次握手过程：第一次 SYN（seq=x）、第二次 SYN+ACK（seq=y, ack=x+1）、第三次 ACK（ack=y+1），顺序与标志位正确。' },
-      { s: '1.5 分', p: '同步双方初始序号，为可靠传输奠定基础。' },
-      { s: '0.5 分', p: '确认双方的发送与接收能力均正常。' },
-      { s: '1 分', p: '防止已失效的连接请求报文突然到达而建立无效连接。' }
-    ]
-  },
-
-  /* ---------------- 问答题 ---------------- */
-  {
-    id: 18, type: 'essay',
-    stem: '试述在浏览器地址栏输入网址到页面显示的主要过程，并说明其中涉及的主要协议。',
-    knowledge: '网络综合 · 一次 Web 访问的完整流程',
-    model: `
-      <p><b>一、域名解析</b></p>
-      <p>浏览器首先检查自身缓存、操作系统 hosts 文件与本地 DNS 缓存；若未命中，则向本地 DNS 服务器发起递归查询，按根域名服务器、顶级域名服务器、权威域名服务器的顺序逐级查询，最终获得目标服务器的 IP 地址。此过程使用 <b>DNS 协议</b>（默认 UDP 53 端口）。</p>
-      <p><b>二、建立 TCP 连接</b></p>
-      <p>浏览器与服务器通过<b>三次握手</b>建立 TCP 连接：客户端发送 SYN，服务器回复 SYN+ACK，客户端再发送 ACK。若同一局域网内需要解析网关或目标主机的 MAC 地址，还会使用 <b>ARP 协议</b>。若使用 HTTPS，还需在 TCP 连接之上进行 TLS 握手，协商加密套件与会话密钥。</p>
-      <p><b>三、发送 HTTP 请求</b></p>
-      <p>连接建立后，浏览器构造 HTTP 请求报文（包含请求行、请求头和请求体），如 GET /index.html HTTP/1.1，通过 TCP 发送给服务器。</p>
-      <p><b>四、服务器处理并返回响应</b></p>
-      <p>服务器接收请求后交给 Web 应用处理，可能查询数据库或调用后端服务，随后返回 HTTP 响应报文（状态码、响应头和 HTML 等内容）。数据在网络中由 <b>IP 协议</b>负责寻址与路由，由 <b>TCP 协议</b>保证可靠、按序到达。</p>
-      <p><b>五、浏览器解析与渲染</b></p>
-      <p>浏览器解析 HTML 构建 DOM 树，解析 CSS 构建样式树，合并为渲染树后布局、绘制；遇到图片、脚本、样式等资源时再次发起请求，全部完成后页面呈现给用户。</p>
-      <div class="flow"><span>DNS 解析</span><i>→</i><span>TCP 三次握手</span><i>→</i><span>HTTP 请求</span><i>→</i><span>服务器响应</span><i>→</i><span>浏览器渲染</span></div>
-    `,
-    rubric: [
-      { s: '2 分', p: '域名解析：说明 DNS 查询过程（缓存 → 递归/迭代查询），得到服务器 IP。' },
-      { s: '1.5 分', p: '建立连接：说明 TCP 三次握手，提及 HTTPS 时的 TLS 握手可加分点覆盖。' },
-      { s: '1.5 分', p: '发送请求与接收响应：HTTP 请求报文、服务器处理、HTTP 响应报文。' },
-      { s: '1.5 分', p: '浏览器渲染：DOM 树、样式树、渲染树、布局绘制，以及资源子请求。' },
-      { s: '1.5 分', p: '协议归纳：至少正确指出 DNS、TCP、IP、HTTP（HTTPS）及其作用，条理清楚。' }
-    ]
-  }
-];
-
-const PAPERS = [
-  { id: 'p1', name: '示例卷', shortName: '示例卷', tag: '七种题型', desc: '按一份含单选、多选、判断、名词解释、填空、简答、问答的试卷组织。', questions: PAPER1_QUESTIONS }
+/* ---------------- 题库（BANK）：练习模式自由浏览，模拟考试按题型结构抽题组卷 ---------------- */
+const BANK = [
+  /* ---- 单项选择题：题库 4 题，模拟考试抽 4 题 ---- */
+  {"id":"single-01","type":"single","stem":"在 OSI 参考模型中，负责路由选择与分组转发的是（　）。","options":["物理层","数据链路层","网络层","传输层"],"answer":"C","knowledge":"网络体系结构 · OSI 参考模型","analysis":"网络层（Network Layer）的核心功能是逻辑寻址、路由选择和分组转发，IP 协议就工作在这一层。物理层负责比特流传输；数据链路层负责相邻结点间的帧传输与介质访问控制；传输层负责端到端的进程间通信。","tip":"记住关键词对应关系：比特—物理层，帧—数据链路层，分组/路由—网络层，端到端—传输层。"},
+  {"id":"single-02","type":"single","stem":"下列关于 TCP 与 UDP 的说法，正确的是（　）。","options":["TCP 是无连接的，UDP 是面向连接的","TCP 提供可靠交付，UDP 提供尽最大努力交付","UDP 具有拥塞控制机制，TCP 没有","TCP 首部固定为 8 字节，UDP 首部固定为 20 字节"],"answer":"B","knowledge":"传输层 · TCP 与 UDP","analysis":"TCP 是面向连接的、可靠的传输协议，通过序号、确认、重传、流量控制和拥塞控制保证可靠性；UDP 是无连接的、尽最大努力交付的协议，开销小、时延低，适合实时音视频和 DNS 查询等场景。TCP 首部固定部分为 20 字节，UDP 首部固定为 8 字节，选项 D 说反了；UDP 没有拥塞控制，选项 C 错误。","tip":"“TCP 可靠但慢、UDP 快但不可靠”，首部长度也是常考点：TCP 20 字节起，UDP 8 字节。"},
+  {"id":"single-03","type":"single","stem":"在 TCP/IP 网络中，把域名解析为 IP 地址所使用的协议是（　）。","options":["DHCP","DNS","ARP","ICMP"],"answer":"B","knowledge":"应用层 · 常用协议","analysis":"DNS（域名系统）负责把便于记忆的域名解析为对应的 IP 地址。DHCP 用于自动分配 IP 地址、子网掩码、默认网关等配置；ARP 用于把 IP 地址解析为 MAC 地址；ICMP 用于传递差错报告和网络诊断信息（如 ping 命令）。","tip":"注意区分 DNS（域名 → IP）与 ARP（IP → MAC），两者方向不同。"},
+  {"id":"single-04","type":"single","stem":"子网掩码 255.255.255.0 对应的网络前缀长度是（　）。","options":["/16","/24","/26","/32"],"answer":"B","knowledge":"网络层 · IPv4 子网划分","analysis":"子网掩码 255.255.255.0 的二进制形式为 24 个连续的 1 后接 8 个 0，因此网络前缀长度为 24，即 /24。它表示主机号占 8 位，每个子网可容纳 2^8 − 2 = 254 台主机。","tip":"把每段 255 记作 8 个 1，255.255.255.0 就是 8×3 = 24 位。"},
+  /* ---- 多项选择题：题库 3 题，模拟考试抽 3 题 ---- */
+  {"id":"multi-01","type":"multi","stem":"下列协议中，属于应用层协议的有（　）。","options":["HTTP","DNS","SMTP","FTP","TCP"],"answer":["A","B","C","D"],"knowledge":"应用层 · 常见协议","analysis":"HTTP（超文本传输）、DNS（域名解析）、SMTP（电子邮件发送）、FTP（文件传输）都属于应用层协议；TCP 是传输层协议，为应用层提供端到端的可靠传输服务。","tip":"看到 TCP、UDP、IP 就要立刻反应：它们分别属于传输层和网络层，不是应用层协议。"},
+  {"id":"multi-02","type":"multi","stem":"关于交换机与路由器，下列说法正确的有（　）。","options":["交换机工作在数据链路层，依据 MAC 地址转发帧","路由器工作在网络层，依据 IP 地址转发分组","路由器可以隔离广播域","交换机的每个端口是一个独立的冲突域","交换机可以隔离广播域"],"answer":["A","B","C","D"],"knowledge":"网络设备 · 交换机与路由器","analysis":"交换机是数据链路层设备，根据 MAC 地址表转发帧，其每个端口构成一个独立的冲突域，但默认情况下所有端口同属一个广播域；路由器是网络层设备，根据路由表转发分组，不转发广播帧，因此可以隔离广播域。E 项错误。","tip":"“交换机隔离冲突域、路由器隔离广播域”是选择题的高频结论。"},
+  {"id":"multi-03","type":"multi","stem":"下列措施中，有助于提升 Web 应用安全性的有（　）。","options":["使用 HTTPS 加密传输","对用户输入进行校验，防止 SQL 注入","用户密码加盐后进行哈希存储","在 URL 中明文传递会话令牌","及时更新系统与组件补丁"],"answer":["A","B","C","E"],"knowledge":"应用安全 · 常见防护措施","analysis":"HTTPS 通过 TLS 加密传输内容，防止窃听与篡改（A）；输入校验与参数化查询可以防止 SQL 注入（B）；加盐哈希使攻击者难以从泄露的数据库中还原明文密码（C）；及时打补丁可修复已知漏洞（E）。把会话令牌放在 URL 中会留在浏览器历史、代理日志和 Referer 头里，容易被窃取，D 错误。","tip":"“令牌放 URL”和“密码明文存储”都是典型的不安全做法。"},
+  /* ---- 判断题：题库 4 题，模拟考试抽 4 题 ---- */
+  {"id":"judge-01","type":"judge","stem":"TCP 提供面向连接的、可靠的数据传输服务，而 UDP 是无连接的、尽最大努力交付的传输协议。","answer":true,"knowledge":"传输层 · TCP 与 UDP","analysis":"正确。TCP 通过三次握手建立连接，并利用序号、确认、重传、流量控制和拥塞控制保证可靠交付；UDP 不建立连接，不保证可靠到达，但首部小、时延低。"},
+  {"id":"judge-02","type":"judge","stem":"交换机可以隔离广播域，路由器不能隔离广播域。","answer":false,"knowledge":"网络设备 · 交换机与路由器","analysis":"错误。交换机默认所有端口同属一个广播域，只能隔离冲突域；路由器不转发广播帧，可以隔离广播域。题干把二者的作用说反了。"},
+  {"id":"judge-03","type":"judge","stem":"DNS 既可以使用 UDP 传输，也可以使用 TCP 传输。","answer":true,"knowledge":"应用层 · DNS","analysis":"正确。DNS 查询通常使用 UDP 53 端口，报文较长（超过 512 字节）或区域传送（AXFR/IXFR）时使用 TCP 53 端口。"},
+  {"id":"judge-04","type":"judge","stem":"在 IPv4 中，子网掩码 255.255.255.192 对应的网络前缀长度是 /26。","answer":true,"knowledge":"网络层 · 子网划分","analysis":"正确。255.255.255.192 的二进制形式为 24 个 1 后接 11000000，即共 26 个连续的 1，因此前缀长度为 /26，每个子网可用主机数为 2^6 − 2 = 62。"},
+  /* ---- 名词解释：题库 2 题，模拟考试抽 2 题 ---- */
+  {"id":"term-01","type":"term","stem":"名词解释：OSI 参考模型。","knowledge":"网络体系结构 · OSI 参考模型","model":"\n      <p><b>OSI 参考模型</b>是国际标准化组织（ISO）提出的开放系统互连参考模型，它将网络通信的功能划分为七个层次：物理层、数据链路层、网络层、传输层、会话层、表示层和应用层。</p>\n      <p>该模型采用分层的思想，每一层利用下一层提供的服务并向上一层提供服务，层与层之间通过接口交互，从而把复杂的网络通信问题分解为若干相对独立、易于实现的子问题，为网络协议的设计和实现提供了统一的参考框架。</p>\n    ","rubric":[{"s":"1.5 分","p":"指出是 ISO 提出的开放系统互连参考模型，并正确列出七层名称。"},{"s":"1 分","p":"说明分层思想：每层利用下层服务、向上层提供服务。"},{"s":"0.5 分","p":"说明其作用：为协议设计与实现提供统一参考框架。"}]},
+  {"id":"term-02","type":"term","stem":"名词解释：域名系统（DNS）。","knowledge":"应用层 · DNS","model":"\n      <p><b>DNS（Domain Name System，域名系统）</b>是互联网中把域名解析为 IP 地址的分布式数据库系统，采用层次化的域名空间和分布式管理机制。</p>\n      <p>它通过本地缓存、递归查询和迭代查询等方式，将便于人类记忆的域名（如 www.example.com）转换为计算机通信所需的 IP 地址，是互联网应用层的基础服务之一，默认使用 UDP 53 端口，区域传送等场景使用 TCP 53 端口。</p>\n    ","rubric":[{"s":"1.5 分","p":"指出 DNS 是把域名解析为 IP 地址的分布式数据库/系统。"},{"s":"1 分","p":"说明层次化域名空间或分布式管理机制。"},{"s":"0.5 分","p":"提到递归/迭代查询或默认使用 UDP 53 端口。"}]},
+  /* ---- 填空题：题库 3 题，模拟考试抽 3 题 ---- */
+  {"id":"fill-01","type":"fill","stem":"OSI 参考模型共分为 {{1}} 层；TCP/IP 体系结构常概括为应用层、传输层、{{2}} 和网络接口层四层。","answer":[["7","七"],["网际层","网络层","IP 层","IP层"]],"knowledge":"网络体系结构 · 分层模型","analysis":"OSI 参考模型自下而上分为物理层、数据链路层、网络层、传输层、会话层、表示层、应用层共 7 层。TCP/IP 四层体系结构为应用层、传输层、网际层（网络层）和网络接口层。","tip":"注意 TCP/IP 的四层叫法：网际层 = 网络层 = IP 层。"},
+  {"id":"fill-02","type":"fill","stem":"IPv4 中 C 类地址的默认子网掩码是 {{1}}；将其等分为 4 个子网后，子网掩码变为 {{2}}。","answer":[["255.255.255.0"],["255.255.255.192","/26"]],"knowledge":"网络层 · 子网划分","analysis":"C 类地址默认使用 24 位网络前缀，子网掩码为 255.255.255.0。等分为 4 个子网需要从主机号中借 2 位（2^2 = 4），前缀变为 /26，掩码为 255.255.255.192（最后一段 11000000 = 192），每个子网可用主机数为 2^6 − 2 = 62 台。","tip":"借 n 位可划分 2^n 个子网；掩码最后一段按“连续 1”计算：128、192、224、240、248、252、254。"},
+  {"id":"fill-03","type":"fill","stem":"HTTP 的默认端口号是 {{1}}，HTTPS 的默认端口号是 {{2}}。","answer":[["80"],["443"]],"knowledge":"应用层 · HTTP 与 HTTPS","analysis":"HTTP 默认使用 TCP 80 端口；HTTPS 是在 HTTP 与 TCP 之间加入 TLS/SSL 加密层，默认使用 TCP 443 端口。","tip":"常见默认端口：HTTP 80、HTTPS 443、DNS 53、SMTP 25、FTP 21（控制）/20（数据）、SSH 22。"},
+  /* ---- 简答题：题库 1 题，模拟考试抽 1 题 ---- */
+  {"id":"short-01","type":"short","stem":"简述 TCP 建立连接的三次握手过程，并说明为什么需要三次握手。","knowledge":"传输层 · TCP 连接管理","model":"\n      <p><b>一、三次握手的过程</b></p>\n      <p><b>① 第一次握手：</b>客户端向服务器发送 SYN 报文段（SYN = 1，seq = x），请求建立连接，并声明自己的初始序号 x，随后进入 SYN-SENT 状态。</p>\n      <p><b>② 第二次握手：</b>服务器收到 SYN 后，向客户端发送 SYN+ACK 报文段（SYN = 1，ACK = 1，seq = y，ack = x + 1），既确认客户端的请求，也声明自己的初始序号 y，服务器进入 SYN-RCVD 状态。</p>\n      <p><b>③ 第三次握手：</b>客户端收到后，向服务器发送 ACK 报文段（ACK = 1，seq = x + 1，ack = y + 1），服务器收到后双方进入 ESTABLISHED 状态，连接建立完成。</p>\n      <p><b>二、为什么需要三次握手</b></p>\n      <p>① <b>确认双方的收发能力：</b>通过三次报文交互，客户端和服务器都能确认自己和对方的发送、接收功能正常。</p>\n      <p>② <b>同步初始序号：</b>双方各自声明初始序号并得到对方确认，为后续可靠传输、按序交付和重传奠定基础。</p>\n      <p>③ <b>防止已失效的连接请求：</b>若客户端某个滞留的旧连接请求报文延迟到达服务器，三次握手可以使服务器不会在未确认客户端意愿的情况下单方面建立连接，避免浪费资源。</p>\n      <div class=\"flow\"><span>客户端 SYN (seq=x)</span><i>→</i><span>服务器 SYN+ACK (seq=y, ack=x+1)</span><i>→</i><span>客户端 ACK (ack=y+1)</span><i>→</i><span>连接建立</span></div>\n    ","rubric":[{"s":"2 分","p":"三次握手过程：第一次 SYN（seq=x）、第二次 SYN+ACK（seq=y, ack=x+1）、第三次 ACK（ack=y+1），顺序与标志位正确。"},{"s":"1.5 分","p":"同步双方初始序号，为可靠传输奠定基础。"},{"s":"0.5 分","p":"确认双方的发送与接收能力均正常。"},{"s":"1 分","p":"防止已失效的连接请求报文突然到达而建立无效连接。"}]},
+  /* ---- 问答题：题库 1 题，模拟考试抽 1 题 ---- */
+  {"id":"essay-01","type":"essay","stem":"试述在浏览器地址栏输入网址到页面显示的主要过程，并说明其中涉及的主要协议。","knowledge":"网络综合 · 一次 Web 访问的完整流程","model":"\n      <p><b>一、域名解析</b></p>\n      <p>浏览器首先检查自身缓存、操作系统 hosts 文件与本地 DNS 缓存；若未命中，则向本地 DNS 服务器发起递归查询，按根域名服务器、顶级域名服务器、权威域名服务器的顺序逐级查询，最终获得目标服务器的 IP 地址。此过程使用 <b>DNS 协议</b>（默认 UDP 53 端口）。</p>\n      <p><b>二、建立 TCP 连接</b></p>\n      <p>浏览器与服务器通过<b>三次握手</b>建立 TCP 连接：客户端发送 SYN，服务器回复 SYN+ACK，客户端再发送 ACK。若同一局域网内需要解析网关或目标主机的 MAC 地址，还会使用 <b>ARP 协议</b>。若使用 HTTPS，还需在 TCP 连接之上进行 TLS 握手，协商加密套件与会话密钥。</p>\n      <p><b>三、发送 HTTP 请求</b></p>\n      <p>连接建立后，浏览器构造 HTTP 请求报文（包含请求行、请求头和请求体），如 GET /index.html HTTP/1.1，通过 TCP 发送给服务器。</p>\n      <p><b>四、服务器处理并返回响应</b></p>\n      <p>服务器接收请求后交给 Web 应用处理，可能查询数据库或调用后端服务，随后返回 HTTP 响应报文（状态码、响应头和 HTML 等内容）。数据在网络中由 <b>IP 协议</b>负责寻址与路由，由 <b>TCP 协议</b>保证可靠、按序到达。</p>\n      <p><b>五、浏览器解析与渲染</b></p>\n      <p>浏览器解析 HTML 构建 DOM 树，解析 CSS 构建样式树，合并为渲染树后布局、绘制；遇到图片、脚本、样式等资源时再次发起请求，全部完成后页面呈现给用户。</p>\n      <div class=\"flow\"><span>DNS 解析</span><i>→</i><span>TCP 三次握手</span><i>→</i><span>HTTP 请求</span><i>→</i><span>服务器响应</span><i>→</i><span>浏览器渲染</span></div>\n    ","rubric":[{"s":"2 分","p":"域名解析：说明 DNS 查询过程（缓存 → 递归/迭代查询），得到服务器 IP。"},{"s":"1.5 分","p":"建立连接：说明 TCP 三次握手，提及 HTTPS 时的 TLS 握手可加分点覆盖。"},{"s":"1.5 分","p":"发送请求与接收响应：HTTP 请求报文、服务器处理、HTTP 响应报文。"},{"s":"1.5 分","p":"浏览器渲染：DOM 树、样式树、渲染树、布局绘制，以及资源子请求。"},{"s":"1.5 分","p":"协议归纳：至少正确指出 DNS、TCP、IP、HTTP（HTTPS）及其作用，条理清楚。"}]}
 ];
 
 /* 考点速查 */
 const SYLLABUS = [
-  { title: '网络体系结构', items: [
-    'OSI 七层：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层',
-    'TCP/IP 四层：应用层、传输层、网际层（网络层）、网络接口层',
-    '网络层核心功能：逻辑寻址、路由选择、分组转发',
-    '交换机工作在数据链路层（依据 MAC 地址），路由器工作在网络层（依据 IP 地址）',
-    '交换机隔离冲突域，路由器隔离广播域'
-  ]},
-  { title: '传输层', items: [
-    'TCP：面向连接、可靠、字节流服务，首部固定 20 字节',
-    'UDP：无连接、尽最大努力交付、首部固定 8 字节，无拥塞控制',
-    'TCP 三次握手：SYN → SYN+ACK → ACK，同步初始序号并确认收发能力',
-    'TCP 可靠传输机制：序号、确认、超时重传、流量控制、拥塞控制'
-  ]},
-  { title: '应用层与计算', items: [
-    'DNS：域名 → IP；ARP：IP → MAC；DHCP：自动分配网络配置；ICMP：差错报告与诊断',
-    '默认端口：HTTP 80、HTTPS 443、DNS 53、SMTP 25、FTP 21/20、SSH 22',
-    '子网划分：借 n 位划分 2^n 个子网；C 类默认 /24，等分 4 个子网为 /26（255.255.255.192）',
-    '可用主机数 = 2^主机位数 − 2'
-  ]}
+  { title: "网络体系结构", items: [
+    "OSI 七层：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层",
+    "TCP/IP 四层：应用层、传输层、网际层（网络层）、网络接口层",
+    "网络层核心功能：逻辑寻址、路由选择、分组转发",
+    "交换机工作在数据链路层（依据 MAC 地址），路由器工作在网络层（依据 IP 地址）",
+    "交换机隔离冲突域，路由器隔离广播域"
+  ] },
+  { title: "传输层", items: [
+    "TCP：面向连接、可靠、字节流服务，首部固定 20 字节",
+    "UDP：无连接、尽最大努力交付、首部固定 8 字节，无拥塞控制",
+    "TCP 三次握手：SYN → SYN+ACK → ACK，同步初始序号并确认收发能力",
+    "TCP 可靠传输机制：序号、确认、超时重传、流量控制、拥塞控制"
+  ] },
+  { title: "应用层与计算", items: [
+    "DNS：域名 → IP；ARP：IP → MAC；DHCP：自动分配网络配置；ICMP：差错报告与诊断",
+    "默认端口：HTTP 80、HTTPS 443、DNS 53、SMTP 25、FTP 21/20、SSH 22",
+    "子网划分：借 n 位划分 2^n 个子网；C 类默认 /24，等分 4 个子网为 /26（255.255.255.192）",
+    "可用主机数 = 2^主机位数 − 2"
+  ] }
 ];
 (function(){
 'use strict';
@@ -811,8 +606,9 @@ const SYLLABUS = [
 /* ===================== 基础工具 ===================== */
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
-const STORE_KEY = (typeof META !== 'undefined' && META.storeKey) || 'quiz-state-v1';
-const EXAM_MINUTES = (typeof META !== 'undefined' && META.examMinutes) || 120;
+const META_ = (typeof META !== 'undefined' && META) || {};
+const STORE_KEY = META_.storeKey || 'quiz-state-v1';
+const EXAM_MINUTES = Number(META_.examMinutes) > 0 ? Number(META_.examMinutes) : 120;
 /* 题型名称（分节 id）与作答方式（kind）解耦：文档给什么题型，分节就叫什么 id，kind 决定作答与判分方式 */
 const LEGACY_KIND = { single:'single', multi:'multi', fill:'fill', judge:'judge', short:'subjective', essay:'subjective' };
 const VALID_KINDS = ['single', 'multi', 'judge', 'fill', 'subjective'];
@@ -821,42 +617,9 @@ SECTIONS.forEach(s => {
   /* 兜底：数据未经校验时，未知作答方式按主观题处理，避免整题无法作答 */
   if (!VALID_KINDS.includes(s.kind)) s.kind = 'subjective';
 });
-function sectionOf(q){
-  for (const s of SECTIONS) if (q.id >= s.from && q.id <= s.to) return s;
-  return SECTIONS[0];
-}
-const PAPER_IDS = PAPERS.map(p => p.id);
-const PAPER_MAPS = {};
-PAPERS.forEach(p => {
-  p.questions.forEach(q => {
-    const s = sectionOf(q);
-    q.points = s.per; q.sec = s.id; q.secKind = s.kind;
-    if (s.kind === 'judge') {
-      q.judge = true;
-      q.options = ['正确', '错误'];
-      const ans = q.answer;
-      q.answer = (ans === true || ans === 'T' || ans === 't' || ans === 'A' || ans === '√' || ans === '对' || ans === '正确') ? 'A' : 'B';
-      q.type = 'single';
-    } else if (s.kind === 'subjective') {
-      q.type = 'short';
-    } else {
-      q.type = s.kind;
-    }
-  });
-  PAPER_MAPS[p.id] = new Map(p.questions.map(q => [q.id, q]));
-});
-let ACTIVE_PAPER = PAPERS[0];
-let CUR_QS = ACTIVE_PAPER.questions;
-let QMAP = PAPER_MAPS[ACTIVE_PAPER.id];
-let ALL_IDS = CUR_QS.map(q => q.id);
-function setActivePaper(id){
-  ACTIVE_PAPER = PAPERS.find(p => p.id === id) || PAPERS[0];
-  CUR_QS = ACTIVE_PAPER.questions;
-  QMAP = PAPER_MAPS[ACTIVE_PAPER.id];
-  ALL_IDS = CUR_QS.map(q => q.id);
-}
-function totalPoints(){ return CUR_QS.reduce((a, q) => a + q.points, 0); }
-function objPoints(){ return CUR_QS.filter(q => q.secKind !== 'subjective').reduce((a, q) => a + q.points, 0); }
+const SEC_BY_ID = {};
+const SEC_ORDER = {};
+SECTIONS.forEach((s, i) => { SEC_BY_ID[s.id] = s; SEC_ORDER[s.id] = i; });
 
 function icon(name, cls){
   return `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
@@ -894,50 +657,249 @@ function sameSet(a, b){
   const B = Array.from(new Set(b || [])).sort();
   return A.length === B.length && A.every((v, i) => v === B[i]);
 }
-
-/* ===================== 状态 ===================== */
-function defaultExam(){
-  return { answers: {}, current: 1, startedAt: null, deadline: null, submitted: false, submittedAt: null };
+function shuffle(arr){
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
 }
-function defaultPaperState(){
-  return { practice: { answers: {}, current: 1 }, exam: defaultExam() };
+
+/* ===================== 题库 =====================
+ * 题库来源：
+ *   1) BANK（新格式）：所有题目平铺在一个数组里，每题带唯一 id 与 type（= 题型 id）；
+ *   2) 旧格式 PAPERS：多套卷平铺合并成题库，题库 id = "<卷 id>-<题号>"（兼容已有数据与旧进度）。
+ * 练习模式直接面向整个题库；模拟考试按 SECTIONS 的题型结构从题库抽题组卷。
+ */
+const BANK_QS = [];
+const BANK_MAP = new Map();
+const SEC_QS = {};
+let BANK_IDS = [];
+SECTIONS.forEach(s => { SEC_QS[s.id] = []; });
+
+function legacySecOf(q){
+  for (const s of SECTIONS) if (q.id >= s.from && q.id <= s.to) return s;
+  return null;
+}
+function normalizeQuestion(raw, sec, qid, src){
+  const q = Object.assign({}, raw);
+  q.qid = String(qid);
+  q.sec = sec.id;
+  q.secKind = sec.kind;
+  q.points = Number(sec.per);
+  q.src = src || '';
+  if (sec.kind === 'judge') {
+    q.judge = true;
+    q.options = ['正确', '错误'];
+    const ans = raw.answer;
+    q.answer = (ans === true || ans === 'T' || ans === 't' || ans === 'A' || ans === '√' || ans === '对' || ans === '正确') ? 'A' : 'B';
+    q.type = 'single';
+  } else if (sec.kind === 'subjective') {
+    q.type = 'short';
+  } else {
+    q.type = sec.kind;
+  }
+  return q;
+}
+(function buildBank(){
+  const raw = [];
+  if (typeof BANK !== 'undefined' && Array.isArray(BANK) && BANK.length) {
+    BANK.forEach((q, i) => {
+      if (!q || typeof q !== 'object') return;
+      const sec = SEC_BY_ID[q.type] || SEC_BY_ID[q.sec];
+      if (!sec) return;
+      const qid = q.id != null && String(q.id).trim() !== '' ? String(q.id) : 'b' + (i + 1);
+      raw.push({ q, sec, qid, src: typeof q.source === 'string' ? q.source : '' });
+    });
+  } else {
+    const papers = (typeof PAPERS !== 'undefined' && Array.isArray(PAPERS)) ? PAPERS : [];
+    papers.forEach(p => {
+      (p && Array.isArray(p.questions) ? p.questions : []).forEach(q => {
+        if (!q || typeof q !== 'object') return;
+        const sec = legacySecOf(q);
+        if (!sec) return;
+        raw.push({ q, sec, qid: String(p.id) + '-' + q.id, src: p.name || p.id, srcPaper: String(p.id), srcNo: Number(q.id) });
+      });
+    });
+  }
+  /* 按题型分组排列：同一题型的题目在题库中连续，练习模式按题型浏览更自然 */
+  raw.sort((a, b) => SEC_ORDER[a.sec.id] - SEC_ORDER[b.sec.id]);
+  raw.forEach(({ q, sec, qid, src, srcPaper, srcNo }) => {
+    const nq = normalizeQuestion(q, sec, qid, src);
+    if (srcPaper) { nq.srcPaper = srcPaper; nq.srcNo = srcNo; }
+    if (BANK_MAP.has(nq.qid)) return; /* 重复 id 只保留先出现的（校验器会拦截） */
+    BANK_QS.push(nq);
+    BANK_MAP.set(nq.qid, nq);
+    SEC_QS[sec.id].push(nq);
+  });
+  SECTIONS.forEach(sec => {
+    const list = SEC_QS[sec.id];
+    list.forEach((q, i) => { q.secIndex = i + 1; q.secCount = list.length; });
+  });
+  BANK_QS.forEach((q, i) => { q.bankIndex = i + 1; });
+  BANK_IDS = BANK_QS.map(q => q.qid);
+})();
+
+/* 组卷蓝图：每种题型抽多少题、每题多少分，全部来自 SECTIONS */
+function blueprint(){
+  return SECTIONS.map(sec => {
+    const count = sec.to - sec.from + 1;
+    const available = (SEC_QS[sec.id] || []).length;
+    return {
+      sec: sec.id, name: sec.name, short: sec.short, kind: sec.kind,
+      count, per: Number(sec.per), points: count * Number(sec.per),
+      available, enough: available >= count, from: sec.from, to: sec.to
+    };
+  });
+}
+function blueprintTotals(){
+  const bp = blueprint();
+  return {
+    bp,
+    count: bp.reduce((a, x) => a + x.count, 0),
+    points: bp.reduce((a, x) => a + x.points, 0),
+    enough: bp.every(x => x.enough)
+  };
+}
+
+/* ===================== 状态（练习与考试完全隔离） ===================== */
+function defaultPractice(){
+  return { answers: {}, current: BANK_IDS[0] || null, filter: 'all' };
+}
+function defaultExam(){
+  return { paper: null, answers: {}, current: null, startedAt: null, deadline: null, submitted: false, submittedAt: null };
 }
 function defaultState(){
-  const papers = {};
-  PAPERS.forEach(p => { papers[p.id] = defaultPaperState(); });
-  return { version: 2, currentPaper: PAPERS[0].id, mode: 'practice', filter: 'all', papers };
+  return { version: 3, mode: 'practice', practice: defaultPractice(), exam: defaultExam() };
 }
 let state = defaultState();
+
+function sanitizeAnswer(a){
+  if (!a || typeof a !== 'object') return null;
+  return {
+    value: a.value === undefined ? null : a.value,
+    submitted: !!a.submitted,
+    correct: a.correct === undefined ? null : a.correct,
+    score: Number(a.score) || 0,
+    grade: a.grade || null,
+    blankOk: Array.isArray(a.blankOk) ? a.blankOk : null
+  };
+}
+function sanitizePaper(p){
+  if (!p || typeof p !== 'object' || !Array.isArray(p.items) || !p.items.length) return null;
+  const seen = new Set();
+  const items = [];
+  for (const it of p.items) {
+    if (!it || typeof it !== 'object') return null;
+    const q = BANK_MAP.get(String(it.qid));
+    if (!q || seen.has(q.qid)) return null;
+    seen.add(q.qid);
+    items.push({ no: Number(it.no) || items.length + 1, qid: q.qid, sec: q.sec, points: Number(it.points) > 0 ? Number(it.points) : q.points });
+  }
+  items.sort((a, b) => a.no - b.no);
+  items.forEach((it, i) => { it.no = i + 1; });
+  return {
+    id: String(p.id || ('e' + (Number(p.createdAt) || Date.now()))),
+    createdAt: Number(p.createdAt) || Date.now(),
+    minutes: Number(p.minutes) > 0 ? Number(p.minutes) : EXAM_MINUTES,
+    items,
+    totalPoints: items.reduce((a, it) => a + it.points, 0)
+  };
+}
 
 function loadState(){
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return;
     const obj = JSON.parse(raw);
-    if (!obj) return;
-    if (obj.version === 1) {
+    if (!obj || typeof obj !== 'object') return;
+
+    if (obj.version === 3) {
       const d = defaultState();
-      d.papers.p1 = { practice: Object.assign({ answers: {}, current: 1 }, obj.practice || {}), exam: Object.assign(defaultExam(), obj.exam || {}) };
       d.mode = obj.mode === 'exam' ? 'exam' : 'practice';
-      d.filter = ['all', 'wrong', 'unanswered'].includes(obj.filter) ? obj.filter : 'all';
+      const pr = obj.practice && typeof obj.practice === 'object' ? obj.practice : {};
+      d.practice.filter = ['all', 'wrong', 'unanswered'].includes(pr.filter) ? pr.filter : 'all';
+      if (pr.answers && typeof pr.answers === 'object') {
+        Object.keys(pr.answers).forEach(k => {
+          const a = sanitizeAnswer(pr.answers[k]);
+          if (a) d.practice.answers[String(k)] = a;
+        });
+      }
+      d.practice.current = pr.current != null && BANK_MAP.has(String(pr.current)) ? String(pr.current) : (BANK_IDS[0] || null);
+      const ex = obj.exam && typeof obj.exam === 'object' ? obj.exam : {};
+      const paper = sanitizePaper(ex.paper);
+      if (paper) {
+        d.exam.paper = paper;
+        d.exam.startedAt = Number(ex.startedAt) || null;
+        d.exam.deadline = Number(ex.deadline) || null;
+        d.exam.submitted = !!ex.submitted;
+        d.exam.submittedAt = Number(ex.submittedAt) || null;
+        if (ex.answers && typeof ex.answers === 'object') {
+          Object.keys(ex.answers).forEach(k => {
+            if (!paper.items.some(it => it.qid === String(k))) return;
+            const a = sanitizeAnswer(ex.answers[k]);
+            if (a) d.exam.answers[String(k)] = a;
+          });
+        }
+        d.exam.current = ex.current != null && paper.items.some(it => it.qid === String(ex.current)) ? String(ex.current) : paper.items[0].qid;
+      }
+      state = d;
+      return;
+    }
+
+    if (obj.version === 2 || obj.version === 1) {
+      /* 旧版状态迁移：练习作答合并进题库；当前试卷的考试记录转为一份已生成的试卷快照 */
+      const v2 = obj.version === 1
+        ? { currentPaper: 'p1', mode: obj.mode, filter: obj.filter, papers: { p1: { practice: obj.practice || {}, exam: obj.exam || {} } } }
+        : obj;
+      const d = defaultState();
+      d.mode = v2.mode === 'exam' ? 'exam' : 'practice';
+      d.practice.filter = ['all', 'wrong', 'unanswered'].includes(v2.filter) ? v2.filter : 'all';
+      const oldPapers = v2.papers && typeof v2.papers === 'object' ? v2.papers : {};
+      Object.keys(oldPapers).forEach(pid => {
+        const ps = oldPapers[pid];
+        if (!ps || typeof ps !== 'object') return;
+        const pAns = ps.practice && ps.practice.answers && typeof ps.practice.answers === 'object' ? ps.practice.answers : {};
+        Object.keys(pAns).forEach(oid => {
+          const qid = pid + '-' + oid;
+          if (!BANK_MAP.has(qid)) return;
+          const a = sanitizeAnswer(pAns[oid]);
+          if (a) d.practice.answers[qid] = a;
+        });
+      });
+      const cp = String(v2.currentPaper || '');
+      const oldCp = oldPapers[cp] && typeof oldPapers[cp] === 'object' ? oldPapers[cp] : {};
+      const oldCur = oldCp.practice && oldCp.practice.current != null ? cp + '-' + oldCp.practice.current : null;
+      d.practice.current = oldCur && BANK_MAP.has(oldCur)
+        ? oldCur
+        : (BANK_IDS.find(id => d.practice.answers[id] && !d.practice.answers[id].submitted) || BANK_IDS[0] || null);
+      const oldExam = oldCp.exam;
+      if (oldExam && typeof oldExam === 'object' && oldExam.startedAt) {
+        const paperQs = BANK_QS.filter(q => q.srcPaper === cp).sort((a, b) => a.srcNo - b.srcNo);
+        if (paperQs.length) {
+          const items = paperQs.map((q, i) => ({ no: i + 1, qid: q.qid, sec: q.sec, points: q.points }));
+          const paper = { id: 'legacy-' + cp, createdAt: Number(oldExam.startedAt) || Date.now(), minutes: EXAM_MINUTES, items, totalPoints: items.reduce((a, it) => a + it.points, 0) };
+          d.exam.paper = paper;
+          d.exam.startedAt = Number(oldExam.startedAt) || null;
+          d.exam.deadline = Number(oldExam.deadline) || null;
+          d.exam.submitted = !!oldExam.submitted;
+          d.exam.submittedAt = Number(oldExam.submittedAt) || null;
+          if (oldExam.answers && typeof oldExam.answers === 'object') {
+            Object.keys(oldExam.answers).forEach(oid => {
+              const qid = cp + '-' + oid;
+              if (!paper.items.some(it => it.qid === qid)) return;
+              const a = sanitizeAnswer(oldExam.answers[oid]);
+              if (a) d.exam.answers[qid] = a;
+            });
+          }
+          const oc = oldExam.current != null ? cp + '-' + oldExam.current : null;
+          d.exam.current = oc && paper.items.some(it => it.qid === oc) ? oc : paper.items[0].qid;
+        }
+      }
       state = d;
       save();
       return;
     }
-    if (obj.version !== 2) return;
-    state = Object.assign(defaultState(), obj);
-    PAPERS.forEach(p => {
-      const src = (obj.papers && obj.papers[p.id]) || {};
-      const ps = { practice: Object.assign({ answers: {}, current: 1 }, src.practice || {}), exam: Object.assign(defaultExam(), src.exam || {}) };
-      if (!ps.practice.answers || typeof ps.practice.answers !== 'object') ps.practice.answers = {};
-      if (!ps.exam.answers || typeof ps.exam.answers !== 'object') ps.exam.answers = {};
-      if (!PAPER_MAPS[p.id].has(ps.practice.current)) ps.practice.current = 1;
-      if (!PAPER_MAPS[p.id].has(ps.exam.current)) ps.exam.current = 1;
-      state.papers[p.id] = ps;
-    });
-    if (!PAPER_IDS.includes(state.currentPaper)) state.currentPaper = PAPERS[0].id;
-    if (state.mode !== 'exam') state.mode = 'practice';
-    if (!['all', 'wrong', 'unanswered'].includes(state.filter)) state.filter = 'all';
   } catch (e) { state = defaultState(); }
 }
 function save(){
@@ -945,10 +907,29 @@ function save(){
 }
 
 /* ===================== 作答存取 ===================== */
-function getPaperState(){ return state.papers[state.currentPaper]; }
-function getStore(){ return getPaperState()[state.mode]; }
-function isExamActive(){ return state.mode === 'exam' && !getPaperState().exam.submitted; }
-function currentQ(){ const id = getStore().current; return id ? QMAP.get(id) : null; }
+function getStore(){ return state.mode === 'exam' ? state.exam : state.practice; }
+function isExamActive(){ return state.mode === 'exam' && !!state.exam.paper && !state.exam.submitted; }
+function currentQ(){
+  const store = getStore();
+  const id = store.current;
+  if (id == null) return null;
+  if (state.mode === 'exam') {
+    const p = state.exam.paper;
+    if (!p || !p.items.some(it => it.qid === id)) return null;
+  }
+  return BANK_MAP.get(id) || null;
+}
+function getExamItem(qid){
+  const p = state.exam.paper;
+  if (!p) return null;
+  for (const it of p.items) if (it.qid === qid) return it;
+  return null;
+}
+function examItemsOfSec(secId){
+  const p = state.exam.paper;
+  if (!p) return [];
+  return p.items.filter(it => it.sec === secId);
+}
 function getAnswer(id){ return getStore().answers[id] || null; }
 function ensureAnswer(id){
   const store = getStore();
@@ -966,7 +947,7 @@ function hasValue(q, a){
 }
 function isDone(q, a){
   if (!a) return false;
-  if (state.mode === 'exam' && !getPaperState().exam.submitted) return hasValue(q, a);
+  if (isExamActive()) return hasValue(q, a);
   return !!a.submitted;
 }
 function isWrong(q, a){
@@ -1006,11 +987,42 @@ function evaluateObjective(q, a){
 
 function computeStats(){
   const store = getStore();
-  const res = { answered: 0, objAns: 0, objCor: 0, score: 0, wrong: 0, partial: 0, pending: 0, bySec: {}, examActive: isExamActive() };
-  SECTIONS.forEach(s => { res.bySec[s.id] = { answered: 0, correct: 0, score: 0, total: s.to - s.from + 1, points: s.points }; });
-  CUR_QS.forEach(q => {
-    const a = store.answers[q.id];
-    const b = res.bySec[q.sec];
+  const examMode = state.mode === 'exam';
+  const paper = state.exam.paper;
+  const res = {
+    answered: 0, objAns: 0, objCor: 0, score: 0, wrong: 0, partial: 0, pending: 0,
+    total: 0, maxScore: 0, bySec: {}, accuracy: null,
+    examActive: isExamActive(), examSubmitted: examMode && !!paper && state.exam.submitted,
+    hasPaper: !!paper, mode: state.mode
+  };
+  SECTIONS.forEach(s => {
+    res.bySec[s.id] = { answered: 0, correct: 0, score: 0, total: 0, points: 0, available: (SEC_QS[s.id] || []).length };
+  });
+  if (examMode && !paper) {
+    /* 尚未组卷：按蓝图展示每种题型的计划题量与分值 */
+    SECTIONS.forEach(s => {
+      const need = s.to - s.from + 1, pts = need * Number(s.per);
+      res.bySec[s.id].total = need;
+      res.bySec[s.id].points = pts;
+      res.total += need;
+      res.maxScore += pts;
+    });
+    res.blueprintOnly = true;
+    return res;
+  }
+  const list = [];
+  if (examMode) {
+    paper.items.forEach(it => {
+      const q = BANK_MAP.get(it.qid);
+      if (q) list.push({ q, points: it.points, sec: it.sec });
+    });
+  } else {
+    BANK_QS.forEach(q => list.push({ q, points: q.points, sec: q.sec }));
+  }
+  list.forEach(({ q, points, sec }) => {
+    const b = res.bySec[sec] || (res.bySec[sec] = { answered: 0, correct: 0, score: 0, total: 0, points: 0, available: 0 });
+    b.total++; b.points += points; res.total++; res.maxScore += points;
+    const a = store.answers[q.qid];
     if (isDone(q, a)) { res.answered++; b.answered++; }
     if (a && a.submitted) {
       const sc = Number(a.score) || 0;
@@ -1033,12 +1045,14 @@ function computeStats(){
 }
 
 function getVisibleIds(){
-  const store = getStore();
-  if (isExamActive() || state.filter === 'all') return ALL_IDS.slice();
-  if (state.filter === 'wrong') {
-    return ALL_IDS.filter(id => needsReview(QMAP.get(id), store.answers[id]));
+  if (state.mode === 'exam') {
+    const p = state.exam.paper;
+    return p ? p.items.map(it => it.qid) : [];
   }
-  return ALL_IDS.filter(id => !isDone(QMAP.get(id), store.answers[id]));
+  const store = state.practice;
+  if (store.filter === 'wrong') return BANK_IDS.filter(id => needsReview(BANK_MAP.get(id), store.answers[id]));
+  if (store.filter === 'unanswered') return BANK_IDS.filter(id => !isDone(BANK_MAP.get(id), store.answers[id]));
+  return BANK_IDS.slice();
 }
 
 /* ===================== 渲染：顶部 ===================== */
@@ -1049,9 +1063,19 @@ function renderTop(){
     b.classList.toggle('is-active', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  let html = `<span class="chip"><i>已答</i><b>${s.answered}/${CUR_QS.length}</b></span>`;
-  if (!s.examActive) {
-    html += `<span class="chip"><i>得分</i><b>${fmt(s.score)}</b></span>`;
+  let html = '';
+  if (state.mode === 'practice') {
+    html += `<span class="chip"><i>已练</i><b>${s.answered}/${s.total}</b></span>`;
+    html += `<span class="chip"><i>正确率</i><b>${s.accuracy == null ? '—' : s.accuracy + '%'}</b></span>`;
+    html += `<span class="chip"><i>待巩固</i><b>${s.wrong + s.partial}</b></span>`;
+  } else if (!state.exam.paper) {
+    const bt = blueprintTotals();
+    html += `<span class="chip"><i>题库</i><b>${BANK_QS.length}</b></span>`;
+    html += `<span class="chip"><i>本卷</i><b>${bt.count} 题 / ${fmt(bt.points)} 分</b></span>`;
+  } else if (isExamActive()) {
+    html += `<span class="chip"><i>已答</i><b>${s.answered}/${s.total}</b></span>`;
+  } else {
+    html += `<span class="chip"><i>得分</i><b>${fmt(s.score)}/${fmt(s.maxScore)}</b></span>`;
     html += `<span class="chip"><i>正确率</i><b>${s.accuracy == null ? '—' : s.accuracy + '%'}</b></span>`;
   }
   el.statChips.innerHTML = html;
@@ -1061,26 +1085,57 @@ function renderTop(){
 function renderSidebar(){
   const s = computeStats();
   const store = getStore();
+  const examMode = state.mode === 'exam';
+  const paper = state.exam.paper;
   const examActive = s.examActive;
-  const examSubmitted = state.mode === 'exam' && getPaperState().exam.submitted;
+  const examSubmitted = examMode && !!paper && state.exam.submitted;
   const C = 2 * Math.PI * 34;
-  const ratio = examActive ? s.answered / CUR_QS.length : Math.min(1, s.score / totalPoints());
-  el.ringBar.style.strokeDashoffset = String(C * (1 - Math.max(0, Math.min(1, ratio))));
-  el.ringScore.textContent = examActive ? String(s.answered) : fmt(s.score);
-  el.ringSub.textContent = examActive ? `已答 / ${CUR_QS.length}` : `得分 / ${totalPoints()}`;
-  el.pKicker.textContent = `${ACTIVE_PAPER.name} · ${examActive ? '考试进度' : (examSubmitted ? '考试得分' : '答题进度')}`;
-  el.pSub.textContent = `已答 ${s.answered} / ${CUR_QS.length}`;
-  el.pBar.style.width = (s.answered / CUR_QS.length * 100) + '%';
 
-  let meta;
-  if (examActive) meta = '交卷前不显示正误与解析';
-  else if (s.answered === 0) meta = '尚未开始作答';
-  else {
+  let ratio = 0, ringMain = '0', ringSub = '', kicker = '', sub = '', barPct = 0, meta = '';
+  if (examMode && !paper) {
+    const bt = blueprintTotals();
+    ratio = 0; ringMain = '—'; ringSub = '等待组卷';
+    kicker = '模拟考试 · 等待组卷';
+    sub = `本卷 ${bt.count} 题 · ${fmt(bt.points)} 分`;
+    barPct = 0;
+    meta = `题库共 ${BANK_QS.length} 题，点击“开始组卷并考试”抽题生成试卷`;
+  } else if (examActive) {
+    ratio = s.total ? s.answered / s.total : 0;
+    ringMain = String(s.answered); ringSub = `已答 / ${s.total}`;
+    kicker = '模拟考试 · 考试进度';
+    sub = `已答 ${s.answered} / ${s.total} 题`;
+    barPct = s.total ? s.answered / s.total * 100 : 0;
+    meta = '交卷前不显示正误与解析';
+  } else if (examSubmitted) {
+    ratio = s.maxScore ? s.score / s.maxScore : 0;
+    ringMain = fmt(s.score); ringSub = `得分 / ${fmt(s.maxScore)}`;
+    kicker = '模拟考试 · 考试得分';
+    sub = `已答 ${s.answered} / ${s.total} 题`;
+    barPct = s.total ? s.answered / s.total * 100 : 0;
     meta = `客观题正确率 ${s.accuracy == null ? '—' : s.accuracy + '%'}`;
     if (s.wrong) meta += ` · 错题 ${s.wrong}`;
     if (s.partial) meta += ` · 部分 ${s.partial}`;
     if (s.pending) meta += ` · 待自评 ${s.pending}`;
+  } else {
+    ratio = s.total ? s.answered / s.total : 0;
+    ringMain = String(s.answered); ringSub = `已练 / ${s.total}`;
+    kicker = '练习模式 · 题库';
+    sub = `已练 ${s.answered} / ${s.total} 题`;
+    barPct = s.total ? s.answered / s.total * 100 : 0;
+    if (s.answered === 0) meta = '题库自由浏览，尚未开始作答';
+    else {
+      meta = `客观题正确率 ${s.accuracy == null ? '—' : s.accuracy + '%'}`;
+      if (s.wrong) meta += ` · 错题 ${s.wrong}`;
+      if (s.partial) meta += ` · 部分 ${s.partial}`;
+      if (s.pending) meta += ` · 待自评 ${s.pending}`;
+    }
   }
+  el.ringBar.style.strokeDashoffset = String(C * (1 - Math.max(0, Math.min(1, ratio))));
+  el.ringScore.textContent = ringMain;
+  el.ringSub.textContent = ringSub;
+  el.pKicker.textContent = kicker;
+  el.pSub.textContent = sub;
+  el.pBar.style.width = barPct + '%';
   el.pMeta.textContent = meta;
 
   const cur = currentQ();
@@ -1098,37 +1153,71 @@ function renderSidebar(){
   }).join('');
 
   const visible = new Set(getVisibleIds());
-  el.palette.innerHTML = SECTIONS.map(sec => {
-    const btns = [];
-    for (let id = sec.from; id <= sec.to; id++) {
-      const q = QMAP.get(id);
-      const a = store.answers[id];
-      let cls = 'pal-btn';
-      if (examActive) {
-        if (a && hasValue(q, a)) cls += ' is-done';
-      } else if (a && a.submitted) {
-        if (q.type === 'short' || q.type === 'essay') {
-          cls += a.grade === 'full' ? ' is-correct' : a.grade === 'half' ? ' is-partial' : a.grade === 'none' ? ' is-wrong' : ' is-pending';
-        } else {
-          cls += a.correct ? ' is-correct' : (isPartial(q, a) ? ' is-partial' : ' is-wrong');
+  const filterActive = !examMode && state.practice.filter !== 'all';
+  let palHtml;
+  if (examMode && !paper) {
+    palHtml = `<div class="pal-empty">开始组卷后生成本卷答题卡</div>`;
+  } else if (examMode) {
+    palHtml = SECTIONS.map(sec => {
+      const items = examItemsOfSec(sec.id);
+      const btns = [];
+      items.forEach(it => {
+        const q = BANK_MAP.get(it.qid);
+        if (!q) return;
+        const a = store.answers[it.qid];
+        let cls = 'pal-btn';
+        if (examActive) {
+          if (a && hasValue(q, a)) cls += ' is-done';
+        } else if (a && a.submitted) {
+          if (q.type === 'short' || q.type === 'essay') {
+            cls += a.grade === 'full' ? ' is-correct' : a.grade === 'half' ? ' is-partial' : a.grade === 'none' ? ' is-wrong' : ' is-pending';
+          } else {
+            cls += a.correct ? ' is-correct' : (isPartial(q, a) ? ' is-partial' : ' is-wrong');
+          }
         }
-      }
-      if (!examActive && state.filter !== 'all' && !visible.has(id)) cls += ' is-dim';
-      if (store.current === id) cls += ' is-current';
-      btns.push(`<button type="button" class="${cls}" data-goto="${id}" title="第 ${id} 题" aria-label="第 ${id} 题">${id}</button>`);
-    }
-    return `<div class="pal-group" style="--sec:${sec.color}">
-      <div class="pal-label"><span><i></i>${sec.short} · ${sec.per} 分</span><span>${sec.from}–${sec.to}</span></div>
-      <div class="pal-grid">${btns.join('')}</div>
-    </div>`;
-  }).join('');
+        if (store.current === it.qid) cls += ' is-current';
+        btns.push(`<button type="button" class="${cls}" data-goto="${escapeAttr(it.qid)}" title="第 ${it.no} 题" aria-label="第 ${it.no} 题">${it.no}</button>`);
+      });
+      const range = items.length ? `${items[0].no}–${items[items.length - 1].no}` : '—';
+      return `<div class="pal-group" style="--sec:${sec.color}">
+        <div class="pal-label"><span><i></i>${sec.short} · ${fmt(sec.per)} 分</span><span>${range}</span></div>
+        <div class="pal-grid">${btns.join('')}</div>
+      </div>`;
+    }).join('');
+  } else {
+    palHtml = SECTIONS.map(sec => {
+      const qs = SEC_QS[sec.id] || [];
+      const btns = [];
+      qs.forEach(q => {
+        const a = store.answers[q.qid];
+        let cls = 'pal-btn';
+        if (a && a.submitted) {
+          if (q.type === 'short' || q.type === 'essay') {
+            cls += a.grade === 'full' ? ' is-correct' : a.grade === 'half' ? ' is-partial' : a.grade === 'none' ? ' is-wrong' : ' is-pending';
+          } else {
+            cls += a.correct ? ' is-correct' : (isPartial(q, a) ? ' is-partial' : ' is-wrong');
+          }
+        }
+        if (filterActive && !visible.has(q.qid)) cls += ' is-dim';
+        if (store.current === q.qid) cls += ' is-current';
+        btns.push(`<button type="button" class="${cls}" data-goto="${escapeAttr(q.qid)}" title="${escapeAttr(sec.name)} 第 ${q.secIndex} 题" aria-label="${escapeAttr(sec.name)} 第 ${q.secIndex} 题">${q.secIndex}</button>`);
+      });
+      return `<div class="pal-group" style="--sec:${sec.color}">
+        <div class="pal-label"><span><i></i>${sec.short} · ${fmt(sec.per)} 分</span><span>${qs.length} 题</span></div>
+        <div class="pal-grid">${btns.join('')}</div>
+      </div>`;
+    }).join('');
+  }
+  el.palette.innerHTML = palHtml;
 
-  if (examActive) {
+  if (examMode && !paper) {
+    el.legend.innerHTML = '';
+  } else if (examActive) {
     el.legend.innerHTML = `<span><i class="lg-done"></i>已答</span><span><i></i>未答</span>`;
   } else {
     el.legend.innerHTML = `<span><i class="lg-ok"></i>答对</span><span><i class="lg-bad"></i>答错</span><span><i class="lg-part"></i>部分掌握</span><span><i class="lg-pend"></i>待自评</span><span><i></i>未答</span>`;
   }
-  $$('#filterChips button').forEach(b => b.classList.toggle('is-active', b.dataset.filter === state.filter));
+  $$('#filterChips button').forEach(b => b.classList.toggle('is-active', b.dataset.filter === state.practice.filter));
 }
 
 /* ===================== 渲染：题目 ===================== */
@@ -1188,7 +1277,7 @@ function actionsHTML(q, a, submitted, examActive){
     const filled = allBlanksFilled(q, a);
     return `<div class="q-actions">
       <button type="button" class="btn primary" id="btnSubmit" ${filled ? '' : 'disabled'}>提交答案</button>
-      <span class="action-hint">每空 1 分，共 ${q.points} 分；全部填完后提交。</span>
+      <span class="action-hint">每空 1 分，共 ${fmt(q.points)} 分；全部填完后提交。</span>
     </div>`;
   }
   return '';
@@ -1232,14 +1321,14 @@ function feedbackHTML(q, a){
     if (a.grade) {
       const kind = a.grade === 'full' ? 'ok' : a.grade === 'half' ? 'pending' : 'bad';
       const label = a.grade === 'full' ? '完全掌握' : a.grade === 'half' ? '基本掌握' : '尚未掌握';
-      html += resultHTML(kind, `自评：${label}`, '', `${fmt(a.score)} / ${q.points} 分`);
+      html += resultHTML(kind, `自评：${label}`, '', `${fmt(a.score)} / ${fmt(q.points)} 分`);
     }
     const draft = typeof a.value === 'string' ? a.value.trim() : '';
     if (draft) html += `<div class="my-draft" style="margin-top:12px"><b>我的作答</b>${escapeHTML(draft)}</div>`;
     html += `<div class="analysis">
-      <div class="analysis-head"><span class="a-tag">参考答案</span><span class="kp">${q.knowledge}</span></div>
+      <div class="analysis-head"><span class="a-tag">参考答案</span><span class="kp">${q.knowledge || ''}</span></div>
       <div class="model-body">${q.model}</div>
-      <div class="rubric"><h5>评分要点 · 满分 ${q.points} 分</h5><ul>${q.rubric.map(r => `<li><span class="pts">${r.s}</span><span>${r.p}</span></li>`).join('')}</ul></div>
+      <div class="rubric"><h5>评分要点 · 满分 ${fmt(q.points)} 分</h5><ul>${q.rubric.map(r => `<li><span class="pts">${r.s}</span><span>${r.p}</span></li>`).join('')}</ul></div>
     </div>
     <div class="grade-row">
       <span class="g-label">对照参考答案，给自己评分：</span>
@@ -1257,12 +1346,12 @@ function feedbackHTML(q, a){
   if (q.type === 'fill') {
     const n = (a.blankOk || []).filter(Boolean).length;
     if (a.correct) banner = resultHTML('ok', '回答正确', `答对 ${n} 空，得 ${fmt(a.score)} 分`, `+${fmt(a.score)} 分`);
-    else banner = resultHTML('bad', '回答错误', `答对 ${n} 空，得 ${fmt(a.score)} 分`, `${fmt(a.score)} / ${q.points} 分`);
+    else banner = resultHTML('bad', '回答错误', `答对 ${n} 空，得 ${fmt(a.score)} 分`, `${fmt(a.score)} / ${fmt(q.points)} 分`);
   } else if (a.correct) {
-    banner = resultHTML('ok', '回答正确', '', `+${q.points} 分`);
+    banner = resultHTML('ok', '回答正确', '', `+${fmt(q.points)} 分`);
   } else {
     const your = q.type === 'single' ? (a.value ? optText(a.value) : '未作答') : (Array.isArray(a.value) && a.value.length ? a.value.slice().sort().join('、') : '未作答');
-    banner = resultHTML('bad', '回答错误', `你的答案：${your}　·　正确答案：${correctAns}`, `0 / ${q.points} 分`);
+    banner = resultHTML('bad', '回答错误', `你的答案：${your}　·　正确答案：${correctAns}`, `0 / ${fmt(q.points)} 分`);
   }
   let ansLine = '';
   if (q.type === 'fill') {
@@ -1275,7 +1364,7 @@ function feedbackHTML(q, a){
     ${banner}
     ${ansLine}
     <div class="analysis">
-      <div class="analysis-head"><span class="a-tag">解析</span><span class="kp">${q.knowledge}</span></div>
+      <div class="analysis-head"><span class="a-tag">解析</span><span class="kp">${q.knowledge || ''}</span></div>
       <p>${q.analysis}</p>
       ${q.tip ? `<div class="tip"><b>易错提醒</b>${q.tip}</div>` : ''}
     </div>
@@ -1283,19 +1372,28 @@ function feedbackHTML(q, a){
 }
 
 function questionHTML(q){
-  const sec = sectionOf(q);
+  const sec = SEC_BY_ID[q.sec] || SECTIONS[0];
   const store = getStore();
+  const examMode = state.mode === 'exam';
   const examActive = isExamActive();
-  const a = store.answers[q.id] || {};
+  const a = store.answers[q.qid] || {};
   const submitted = !!a.submitted && !examActive;
-  const idx = q.id - sec.from + 1;
-  const total = sec.to - sec.from + 1;
+
+  let indexText;
+  if (examMode) {
+    const item = getExamItem(q.qid);
+    const items = examItemsOfSec(sec.id);
+    const idx = item ? items.findIndex(it => it.qid === q.qid) + 1 : 1;
+    indexText = item ? `第 ${item.no} 题 · 本类 ${idx}/${items.length}` : `本类 ${idx}/${items.length}`;
+  } else {
+    indexText = `题库 · ${sec.short} 第 ${q.secIndex}/${q.secCount} 题`;
+  }
 
   let html = `<div class="q-inner">
     <div class="q-top">
       <span class="q-sec"><i></i>${sec.name}</span>
-      <span class="q-index">第 ${q.id} 题 · 本类 ${idx}/${total}</span>
-      <span class="q-points"><b>${q.points}</b> 分</span>
+      <span class="q-index">${indexText}</span>
+      <span class="q-points"><b>${fmt(q.points)}</b> 分</span>
     </div>`;
   if (q.type === 'fill') html += `<h2 class="q-stem">${fillStemHTML(q, a, submitted)}</h2>`;
   else html += `<h2 class="q-stem">${q.stem}</h2>`;
@@ -1319,25 +1417,66 @@ function questionHTML(q){
 }
 
 function emptyHTML(){
-  let title = '暂无题目', text = '';
-  if (state.filter === 'wrong') { title = '暂无错题'; text = '当前还没有答错或自评未掌握的题目，继续保持。'; }
-  else if (state.filter === 'unanswered') { title = '题目已全部作答'; text = '可以切换到“错题”回顾，或重置后重新练习。'; }
+  let title = '题库暂无题目', text = '请检查题库数据是否完整。';
+  if (state.mode === 'practice' && state.practice.filter === 'wrong') {
+    title = '暂无错题';
+    text = '当前还没有答错或自评未掌握的题目，继续保持。';
+  } else if (state.mode === 'practice' && state.practice.filter === 'unanswered') {
+    title = '题库已全部练完';
+    text = '可以切换到“错题”回顾，或重置练习记录后重新练习。';
+  }
   return `<div class="empty-card">
-    <div class="empty-mark">${(typeof META !== 'undefined' && META.seal) || '题'}</div>
+    <div class="empty-mark">${META_.seal || '题'}</div>
     <h2>${title}</h2>
     <p>${text}</p>
     <button type="button" class="btn primary" data-act="show-all">查看全部题目</button>
   </div>`;
 }
 
+/* ===================== 渲染：模拟考试组卷界面 ===================== */
+function examSetupHTML(){
+  const bt = blueprintTotals();
+  const rows = bt.bp.map(x => `<tr>
+      <td>${x.name}</td>
+      <td><b>${x.available}</b> 题</td>
+      <td><b>${x.count}</b> 题</td>
+      <td><b>${fmt(x.per)}</b> 分</td>
+      <td><b>${fmt(x.points)}</b> 分</td>
+    </tr>`).join('');
+  const lack = bt.bp.filter(x => !x.enough);
+  const warn = lack.length
+    ? `<div class="notice setup-warn"><span>题库题量不足，无法组卷：${lack.map(x => `${x.name}需要 ${x.count} 题，题库仅有 ${x.available} 题`).join('；')}。</span></div>`
+    : '';
+  return `<div class="q-inner exam-setup">
+    <div class="q-top">
+      <span class="q-sec"><i></i>模拟考试 · 组卷</span>
+      <span class="q-index">从题库抽题生成试卷</span>
+      <span class="q-points"><b>${bt.count}</b> 题 · <b>${fmt(bt.points)}</b> 分</span>
+    </div>
+    <h2 class="setup-title">从题库选题组卷，生成一套模拟试卷</h2>
+    <p class="setup-lead">模拟考试是专门的出题环节：按题型结构从题库 <b>${BANK_QS.length}</b> 道题中随机抽题，现场生成一套 <b>${bt.count}</b> 题、满分 <b>${fmt(bt.points)}</b> 分的新试卷，限时 <b>${EXAM_MINUTES}</b> 分钟。练习模式下的作答与进度不受影响。</p>
+    <table class="help-table setup-table"><thead><tr><th>题型</th><th>题库题量</th><th>本卷抽题</th><th>每题</th><th>合计</th></tr></thead><tbody>${rows}</tbody></table>
+    ${warn}
+    <div class="setup-rules">
+      <span>交卷前不显示答案与解析，可随时修改作答</span>
+      <span>交卷后客观题自动评分，主观题对照参考答案自评</span>
+      <span>每次重新组卷都会重新抽题，生成不同的试卷</span>
+    </div>
+    <div class="setup-actions">
+      <button type="button" class="btn accent" data-act="start-exam" ${bt.enough ? '' : 'disabled'}>开始组卷并考试</button>
+      <span class="action-hint">${bt.enough ? '点击后立即从题库抽题生成试卷，并开始计时' : '请先补充题库题目后再组卷'}</span>
+    </div>
+  </div>`;
+}
+
 function renderBanner(){
   const b = el.banner;
-  if (state.mode !== 'exam') { b.hidden = true; b.innerHTML = ''; return; }
-  const ex = getPaperState().exam;
+  if (state.mode !== 'exam' || !state.exam.paper) { b.hidden = true; b.innerHTML = ''; return; }
+  const ex = state.exam, p = ex.paper;
   b.hidden = false;
   if (!ex.submitted) {
     b.className = 'exam-banner live';
-    b.innerHTML = `${icon('clock')}<span class="grow"><b>模拟考试进行中</b> · 限时 ${EXAM_MINUTES} 分钟，交卷前不显示答案与解析，可随时修改作答。</span><button type="button" class="btn danger sm" data-act="submit-exam">交卷</button>`;
+    b.innerHTML = `${icon('clock')}<span class="grow"><b>模拟考试进行中</b> · 本卷由题库随机抽取 ${p.items.length} 题组卷生成，限时 ${p.minutes} 分钟；交卷前不显示答案与解析，可随时修改作答。</span><button type="button" class="btn danger sm" data-act="submit-exam">交卷</button>`;
   } else {
     b.className = 'exam-banner done';
     b.innerHTML = `${icon('flag')}<span class="grow"><b>考试已交卷</b> · 可逐题查看解析，并为主观题自评得分。</span><button type="button" class="btn ghost sm" data-act="open-report">查看成绩单</button>`;
@@ -1345,14 +1484,15 @@ function renderBanner(){
 }
 
 function renderNav(visible, q){
-  const idx = q ? visible.indexOf(q.id) : -1;
+  const idx = q ? visible.indexOf(q.qid) : -1;
   el.btnPrev.disabled = idx <= 0;
   let label = '下一题', cls = 'nav-btn primary', disabled = false;
   if (!q) { disabled = true; }
-  else if (idx === visible.length - 1) {
-    if (state.mode === 'exam' && !getPaperState().exam.submitted) { label = '交卷'; cls = 'nav-btn exam-finish'; }
-    else if (state.mode === 'practice') { label = '完成练习'; }
-    else { label = '已到末尾'; disabled = true; }
+  else if (state.mode === 'exam') {
+    if (isExamActive() && idx === visible.length - 1) { label = '交卷'; cls = 'nav-btn exam-finish'; }
+    else if (idx === visible.length - 1) { label = '已到末尾'; disabled = true; }
+  } else if (idx === visible.length - 1) {
+    label = '已是最后一题'; disabled = true;
   }
   el.btnNext.className = cls;
   el.btnNext.disabled = disabled;
@@ -1360,26 +1500,41 @@ function renderNav(visible, q){
 }
 
 function normalizeCurrent(){
-  const store = getStore();
+  if (state.mode === 'exam') {
+    const p = state.exam.paper;
+    if (!p) { state.exam.current = null; return []; }
+    const visible = p.items.map(it => it.qid);
+    if (!visible.includes(state.exam.current)) { state.exam.current = visible[0]; save(); }
+    return visible;
+  }
   const visible = getVisibleIds();
+  const store = state.practice;
   if (visible.length) {
     if (!visible.includes(store.current)) { store.current = visible[0]; save(); }
-  } else {
+  } else if (store.current !== null) {
     store.current = null;
+    save();
   }
   return visible;
 }
 
 function renderStage(){
+  if (state.mode === 'exam' && !state.exam.paper) {
+    el.qCard.style.setProperty('--sec', '#1F5C4F');
+    el.qCard.style.setProperty('--sec-soft', '#E2EEE8');
+    el.qCard.innerHTML = examSetupHTML();
+    renderNav([], null);
+    return;
+  }
   const store = getStore();
   const visible = normalizeCurrent();
   renderBanner();
-  const q = store.current ? QMAP.get(store.current) : null;
+  const q = currentQ();
   if (!q) {
     el.qCard.removeAttribute('style');
     el.qCard.innerHTML = emptyHTML();
   } else {
-    const sec = sectionOf(q);
+    const sec = SEC_BY_ID[q.sec] || SECTIONS[0];
     el.qCard.style.setProperty('--sec', sec.color);
     el.qCard.style.setProperty('--sec-soft', sec.soft);
     el.qCard.innerHTML = questionHTML(q);
@@ -1387,55 +1542,37 @@ function renderStage(){
   renderNav(visible, q);
 }
 
-function paperProgress(pid){
-  const ps = state.papers[pid]; if (!ps) return 0;
-  const map = PAPER_MAPS[pid];
-  let n = 0;
-  Object.keys(ps.practice.answers || {}).forEach(k => {
-    const a = ps.practice.answers[k];
-    const q = map.get(Number(k));
-    if (q && a && a.submitted) n++;
-  });
-  return n;
-}
-
 function renderPaperBar(){
   const bar = el.paperBar;
   if (!bar) return;
-  if (state.mode === 'exam') { bar.hidden = true; bar.innerHTML = ''; return; }
   bar.hidden = false;
-  bar.classList.toggle('many', PAPERS.length > 3);
-  const tabs = PAPERS.map(p => {
-    const on = p.id === state.currentPaper;
-    const n = paperProgress(p.id);
-    return `<button type="button" class="paper-tab${on ? ' is-active' : ''}" data-paper="${p.id}" role="tab" aria-selected="${on}">
-      <span class="pt-name">${p.name}</span><span class="pt-name pt-short">${p.shortName || p.name}</span><span class="pt-tag">${p.tag || ''}</span><span class="pt-count">${n}/${CUR_QS.length}</span>
-    </button>`;
-  }).join('');
-  const note = (typeof META !== 'undefined' && META.paperNote) || `${PAPERS.length} 套模拟卷 · 共 ${PAPERS.reduce((a, p) => a + p.questions.length, 0)} 题`;
-  bar.innerHTML = `<div class="paper-tabs" role="tablist" aria-label="试卷选择">${tabs}</div><div class="paper-note">${note}</div>`;
-  const wrap = bar.querySelector('.paper-tabs'), act = bar.querySelector('.paper-tab.is-active');
-  if (wrap && act && wrap.scrollWidth > wrap.clientWidth + 1) {
-    const wr = wrap.getBoundingClientRect(), ar = act.getBoundingClientRect();
-    wrap.scrollLeft += (ar.left - wr.left) - (wr.width - ar.width) / 2;
+  if (state.mode === 'practice') {
+    const s = computeStats();
+    bar.className = 'ctx-bar bank';
+    bar.innerHTML = `<span class="ctx-tag">题库</span><span class="ctx-main">共 <b>${BANK_QS.length}</b> 题 · ${SECTIONS.length} 种题型</span><span class="ctx-note">自由浏览与练习 · 已练 ${s.answered}/${s.total} 题</span>`;
+    return;
+  }
+  const ex = state.exam, p = ex.paper;
+  if (!p) {
+    const bt = blueprintTotals();
+    bar.className = 'ctx-bar exam';
+    bar.innerHTML = `<span class="ctx-tag">模拟考试</span><span class="ctx-main">按题型结构从题库抽题组卷</span><span class="ctx-note">题库 ${BANK_QS.length} 题 · 本卷 ${bt.count} 题 / ${fmt(bt.points)} 分</span>`;
+    return;
+  }
+  if (!ex.submitted) {
+    bar.className = 'ctx-bar exam live';
+    bar.innerHTML = `<span class="ctx-tag">模拟试卷</span><span class="ctx-main"><b>${p.items.length}</b> 题 · 满分 <b>${fmt(p.totalPoints)}</b> 分 · 限时 ${p.minutes} 分钟</span><span class="ctx-note">组卷于 ${fmtTime(p.createdAt)}</span>`;
+  } else {
+    bar.className = 'ctx-bar exam done';
+    bar.innerHTML = `<span class="ctx-tag">模拟试卷</span><span class="ctx-main"><b>${p.items.length}</b> 题 · 满分 <b>${fmt(p.totalPoints)}</b> 分</span><span class="ctx-note">已交卷 · ${fmtTime(ex.submittedAt)}</span>`;
   }
 }
 
-function switchPaper(id){
-  if (state.mode !== 'practice') return;
-  if (!PAPER_IDS.includes(id) || id === state.currentPaper) return;
-  state.currentPaper = id;
-  state.filter = 'all';
-  setActivePaper(id);
-  save();
-  renderAll();
-  const p = PAPERS.find(x => x.id === id);
-  toast(`已切换到${p.name}（${p.tag}）`);
-}
-
 function renderAll(){
-  setActivePaper(state.currentPaper);
+  const setup = state.mode === 'exam' && !state.exam.paper;
   document.body.classList.toggle('exam-live', isExamActive());
+  document.body.classList.toggle('exam-mode', state.mode === 'exam');
+  document.body.classList.toggle('exam-setup-mode', setup);
   normalizeCurrent();
   renderTop();
   renderPaperBar();
@@ -1447,8 +1584,8 @@ function renderAll(){
 /* ===================== 倒计时 ===================== */
 function updateTimerChip(){
   const chip = el.timerChip;
-  if (state.mode !== 'exam') { chip.hidden = true; chip.innerHTML = ''; return; }
-  const ex = getPaperState().exam;
+  if (state.mode !== 'exam' || !state.exam.paper) { chip.hidden = true; chip.innerHTML = ''; return; }
+  const ex = state.exam;
   chip.hidden = false;
   if (ex.submitted) {
     chip.className = 'timer-chip';
@@ -1467,7 +1604,7 @@ function handleOption(key){
   const q = currentQ(); if (!q) return;
   if (q.type !== 'single' && q.type !== 'multi') return;
   const examActive = isExamActive();
-  const a = ensureAnswer(q.id);
+  const a = ensureAnswer(q.qid);
   if (!examActive && a.submitted) return;
   if (q.type === 'single') {
     a.value = key;
@@ -1484,7 +1621,7 @@ function handleOption(key){
 
 function submitCurrent(){
   const q = currentQ(); if (!q || isExamActive()) return;
-  const a = ensureAnswer(q.id);
+  const a = ensureAnswer(q.qid);
   if (a.submitted) return;
   if (q.type === 'multi') {
     if (!Array.isArray(a.value) || !a.value.length) { toast('请至少选择一个选项'); return; }
@@ -1503,8 +1640,8 @@ function submitCurrent(){
 function revealCurrent(){
   const q = currentQ(); if (!q) return;
   if (q.type !== 'short' && q.type !== 'essay') return;
-  if (isExamActive()) return;
-  const a = ensureAnswer(q.id);
+  if (state.mode !== 'practice') return;
+  const a = ensureAnswer(q.qid);
   if (a.submitted) return;
   a.submitted = true; a.correct = null; a.score = 0; a.grade = null;
   save(); renderAll();
@@ -1513,8 +1650,8 @@ function revealCurrent(){
 function redoCurrent(){
   const q = currentQ(); if (!q) return;
   if (state.mode !== 'practice') return;
-  delete getStore().answers[q.id];
-  state.filter = 'all';
+  delete state.practice.answers[q.qid];
+  state.practice.filter = 'all';
   save();
   renderAll();
   toast('已清除本题作答，可以重新练习');
@@ -1523,7 +1660,7 @@ function redoCurrent(){
 function gradeCurrent(g){
   const q = currentQ(); if (!q) return;
   if (q.type !== 'short' && q.type !== 'essay') return;
-  const a = ensureAnswer(q.id);
+  const a = ensureAnswer(q.qid);
   if (!a.submitted) return;
   a.grade = g;
   a.correct = g === 'full';
@@ -1535,8 +1672,15 @@ function gradeCurrent(g){
 function closeSidebar(){ document.body.classList.remove('sidebar-open'); }
 
 function goTo(id){
-  if (!QMAP.has(id)) return;
-  getStore().current = id;
+  id = String(id);
+  if (!BANK_MAP.has(id)) return;
+  if (state.mode === 'exam') {
+    const p = state.exam.paper;
+    if (!p || !p.items.some(it => it.qid === id)) return;
+    state.exam.current = id;
+  } else {
+    state.practice.current = id;
+  }
   save();
   closeSidebar();
   renderAll();
@@ -1552,49 +1696,79 @@ function onNext(){
   if (!visible.length) return;
   const i = visible.indexOf(getStore().current);
   if (i >= 0 && i < visible.length - 1) { goTo(visible[i + 1]); return; }
-  if (state.mode === 'exam' && !getPaperState().exam.submitted) { confirmSubmitExam(); return; }
-  if (state.mode === 'practice') { openPracticeSummary(); return; }
+  if (state.mode === 'exam' && state.exam.paper && !state.exam.submitted) { confirmSubmitExam(); return; }
   toast('已经是最后一题');
 }
 
-/* ===================== 模式切换 ===================== */
+/* ===================== 模式切换与组卷 ===================== */
 function switchMode(mode){
+  if (mode !== 'practice' && mode !== 'exam') return;
   if (mode === state.mode) return;
-  if (mode === 'practice') {
-    state.mode = 'practice'; state.filter = 'all'; save(); closeSidebar(); renderAll();
-    toast('已切换到练习模式');
-    return;
+  state.mode = mode;
+  save(); closeSidebar(); renderAll();
+  if (mode === 'exam') {
+    if (!state.exam.paper) toast('模拟考试：按题型结构从题库抽题组卷');
+    else if (!state.exam.submitted) toast('继续模拟考试');
+    else toast('已进入考试回顾，可查看解析或重新组卷');
+  } else {
+    toast('已切换到练习模式（题库）');
   }
-  const ex = getPaperState().exam;
-  if (ex.submitted) {
-    state.mode = 'exam'; state.filter = 'all'; save(); closeSidebar(); renderAll();
-    toast('已进入考试回顾，可查看解析或重新考试');
-    return;
+}
+
+/* 组卷：按 SECTIONS 的题型结构，从题库各题型中随机抽题，生成一份独立试卷快照 */
+function assembleExamPaper(){
+  const items = [];
+  const problems = [];
+  let no = 0;
+  for (const sec of SECTIONS) {
+    const need = sec.to - sec.from + 1;
+    const pool = (SEC_QS[sec.id] || []).slice();
+    if (pool.length < need) { problems.push(`${sec.name}需要 ${need} 题，题库仅有 ${pool.length} 题`); continue; }
+    shuffle(pool);
+    const picked = pool.slice(0, need).sort((a, b) => a.secIndex - b.secIndex);
+    picked.forEach(q => {
+      no++;
+      items.push({ no, qid: q.qid, sec: sec.id, points: Number(sec.per) });
+    });
   }
-  if (ex.deadline) {
-    state.mode = 'exam'; state.filter = 'all'; save(); closeSidebar(); renderAll();
-    toast('继续模拟考试');
-    return;
-  }
-  openModal(confirmStartExamHTML());
+  if (problems.length) return { error: problems };
+  if (!items.length) return { error: ['题库为空，无法组卷'] };
+  return {
+    paper: {
+      id: 'e' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36),
+      createdAt: Date.now(),
+      minutes: EXAM_MINUTES,
+      items,
+      totalPoints: items.reduce((a, it) => a + it.points, 0)
+    }
+  };
 }
 
 function startExam(){
-  const ps = getPaperState();
-  ps.exam = defaultExam();
-  ps.exam.startedAt = Date.now();
-  ps.exam.deadline = Date.now() + EXAM_MINUTES * 60000;
+  const res = assembleExamPaper();
+  if (res.error) { toast('无法组卷：' + res.error[0]); return; }
+  const p = res.paper;
+  state.exam = {
+    paper: p,
+    answers: {},
+    current: p.items[0].qid,
+    startedAt: Date.now(),
+    deadline: Date.now() + p.minutes * 60000,
+    submitted: false,
+    submittedAt: null
+  };
   state.mode = 'exam';
-  state.filter = 'all';
   save(); closeModal(); closeSidebar(); renderAll();
-  toast(`${ACTIVE_PAPER.name} · 模拟考试开始（${EXAM_MINUTES} 分钟）`);
+  toast(`已从题库抽取 ${p.items.length} 题组卷，模拟考试开始（${p.minutes} 分钟）`);
 }
 
 function finalizeExam(auto){
-  const ex = getPaperState().exam;
-  if (state.mode !== 'exam' || ex.submitted) return;
-  CUR_QS.forEach(q => {
-    const a = ex.answers[q.id] || (ex.answers[q.id] = { value: null, submitted: false, correct: null, score: 0, grade: null, blankOk: null });
+  const ex = state.exam;
+  if (state.mode !== 'exam' || !ex.paper || ex.submitted) return;
+  ex.paper.items.forEach(it => {
+    const q = BANK_MAP.get(it.qid);
+    if (!q) return;
+    const a = ex.answers[q.qid] || (ex.answers[q.qid] = { value: null, submitted: false, correct: null, score: 0, grade: null, blankOk: null });
     if (q.type === 'single' || q.type === 'multi' || q.type === 'fill') {
       if (hasValue(q, a)) {
         if (q.type === 'fill' && !Array.isArray(a.value)) a.value = [];
@@ -1616,28 +1790,27 @@ function finalizeExam(auto){
 }
 
 function resetCurrent(){
-  const ps = getPaperState();
   if (state.mode === 'exam') {
-    ps.exam = defaultExam();
-    state.mode = 'practice';
-    state.filter = 'all';
-    ps.practice.current = 1;
+    if (!state.exam.paper) { closeModal(); toast('尚未组卷，无需重置'); return; }
+    state.exam = defaultExam();
     save(); closeModal(); renderAll();
-    toast(`已清空${ACTIVE_PAPER.name}考试记录，返回练习模式`);
+    toast('已清空本次模拟考试记录，可重新组卷（练习记录不受影响）');
   } else {
-    ps.practice = { answers: {}, current: 1 };
-    state.filter = 'all';
+    state.practice = defaultPractice();
     save(); closeModal(); renderAll();
-    toast(`已重置${ACTIVE_PAPER.name}练习记录`);
+    toast('已清空练习记录（考试记录不受影响）');
   }
 }
 
 function firstPending(){
-  return ALL_IDS.find(id => {
-    const a = getPaperState().exam.answers[id];
-    const q = QMAP.get(id);
-    return a && a.submitted && (q.type === 'short' || q.type === 'essay') && !a.grade;
-  });
+  const ex = state.exam;
+  if (!ex.paper) return null;
+  for (const it of ex.paper.items) {
+    const q = BANK_MAP.get(it.qid);
+    const a = ex.answers[it.qid];
+    if (q && a && a.submitted && (q.type === 'short' || q.type === 'essay') && !a.grade) return it.qid;
+  }
+  return null;
 }
 
 /* ===================== 弹窗 ===================== */
@@ -1663,22 +1836,14 @@ function modalHead(title, sub){
   </div>`;
 }
 
-function confirmStartExamHTML(){
-  return `${modalHead(`${ACTIVE_PAPER.name} · 开始模拟考试`, `限时 ${EXAM_MINUTES} 分钟 · 满分 ${totalPoints()} 分`)}
-  <div class="modal-body">
-    <p>${ACTIVE_PAPER.name}${ACTIVE_PAPER.tag ? `（${ACTIVE_PAPER.tag}）` : ''}按正式考试的题型与分值组卷：${SECTIONS.map(s => `${s.name} ${s.to - s.from + 1} 题（${s.points} 分）`).join('、')}，满分 ${totalPoints()} 分。</p>
-    <p>考试过程中<b>不显示答案与解析</b>；交卷后客观题自动评分，主观题由你对照参考答案自评。练习模式下的作答记录不受影响。</p>
-  </div>
-  <div class="modal-foot">
-    <button type="button" class="btn ghost" data-action="cancel">再想想</button>
-    <button type="button" class="btn accent" data-action="start-exam">开始考试</button>
-  </div>`;
-}
-
 function confirmSubmitExam(){
-  const ex = getPaperState().exam;
+  const ex = state.exam, paper = ex.paper;
+  if (!paper) return;
   let unanswered = 0;
-  CUR_QS.forEach(q => { if (!hasValue(q, ex.answers[q.id])) unanswered++; });
+  paper.items.forEach(it => {
+    const q = BANK_MAP.get(it.qid);
+    if (q && !hasValue(q, ex.answers[it.qid])) unanswered++;
+  });
   const txt = unanswered ? `还有 <b>${unanswered}</b> 道题未作答，确定现在交卷吗？` : '全部题目均已作答，确定交卷吗？';
   openModal(`${modalHead('交卷确认', '交卷后将显示答案与解析，并自动评阅客观题')}
   <div class="modal-body"><p>${txt}交卷后不能再修改答案，主观题可在解析页对照参考答案自评得分。</p></div>
@@ -1690,34 +1855,30 @@ function confirmSubmitExam(){
 
 function confirmResetHTML(){
   const isExam = state.mode === 'exam';
-  return `${modalHead('重置作答记录', '')}
-  <div class="modal-body"><p>${isExam ? `将清空${ACTIVE_PAPER.name}的本次模拟考试作答与成绩，并返回练习模式。` : `将清空${ACTIVE_PAPER.name}练习模式下的全部作答、得分与错题记录。`}此操作不可撤销。</p></div>
+  const body = isExam
+    ? '将清空本次模拟考试的试卷、作答与成绩，并回到组卷界面；练习模式下的题库作答与错题记录<b>不受影响</b>。此操作不可撤销。'
+    : '将清空练习模式下题库的全部作答、得分与错题记录；模拟考试的试卷与成绩<b>不受影响</b>。此操作不可撤销。';
+  return `${modalHead('重置记录', '')}
+  <div class="modal-body"><p>${body}</p></div>
   <div class="modal-foot">
     <button type="button" class="btn ghost" data-close>取消</button>
     <button type="button" class="btn danger" data-action="reset-confirm">确认重置</button>
   </div>`;
 }
 
-function confirmResetPracticeHTML(){
-  return `${modalHead('重置练习', '')}
-  <div class="modal-body"><p>将清空${ACTIVE_PAPER.name}练习模式下的全部作答、得分与错题记录，此操作不可撤销。</p></div>
-  <div class="modal-foot">
-    <button type="button" class="btn ghost" data-close>取消</button>
-    <button type="button" class="btn danger" data-action="reset-practice-confirm">确认重置</button>
-  </div>`;
-}
-
 function confirmRetakeHTML(){
-  return `${modalHead('重新考试', '')}
-  <div class="modal-body"><p>重新考试将清空${ACTIVE_PAPER.name}的本次考试成绩与作答记录，并重新开始 ${EXAM_MINUTES} 分钟计时。确定吗？</p></div>
+  const p = state.exam.paper;
+  const mins = p ? p.minutes : EXAM_MINUTES;
+  return `${modalHead('重新组卷', '')}
+  <div class="modal-body"><p>重新组卷将清空本次模拟考试的试卷、作答与成绩，并从题库重新随机抽题生成一套新试卷，重新开始 ${mins} 分钟计时。练习记录不受影响。确定吗？</p></div>
   <div class="modal-foot">
     <button type="button" class="btn ghost" data-close>取消</button>
-    <button type="button" class="btn danger" data-action="retake-confirm">重新开始</button>
+    <button type="button" class="btn danger" data-action="retake-confirm">重新组卷</button>
   </div>`;
 }
 
-function scoreComment(score){
-  const pct = totalPoints() ? score / totalPoints() * 100 : 0;
+function scoreComment(score, total){
+  const pct = total ? score / total * 100 : 0;
   if (pct >= 90) return '表现优异，考点掌握扎实';
   if (pct >= 80) return '状态不错，再巩固错题';
   if (pct >= 70) return '基础较好，重点查漏补缺';
@@ -1727,34 +1888,47 @@ function scoreComment(score){
 
 function openReport(bannerText){
   const s = computeStats();
-  const ex = getPaperState().exam;
+  const ex = state.exam, paper = ex.paper;
+  if (!paper) return;
   const usedSec = ex.submittedAt && ex.startedAt ? Math.max(0, Math.round((ex.submittedAt - ex.startedAt) / 1000)) : 0;
   const usedMin = Math.floor(usedSec / 60), usedRest = usedSec % 60;
   const C = 2 * Math.PI * 56;
-  const ratio = Math.max(0, Math.min(1, s.score / totalPoints()));
+  const totalPts = paper.totalPoints;
+  const ratio = Math.max(0, Math.min(1, totalPts ? s.score / totalPts : 0));
   const rows = SECTIONS.map(sec => {
     const b = s.bySec[sec.id];
-    const pct = sec.points ? Math.min(100, Math.round(b.score / sec.points * 100)) : 0;
+    const pct = b.points ? Math.min(100, Math.round(b.score / b.points * 100)) : 0;
     return `<div class="sec-row">
       <span class="sr-dot" style="background:${sec.color}"></span>
       <span class="sr-name">${sec.name}</span>
       <span class="sr-count">${b.correct}/${b.total} 题</span>
       <span class="sr-bar"><i style="width:${pct}%;background:${sec.color}"></i></span>
-      <span class="sr-score">${fmt(b.score)}<em>/${sec.points}</em></span>
+      <span class="sr-score">${fmt(b.score)}<em>/${fmt(b.points)}</em></span>
     </div>`;
   }).join('');
-  const wrongIds = ALL_IDS.filter(id => needsReview(QMAP.get(id), ex.answers[id]));
-  const objScore = SECTIONS.reduce((a, sec) => a + (sec.kind !== 'subjective' ? s.bySec[sec.id].score : 0), 0);
-  const subjScore = SECTIONS.reduce((a, sec) => a + (sec.kind === 'subjective' ? s.bySec[sec.id].score : 0), 0);
-  let html = `${modalHead(`${ACTIVE_PAPER.name} · 模拟考试成绩单`, (bannerText ? bannerText + ' · ' : '') + '提交时间 ' + fmtTime(ex.submittedAt))}
+  const wrongItems = paper.items.filter(it => {
+    const q = BANK_MAP.get(it.qid);
+    return q && needsReview(q, ex.answers[it.qid]);
+  });
+  let objPts = 0, objScore = 0;
+  paper.items.forEach(it => {
+    const q = BANK_MAP.get(it.qid);
+    if (q && q.secKind !== 'subjective') {
+      objPts += it.points;
+      objScore += Number((ex.answers[it.qid] || {}).score) || 0;
+    }
+  });
+  const subjPts = totalPts - objPts;
+  const subjScore = s.score - objScore;
+  let html = `${modalHead('模拟考试成绩单', (bannerText ? bannerText + ' · ' : '') + '组卷时间 ' + fmtTime(paper.createdAt) + ' · 提交时间 ' + fmtTime(ex.submittedAt))}
   <div class="report-top">
     <div class="score-ring">
       <svg viewBox="0 0 140 140" aria-hidden="true"><circle class="track" cx="70" cy="70" r="56"></circle><circle class="val" cx="70" cy="70" r="56" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - ratio)).toFixed(1)}"></circle></svg>
-      <div class="score-ring-label"><b>${fmt(s.score)}</b><span>总分 ${totalPoints()}</span></div>
+      <div class="score-ring-label"><b>${fmt(s.score)}</b><span>总分 ${fmt(totalPts)}</span></div>
     </div>
     <div class="report-summary">
-      <h3>${scoreComment(s.score)}</h3>
-      <p>客观题 <b>${fmt(objScore)}</b> / ${objPoints()} 分　·　主观题自评 <b>${fmt(subjScore)}</b> / ${totalPoints() - objPoints()} 分</p>
+      <h3>${scoreComment(s.score, totalPts)}</h3>
+      <p>客观题 <b>${fmt(objScore)}</b> / ${fmt(objPts)} 分　·　主观题自评 <b>${fmt(subjScore)}</b> / ${fmt(subjPts)} 分</p>
       <p>用时 <b>${usedMin}</b> 分 <b>${usedRest}</b> 秒　·　答对客观题 <b>${s.objCor}</b> / ${s.objAns} 题</p>
     </div>
   </div>
@@ -1762,62 +1936,35 @@ function openReport(bannerText){
   if (s.pending > 0) {
     html += `<div class="notice"><span>还有 <b>${s.pending}</b> 道主观题尚未自评（暂按 0 分计），对照参考答案评分后总分会自动更新。</span><button type="button" class="btn accent sm" data-action="goto-pending">去自评</button></div>`;
   }
-  if (wrongIds.length) {
-    html += `<div class="wrong-block"><h4>错题与待巩固题目（点击查看解析）</h4><div class="w-chips">${wrongIds.map(id => `<button type="button" class="w-chip" data-goto="${id}">${id}</button>`).join('')}</div></div>`;
+  if (wrongItems.length) {
+    html += `<div class="wrong-block"><h4>错题与待巩固题目（点击查看解析）</h4><div class="w-chips">${wrongItems.map(it => `<button type="button" class="w-chip" data-goto="${escapeAttr(it.qid)}" title="第 ${it.no} 题">${it.no}</button>`).join('')}</div></div>`;
   }
   html += `<div class="modal-foot">
-    <button type="button" class="btn ghost" data-action="retake-exam">重新考试</button>
+    <button type="button" class="btn ghost" data-action="retake-exam">重新组卷</button>
     <button type="button" class="btn primary" data-action="review-exam">查看试卷解析</button>
   </div>`;
   openModal(html, { wide: true });
 }
 
-function openPracticeSummary(){
-  const s = computeStats();
-  const C = 2 * Math.PI * 56;
-  const ratio = Math.max(0, Math.min(1, s.score / totalPoints()));
-  const rows = SECTIONS.map(sec => {
-    const b = s.bySec[sec.id];
-    const pct = sec.points ? Math.min(100, Math.round(b.score / sec.points * 100)) : 0;
-    return `<div class="sec-row"><span class="sr-dot" style="background:${sec.color}"></span><span class="sr-name">${sec.name}</span><span class="sr-count">${b.answered}/${b.total} 题</span><span class="sr-bar"><i style="width:${pct}%;background:${sec.color}"></i></span><span class="sr-score">${fmt(b.score)}<em>/${sec.points}</em></span></div>`;
-  }).join('');
-  const wrongCount = ALL_IDS.filter(id => needsReview(QMAP.get(id), getStore().answers[id])).length;
-  const html = `${modalHead(`${ACTIVE_PAPER.name} · 练习小结`, `已答 ${s.answered} / ${CUR_QS.length} 题 · 客观题正确率 ${s.accuracy == null ? '—' : s.accuracy + '%'}`)}
-  <div class="report-top">
-    <div class="score-ring">
-      <svg viewBox="0 0 140 140" aria-hidden="true"><circle class="track" cx="70" cy="70" r="56"></circle><circle class="val" cx="70" cy="70" r="56" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - ratio)).toFixed(1)}"></circle></svg>
-      <div class="score-ring-label"><b>${fmt(s.score)}</b><span>当前得分</span></div>
-    </div>
-    <div class="report-summary">
-      <h3>${s.answered >= CUR_QS.length ? '本套试卷已练完' : '还可以继续练习'}</h3>
-      <p>待巩固 <b>${wrongCount}</b> 道（含部分掌握）　·　待自评主观题 <b>${s.pending}</b> 道</p>
-      <p>${s.pending ? '主观题自评后，得分会更接近真实水平。' : '建议把错题再过一遍，并对照考点速查回顾薄弱环节。'}</p>
-    </div>
-  </div>
-  <div class="sec-rows">${rows}</div>
-  <div class="modal-foot">
-    <button type="button" class="btn ghost" data-action="reset-practice">重置练习</button>
-    ${wrongCount ? `<button type="button" class="btn ghost" data-action="wrong-filter">只练错题</button>` : ''}
-    <button type="button" class="btn primary" data-close>继续查看</button>
-  </div>`;
-  openModal(html, { wide: true });
-}
-
 function openHelp(){
+  const bt = blueprintTotals();
+  const bankLine = SECTIONS.map(s => `${s.name} ${(SEC_QS[s.id] || []).length} 题`).join('、');
   const rows = SECTIONS.map(s => {
     const rule = s.desc.replace(/^.*?分。/, '');
-    return `<tr><td>${s.name}</td><td><b>${s.to - s.from + 1}</b> 题</td><td><b>${s.per}</b> 分</td><td><b>${s.points}</b> 分</td><td>${rule}</td></tr>`;
+    const count = s.to - s.from + 1;
+    return `<tr><td>${s.name}</td><td><b>${count}</b> 题</td><td><b>${fmt(s.per)}</b> 分</td><td><b>${fmt(s.points)}</b> 分</td><td>${rule}</td></tr>`;
   }).join('');
-  openModal(`${modalHead('答题说明', '题型、分值与本页操作')}
+  openModal(`${modalHead('答题说明', '练习模式（题库）与模拟考试（组卷）的职责')}
   <div class="modal-body">
-    <table class="help-table"><thead><tr><th>题型</th><th>题量</th><th>每题</th><th>合计</th><th>评分规则</th></tr></thead><tbody>${rows}</tbody></table>
+    <p><b>题库：</b>共 ${BANK_QS.length} 题（${bankLine}）。练习模式直接面向整个题库，可随时自由浏览、按题型跳转与筛选，不需要按试卷作答。</p>
+    <table class="help-table"><thead><tr><th>题型</th><th>组卷题量</th><th>每题</th><th>合计</th><th>评分规则</th></tr></thead><tbody>${rows}</tbody></table>
     <ul class="help-list">
-      <li><b>多套试卷：</b>题库共 ${PAPERS.length} 套模拟卷（每套 ${CUR_QS.length} 题、${totalPoints()} 分），在练习模式顶部切换；每套试卷的作答、考试与成绩独立保存。</li>
-      <li><b>练习模式：</b>单选、判断点击选项即判分；多选、填空选好后点“提交答案”；主观题（名词解释、简答、论述等）先写要点，再对照参考答案自评（完全掌握 / 基本掌握 / 未掌握）。</li>
-      <li><b>模拟考试：</b>限时 ${EXAM_MINUTES} 分钟，交卷前不显示答案；交卷后客观题自动评分，主观题自评，可查看成绩单与逐题解析。</li>
-      <li><b>答题卡：</b>绿底为答对，红底为答错，黄底为部分掌握，虚线为待自评；可按“错题 / 未答”筛选（“错题”含部分掌握的题目），点击题号即可跳转。</li>
+      <li><b>练习模式（大型题库）：</b>随时自由浏览全部题目，可按题型、错题、未答筛选，点击题号跳转；单选、判断点击选项即判分，多选、填空选好后点“提交答案”，主观题先写要点再对照参考答案三档自评；答完可“重做本题”。练习只记录每题作答，不组卷、不生成试卷。</li>
+      <li><b>模拟考试（组卷出题）：</b>按上表题型结构，从题库随机抽取 ${bt.count} 题、生成满分 ${fmt(bt.points)} 分的模拟试卷，限时 ${EXAM_MINUTES} 分钟；交卷前不显示答案与解析，交卷后客观题自动评分、主观题对照参考答案自评，可查看成绩单与逐题解析；重新组卷会重新抽题生成新试卷。</li>
+      <li><b>互不干扰：</b>练习作答与考试答卷分开保存，练习中重做或重置不会影响考试，重新组卷或清空考试也不会影响练习进度。</li>
+      <li><b>答题卡：</b>绿底为答对，红底为答错，黄底为部分掌握，虚线为待自评，深色为考试中已答；练习模式可按“错题 / 未答”筛选（“错题”含部分掌握）。</li>
       <li><b>快捷键：</b><kbd>A</kbd>–<kbd>E</kbd> 或 <kbd>1</kbd>–<kbd>5</kbd> 选择选项，<kbd>Enter</kbd> 提交 / 下一题，<kbd>←</kbd> <kbd>→</kbd> 切换题目。</li>
-      <li><b>记录保存：</b>各套试卷的作答进度自动保存在本机浏览器中，刷新或关闭页面后仍可继续。</li>
+      <li><b>记录保存：</b>练习进度与考试记录自动保存在本机浏览器中，刷新或关闭页面后仍可继续。</li>
     </ul>
   </div>
   <div class="modal-foot"><button type="button" class="btn primary" data-close>知道了</button></div>`, { wide: true });
@@ -1855,15 +2002,21 @@ el.qCard.addEventListener('click', e => {
   if (g) { gradeCurrent(g.dataset.grade); return; }
   const actBtn = e.target.closest('[data-act]');
   if (!actBtn) return;
-  if (actBtn.dataset.act === 'show-all') { state.filter = 'all'; save(); goTo(1); return; }
-  if (actBtn.dataset.act === 'redo') { redoCurrent(); }
+  if (actBtn.dataset.act === 'show-all') {
+    if (state.mode === 'practice') state.practice.filter = 'all';
+    save();
+    if (BANK_IDS.length) goTo(BANK_IDS[0]);
+    return;
+  }
+  if (actBtn.dataset.act === 'redo') { redoCurrent(); return; }
+  if (actBtn.dataset.act === 'start-exam') { startExam(); return; }
 });
 
 el.qCard.addEventListener('input', e => {
   const t = e.target;
   if (t.classList.contains('blank-input')) {
     const q = currentQ(); if (!q || q.type !== 'fill') return;
-    const a = ensureAnswer(q.id);
+    const a = ensureAnswer(q.qid);
     const i = Number(t.dataset.blank);
     if (!Array.isArray(a.value)) a.value = q.answer.map(() => '');
     a.value[i] = t.value;
@@ -1873,7 +2026,7 @@ el.qCard.addEventListener('input', e => {
     if (isExamActive()) { renderTop(); renderSidebar(); }
   } else if (t.classList.contains('draft')) {
     const q = currentQ(); if (!q) return;
-    const a = ensureAnswer(q.id);
+    const a = ensureAnswer(q.qid);
     a.value = t.value;
     save();
     const wrap = t.closest('.draft-wrap');
@@ -1886,32 +2039,34 @@ el.qCard.addEventListener('input', e => {
 el.btnPrev.addEventListener('click', onPrev);
 el.btnNext.addEventListener('click', onNext);
 
-el.paperBar.addEventListener('click', e => {
-  const b = e.target.closest('[data-paper]');
-  if (!b) return;
-  switchPaper(b.dataset.paper);
-});
-
 el.palette.addEventListener('click', e => {
   const b = e.target.closest('[data-goto]');
   if (!b) return;
-  state.filter = 'all';
-  goTo(Number(b.dataset.goto));
+  if (state.mode === 'practice') state.practice.filter = 'all';
+  goTo(b.dataset.goto);
 });
 
 el.sectionNav.addEventListener('click', e => {
   const b = e.target.closest('[data-sec]');
   if (!b) return;
-  const sec = SECTIONS.find(s => s.id === b.dataset.sec);
+  const sec = SEC_BY_ID[b.dataset.sec];
   if (!sec) return;
-  state.filter = 'all';
-  goTo(sec.from);
+  if (state.mode === 'exam') {
+    if (!state.exam.paper) { toast('请先开始组卷考试'); return; }
+    const items = examItemsOfSec(sec.id);
+    if (items.length) goTo(items[0].qid);
+    return;
+  }
+  const qs = SEC_QS[sec.id] || [];
+  if (!qs.length) return;
+  state.practice.filter = 'all';
+  goTo(qs[0].qid);
 });
 
 el.filterChips.addEventListener('click', e => {
   const b = e.target.closest('[data-filter]');
-  if (!b || isExamActive()) return;
-  state.filter = b.dataset.filter;
+  if (!b || state.mode !== 'practice') return;
+  state.practice.filter = b.dataset.filter;
   save();
   closeSidebar();
   renderAll();
@@ -1926,8 +2081,20 @@ el.banner.addEventListener('click', e => {
 
 $$('.mode-switch button').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
 
-$('#brandHome').addEventListener('click', e => { e.preventDefault(); state.filter = 'all'; goTo(1); });
-$('#btnReset').addEventListener('click', () => openModal(confirmResetHTML()));
+$('#brandHome').addEventListener('click', e => {
+  e.preventDefault();
+  if (state.mode === 'exam') {
+    if (state.exam.paper) goTo(state.exam.paper.items[0].qid);
+    else renderAll();
+  } else {
+    state.practice.filter = 'all';
+    if (BANK_IDS.length) goTo(BANK_IDS[0]);
+  }
+});
+$('#btnReset').addEventListener('click', () => {
+  if (state.mode === 'exam' && !state.exam.paper) { toast('尚未组卷，无需重置'); return; }
+  openModal(confirmResetHTML());
+});
 $('#btnSyllabus').addEventListener('click', openSyllabus);
 $('#btnHelp').addEventListener('click', openHelp);
 $('#btnCard').addEventListener('click', () => document.body.classList.add('sidebar-open'));
@@ -1938,34 +2105,28 @@ el.modalRoot.addEventListener('click', e => {
   if (e.target === el.modalRoot && !modalLocked) { closeModal(); return; }
   if (e.target.closest('[data-close]')) { closeModal(); return; }
   const gotoBtn = e.target.closest('[data-goto]');
-  if (gotoBtn) { closeModal(); state.filter = 'all'; goTo(Number(gotoBtn.dataset.goto)); return; }
+  if (gotoBtn) {
+    closeModal();
+    if (state.mode === 'practice') state.practice.filter = 'all';
+    goTo(gotoBtn.dataset.goto);
+    return;
+  }
   const actBtn = e.target.closest('[data-action]');
   if (!actBtn) return;
   const act = actBtn.dataset.action;
   if (act === 'cancel') closeModal();
-  else if (act === 'start-exam') startExam();
   else if (act === 'reset-confirm') resetCurrent();
   else if (act === 'submit-exam-confirm') { closeModal(); finalizeExam(false); }
   else if (act === 'retake-exam') openModal(confirmRetakeHTML());
   else if (act === 'retake-confirm') startExam();
-  else if (act === 'review-exam') { closeModal(); goTo(1); }
-  else if (act === 'goto-pending') {
+  else if (act === 'review-exam') {
+    closeModal();
+    const first = state.exam.paper && state.exam.paper.items[0];
+    if (first) goTo(first.qid);
+  } else if (act === 'goto-pending') {
     const id = firstPending();
     closeModal();
     if (id) goTo(id); else toast('主观题已全部自评');
-  }
-  else if (act === 'wrong-filter') {
-    closeModal();
-    state.filter = 'wrong';
-    const w = getVisibleIds();
-    if (w.length) goTo(w[0]); else { save(); renderAll(); toast('暂无错题'); }
-  }
-  else if (act === 'reset-practice') openModal(confirmResetPracticeHTML());
-  else if (act === 'reset-practice-confirm') {
-    getPaperState().practice = { answers: {}, current: 1 };
-    state.filter = 'all';
-    save(); closeModal(); renderAll();
-    toast(`已重置${ACTIVE_PAPER.name}练习记录`);
   }
 });
 
@@ -1980,7 +2141,7 @@ document.addEventListener('keydown', e => {
       e.preventDefault();
       if (isExamActive()) return;
       const q = currentQ(); if (!q || q.type !== 'fill') return;
-      const a = getAnswer(q.id);
+      const a = getAnswer(q.qid);
       if (a && !a.submitted) submitCurrent();
     }
     return;
@@ -1989,7 +2150,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); onNext(); return; }
   const q = currentQ(); if (!q) return;
   const examActive = isExamActive();
-  const a = getAnswer(q.id);
+  const a = getAnswer(q.qid);
   if (e.key === 'Enter') {
     e.preventDefault();
     if (examActive) return;
@@ -2018,11 +2179,10 @@ if (typeof META !== 'undefined') {
   if (sub && META.subtitle) sub.textContent = META.subtitle;
 }
 loadState();
-setActivePaper(state.currentPaper);
 renderAll();
 setInterval(() => {
-  const ex = getPaperState().exam;
-  if (state.mode === 'exam' && !ex.submitted && ex.deadline) {
+  const ex = state.exam;
+  if (state.mode === 'exam' && ex.paper && !ex.submitted && ex.deadline) {
     if (Date.now() >= ex.deadline) finalizeExam(true);
     else updateTimerChip();
   }
