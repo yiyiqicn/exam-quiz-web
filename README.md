@@ -1,12 +1,25 @@
 # exam-quiz-web
 
-把复习提纲、教材、课件或笔记变成**单文件、离线、可交互**的刷题网页：练习模式、模拟考试、自动判分、错题回顾、考点速查，一个 HTML 文件双击即用，无任何外部依赖。
+**学科无关的刷题网页生成工作流（Agent Skill）**：把任意学科的复习提纲、教材、课件或笔记，变成**单文件、离线、可交互**的刷题网页——练习模式、模拟考试、自动判分、错题回顾、考点速查，一个 HTML 双击即用，无外部依赖。
 
-它同时是一个 **WorkBuddy Skill**：安装后，只需把复习资料交给 AI，就能按本仓库的流程完成「读提纲 → 出题 → 打包 → 验证」并交付成品页面。
+换学科不需要改任何代码：界面与判分引擎固定在 `assets/template/`，学科差异只在 `data.js` 一份数据里。
 
 ![桌面端预览](docs/screenshot-desktop.png)
 
 <p align="center"><img src="docs/screenshot-mobile.png" width="300" alt="移动端预览"></p>
+
+## 工作流
+
+```
+资料（docx / pdf / md / 图片 / 网页）
+  → ① 提炼考点树（syllabus.md）
+  → ② new_subject.py 生成题库脚手架（选预设：35 题 100 分 / 18 题 60 分）
+  → ③ 按覆盖矩阵编写题目、解析、参考答案与评分要点（data.js）
+  → ④ validate.js 校验 → build.py 打包
+  → ⑤ 浏览器验收 → 交付单文件 HTML
+```
+
+完整说明见 [SKILL.md](SKILL.md)，展开版见 [references/workflow.md](references/workflow.md)，出题规范见 [references/question-design.md](references/question-design.md)，字段全表见 [references/data-schema.md](references/data-schema.md)。
 
 ## 特性
 
@@ -21,7 +34,7 @@
 
 ## 安装为 Skill
 
-把 `exam-quiz-web/` 整个目录放到 WorkBuddy 的用户级 skills 目录：
+把 `exam-quiz-web/` 整个目录放到 Agent 的用户级 skills 目录（以 WorkBuddy 为例）：
 
 ```bash
 # macOS / Linux
@@ -31,70 +44,67 @@ cp -r exam-quiz-web ~/.workbuddy-ai/skills/
 Copy-Item -Recurse exam-quiz-web "$env:USERPROFILE\.workbuddy-ai\skills\"
 ```
 
-之后在对话里说「根据这份提纲做一套刷题网页」即可触发。也可以直接把本目录作为技能包上传到支持 `SKILL.md` 的 Agent 平台。
+之后在对话里说「根据这份提纲做一套刷题网页」「换成教育学再出一套」即可触发。
 
 ## 快速开始
 
-需要 Python 3.8+；校验步骤需要 Node.js（可选，未安装时脚本会提示并跳过校验）。
+需要 Python 3.8+；校验需要 Node.js（可选，未安装时 `build.py` 会提示并跳过校验）。
 
 ```bash
-# 1) 构建最小示例（1 套卷 · 12 题 · 计算机网络基础）
-python scripts/build.py --data examples/demo/data.js --out dist/demo.html
+# 换学科：为新学科生成脚手架（data.js 骨架）
+python scripts/new_subject.py --title "高等数学 · 自测题库" --seal 数 \
+  --store-key math-quiz --preset standard-100 --papers 3 \
+  --syllabus syllabus.md --out subjects/math/data.js
 
-# 2) 构建完整示例（3 套卷 · 105 题 · 地图学）
+# 校验
+node scripts/validate.js subjects/math/data.js
+
+# 打包
+python scripts/build.py --data subjects/math/data.js --out dist/math-quiz.html
+
+# 构建仓库自带的两个示例
+python scripts/build.py --data examples/computer-networks/data.js --out dist/computer-networks.html
 python scripts/build.py --data examples/cartography/data.js --out dist/cartography.html
-
-# 3) 单独校验题库数据
-node scripts/validate.js examples/demo/data.js
 ```
 
-也可以直接打开仓库里已构建好的示例：
+仓库里已有构建好的示例，可直接打开体验：
 
-- `examples/demo/demo-quiz.html` —— 12 题小示例，适合快速了解数据格式
-- `examples/cartography/cartography-quiz.html` —— 3 套模拟卷 105 题的完整成品
+- `examples/computer-networks/computer-networks-quiz.html` —— 计算机网络基础，1 套卷 12 题 40 分（小示例）
+- `examples/cartography/cartography-quiz.html` —— 地图学，**5 套模拟卷 175 题**（完整成品）
 
-## 自定义题库
+## 示例：地图学 5 套卷
 
-题库数据是一个 `.js` 或 `.json` 文件，核心是四个部分：
+| 试卷 | 定位 | 侧重 |
+|---|---|---|
+| 模拟卷一 | 基础巩固 | 覆盖提纲全部考点，难度贴近常规考试 |
+| 模拟卷二 | 强化提升 | 投影分带计算、概念辨析与表示方法 |
+| 模拟卷三 | 冲刺提分 | 综合性强，侧重知识串联与易错点 |
+| 模拟卷四 | 综合应用 | 分带与比例尺计算、图表判读与综合应用 |
+| 模拟卷五 | 查漏补缺 | 易混概念与分类体系，考前最后一遍查漏 |
 
-| 部分 | 作用 |
-|---|---|
-| `META` | 标题、印章字、副标题、考试时长、`storeKey`（本地存储键名） |
-| `SECTIONS` | 题型分段：题号区间 `from`–`to`、每题分值 `per`、小计 `points`、配色 |
-| `PAPERS` | 若干套试卷，每套的 `questions` 题号从 1 连续编号并与 `SECTIONS` 对应 |
-| `SYLLABUS` | “考点速查”里的分组条目 |
+每套 35 题 100 分：单选 10×2、多选 10×3、填空 10×2、简答 4×5、问答 1×10。
 
-各题型的完整字段、示例与出题规范见 [SKILL.md](SKILL.md)。
-
-最小骨架：
-
-```js
-const META = { title: '科目 · 自测题库', seal: '学', subtitle: '…', examMinutes: 120, storeKey: 'my-quiz' };
-const SECTIONS = [
-  { id:'single', name:'单项选择题', short:'单选', from:1, to:10, per:2, points:20, color:'#1F5C4F', soft:'#E2EEE8', desc:'…' },
-  // …
-];
-const PAPERS = [{ id:'p1', name:'模拟卷一', tag:'基础巩固', desc:'…', questions: [ /* … */ ] }];
-const SYLLABUS = [{ title:'知识板块', items:['考点 1', '考点 2'] }];
-```
-
-## 仓库结构
+## 目录结构
 
 ```
 exam-quiz-web/
-├── SKILL.md                 # Skill 说明与完整工作流
+├── SKILL.md                 # Skill 入口：工作流与数据格式速览
 ├── README.md
 ├── LICENSE                  # MIT
-├── assets/template/
-│   ├── head.html            # 页面骨架 + 样式
-│   ├── engine.js            # 刷题引擎
-│   └── tail.html
+├── assets/
+│   ├── template/            # head.html（骨架+样式）、engine.js（引擎）、tail.html
+│   └── presets/             # standard-100.json、compact-60.json
 ├── scripts/
-│   ├── build.py             # 数据 + 模板 → 单文件 HTML（含校验）
-│   └── validate.js          # 题库结构校验器
+│   ├── new_subject.py       # 换学科脚手架
+│   ├── validate.js          # 题库结构校验器
+│   └── build.py             # 校验 + 打包单文件 HTML
+├── references/
+│   ├── workflow.md          # 工作流详解与检查清单
+│   ├── data-schema.md       # 数据字段全表
+│   └── question-design.md   # 学科无关的出题规范
 ├── examples/
-│   ├── demo/                # 12 题最小示例
-│   └── cartography/         # 105 题完整示例（地图学 3 套模拟卷）
+│   ├── computer-networks/   # 12 题小示例（计算机网络基础）
+│   └── cartography/         # 175 题完整示例（地图学 5 套卷）
 └── docs/                    # 截图
 ```
 

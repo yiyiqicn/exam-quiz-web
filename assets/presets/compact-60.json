@@ -1,0 +1,12 @@
+{
+  "id": "compact-60",
+  "name": "精简 60 分卷（五题型）",
+  "description": "单选 5×2、多选 4×3、填空 6×2、简答 2×8、问答 1×10，共 18 题 60 分。适合随堂测验、小测或篇幅较小的材料。",
+  "sections": [
+    { "id": "single", "name": "单项选择题", "short": "单选", "from": 1, "to": 5, "per": 2, "points": 10, "color": "#1F5C4F", "soft": "#E2EEE8", "desc": "每题 2 分，共 10 分。每题只有一个正确选项。" },
+    { "id": "multi", "name": "多项选择题", "short": "多选", "from": 6, "to": 9, "per": 3, "points": 12, "color": "#8A5A2B", "soft": "#F3E8D5", "desc": "每题 3 分，共 12 分。每题有两个或两个以上正确选项，多选、少选、错选均不得分。" },
+    { "id": "fill", "name": "填空题", "short": "填空", "from": 10, "to": 15, "per": 2, "points": 12, "color": "#2F5D7C", "soft": "#E1EBF2", "desc": "每题 2 分，共 12 分。每空 1 分，按标准答案评阅。" },
+    { "id": "short", "name": "简答题", "short": "简答", "from": 16, "to": 17, "per": 8, "points": 16, "color": "#9C4A2F", "soft": "#F6E4DB", "desc": "每题 8 分，共 16 分。写出要点即可，对照参考答案自评。" },
+    { "id": "essay", "name": "问答题", "short": "问答", "from": 18, "to": 18, "per": 10, "points": 10, "color": "#5B4A7A", "soft": "#ECE7F3", "desc": "共 10 分。要求论述完整、条理清楚，对照参考答案与评分要点自评。" }
+  ]
+}

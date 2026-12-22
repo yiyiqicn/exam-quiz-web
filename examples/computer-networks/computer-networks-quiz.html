@@ -157,10 +157,16 @@ body.exam-live .filter-chips{display:none;}
 .paper-tab .pt-name{font-weight:700;font-family:var(--serif);letter-spacing:.03em;font-size:13.5px;}
 .paper-tab .pt-tag{font-size:11px;color:var(--ink-3);}
 .paper-tab .pt-count{font-family:var(--num);font-size:11.5px;color:var(--ink-3);background:var(--paper-3);border-radius:99px;padding:1px 7px;}
+.paper-tab .pt-short{display:none;}
 .paper-tab.is-active{background:var(--ink);border-color:var(--ink);color:#FBF8F0;box-shadow:0 8px 16px -12px rgba(34,48,46,.8);}
 .paper-tab.is-active .pt-tag,.paper-tab.is-active .pt-count{color:rgba(251,248,240,.78);}
 .paper-tab.is-active .pt-count{background:rgba(255,255,255,.16);}
 .paper-note{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap;}
+@media (min-width:721px){
+  .paper-bar.many .paper-tabs{flex:1;}
+  .paper-bar.many .paper-tab{flex:1;justify-content:center;padding:6px 8px;gap:5px;}
+  .paper-bar.many .pt-tag,.paper-bar.many .paper-note{display:none;}
+}
 
 /* ---------- Stage ---------- */
 .stage{min-width:0;}
@@ -359,16 +365,6 @@ body.modal-open{overflow:hidden;}
   body.sidebar-open .scrim{opacity:1;pointer-events:auto;}
   .brand-text small{display:none;}
 }
-@media (max-width:380px){
-  .paper-tab{padding:6px 6px;gap:4px;}
-  .paper-tab .pt-name{font-size:12.5px;}
-  .paper-tab .pt-count{font-size:10.5px;padding:1px 5px;}
-}
-@media (max-width:380px){
-  .paper-tab{padding:6px 6px;gap:4px;}
-  .paper-tab .pt-name{font-size:12.5px;}
-  .paper-tab .pt-count{font-size:10.5px;padding:1px 5px;}
-}
 @media (max-width:720px){
   .topbar-inner{padding:8px 14px;gap:8px;flex-wrap:wrap;}
   .brand{flex:1;}
@@ -393,9 +389,13 @@ body.modal-open{overflow:hidden;}
   .analysis p,.model-body p{font-size:14.5px;line-height:1.85;}
   .kbd-hint{display:none;}
   .paper-bar{margin-bottom:10px;}
-  .paper-tabs{width:100%;gap:5px;}
-  .paper-tab{flex:1;justify-content:center;padding:6px 8px;gap:5px;}
+  .paper-tabs{width:100%;gap:3px;}
+  .paper-tab{flex:1;justify-content:center;padding:5px 4px;gap:2px;}
+  .paper-tab .pt-name{font-size:12px;letter-spacing:0;}
+  .paper-tab .pt-count{font-size:10px;padding:1px 4px;}
   .paper-tab .pt-tag,.paper-note{display:none;}
+  .paper-tab .pt-name{display:none;}
+  .paper-tab .pt-name.pt-short{display:inline;}
   .stage-nav{gap:8px;}
   .nav-btn{padding:10px 14px;font-size:13px;flex:1;justify-content:center;}
   .btn{padding:10px 18px;font-size:14px;}
@@ -410,6 +410,12 @@ body.modal-open{overflow:hidden;}
   .grade-btn{padding:6px 10px;font-size:12.5px;}
   .kbd-hint{display:none;}
   .toast{white-space:normal;max-width:86vw;text-align:center;}
+}
+@media (max-width:380px){
+  .paper-tabs{gap:3px;}
+  .paper-tab{padding:5px 3px;gap:2px;}
+  .paper-tab .pt-name{font-size:11px;}
+  .paper-tab .pt-count{font-size:9px;padding:1px 3px;}
 }
 </style>
 </head>
@@ -1309,15 +1315,21 @@ function renderPaperBar(){
   if (!bar) return;
   if (state.mode === 'exam') { bar.hidden = true; bar.innerHTML = ''; return; }
   bar.hidden = false;
+  bar.classList.toggle('many', PAPERS.length > 3);
   const tabs = PAPERS.map(p => {
     const on = p.id === state.currentPaper;
     const n = paperProgress(p.id);
     return `<button type="button" class="paper-tab${on ? ' is-active' : ''}" data-paper="${p.id}" role="tab" aria-selected="${on}">
-      <span class="pt-name">${p.name}</span><span class="pt-tag">${p.tag}</span><span class="pt-count">${n}/${CUR_QS.length}</span>
+      <span class="pt-name">${p.name}</span><span class="pt-name pt-short">${p.shortName || p.name}</span><span class="pt-tag">${p.tag || ''}</span><span class="pt-count">${n}/${CUR_QS.length}</span>
     </button>`;
   }).join('');
   const note = (typeof META !== 'undefined' && META.paperNote) || `${PAPERS.length} 套模拟卷 · 共 ${PAPERS.reduce((a, p) => a + p.questions.length, 0)} 题`;
   bar.innerHTML = `<div class="paper-tabs" role="tablist" aria-label="试卷选择">${tabs}</div><div class="paper-note">${note}</div>`;
+  const wrap = bar.querySelector('.paper-tabs'), act = bar.querySelector('.paper-tab.is-active');
+  if (wrap && act && wrap.scrollWidth > wrap.clientWidth + 1) {
+    const wr = wrap.getBoundingClientRect(), ar = act.getBoundingClientRect();
+    wrap.scrollLeft += (ar.left - wr.left) - (wr.width - ar.width) / 2;
+  }
 }
 
 function switchPaper(id){

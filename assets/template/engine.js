@@ -573,15 +573,21 @@ function renderPaperBar(){
   if (!bar) return;
   if (state.mode === 'exam') { bar.hidden = true; bar.innerHTML = ''; return; }
   bar.hidden = false;
+  bar.classList.toggle('many', PAPERS.length > 3);
   const tabs = PAPERS.map(p => {
     const on = p.id === state.currentPaper;
     const n = paperProgress(p.id);
     return `<button type="button" class="paper-tab${on ? ' is-active' : ''}" data-paper="${p.id}" role="tab" aria-selected="${on}">
-      <span class="pt-name">${p.name}</span><span class="pt-tag">${p.tag}</span><span class="pt-count">${n}/${CUR_QS.length}</span>
+      <span class="pt-name">${p.name}</span><span class="pt-name pt-short">${p.shortName || p.name}</span><span class="pt-tag">${p.tag || ''}</span><span class="pt-count">${n}/${CUR_QS.length}</span>
     </button>`;
   }).join('');
   const note = (typeof META !== 'undefined' && META.paperNote) || `${PAPERS.length} 套模拟卷 · 共 ${PAPERS.reduce((a, p) => a + p.questions.length, 0)} 题`;
   bar.innerHTML = `<div class="paper-tabs" role="tablist" aria-label="试卷选择">${tabs}</div><div class="paper-note">${note}</div>`;
+  const wrap = bar.querySelector('.paper-tabs'), act = bar.querySelector('.paper-tab.is-active');
+  if (wrap && act && wrap.scrollWidth > wrap.clientWidth + 1) {
+    const wr = wrap.getBoundingClientRect(), ar = act.getBoundingClientRect();
+    wrap.scrollLeft += (ar.left - wr.left) - (wr.width - ar.width) / 2;
+  }
 }
 
 function switchPaper(id){

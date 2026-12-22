@@ -4,7 +4,7 @@
 把题库数据与页面模板打包成单个离线 HTML。
 
 用法:
-    python scripts/build.py --data examples/demo/data.js --out dist/demo.html
+    python scripts/build.py --data examples/computer-networks/data.js --out dist/computer-networks.html
     python scripts/build.py --data questions.json --out dist/quiz.html
     python scripts/build.py --data a.js --out dist/quiz.html --skip-validate
 

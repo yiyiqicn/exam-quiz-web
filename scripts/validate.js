@@ -97,6 +97,7 @@ else {
     paperIds.add(p.id);
     if (!isStr(p.name)) err(`${at}.name 必须是非空字符串`);
     if (p.tag != null && typeof p.tag !== 'string') err(`${at}.tag 必须是字符串`);
+    if (p.shortName != null && typeof p.shortName !== 'string') err(`${at}.shortName 必须是字符串`);
     if (p.desc != null && typeof p.desc !== 'string') err(`${at}.desc 必须是字符串`);
     const qs = p.questions;
     if (!Array.isArray(qs) || !qs.length) { err(`${at}.questions 必须是非空数组`); return; }
