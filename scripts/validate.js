@@ -39,7 +39,9 @@ const warn = m => warns.push(m);
 const isStr = v => typeof v === 'string' && v.trim().length > 0;
 const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
 const KEYS = 'ABCDE';
-const TYPES = ['single', 'multi', 'fill', 'short', 'essay'];
+const KINDS = ['single', 'multi', 'fill', 'judge', 'subjective'];
+const LEGACY_KIND = { single: 'single', multi: 'multi', fill: 'fill', judge: 'judge', short: 'subjective', essay: 'subjective' };
+const kindOf = s => (isObj(s) ? (s.kind || LEGACY_KIND[s.id] || '') : '');
 
 const { META, SECTIONS, PAPERS, SYLLABUS } = DATA || {};
 
@@ -61,9 +63,12 @@ else {
     const at = `SECTIONS[${i}]`;
     if (!isObj(s)) { err(`${at} 必须是对象`); return; }
     if (!isStr(s.id)) err(`${at}.id 必须是非空字符串`);
-    else if (!TYPES.includes(s.id)) err(`${at}.id "${s.id}" 不在支持范围（${TYPES.join('/')}）`);
+    else if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(s.id)) err(`${at}.id 只能由字母、数字、-、_ 组成，且以字母开头`);
     if (seenIds.has(s.id)) err(`${at}.id 重复: ${s.id}`);
     seenIds.add(s.id);
+    const kind = s.kind || LEGACY_KIND[s.id];
+    if (!kind) err(`${at} 自定义题型 "${s.id}" 必须提供 kind（${KINDS.join(' / ')}）`);
+    else if (!KINDS.includes(kind)) err(`${at}.kind "${s.kind}" 不支持，只能是 ${KINDS.join(' / ')}`);
     ['name', 'short', 'desc'].forEach(k => { if (!isStr(s[k])) err(`${at}.${k} 必须是非空字符串`); });
     if (!Number.isInteger(s.from) || !Number.isInteger(s.to) || s.to < s.from) err(`${at} 的 from/to 必须是整数且 to >= from`);
     else {
@@ -75,11 +80,6 @@ else {
     if (Number(s.points) !== Number(s.per) * count) err(`${at}.points 应等于 per × 题数 = ${Number(s.per) * count}，实际为 ${s.points}`);
     ['color', 'soft'].forEach(k => { if (!/^#[0-9a-fA-F]{3,8}$/.test(String(s[k] || ''))) err(`${at}.${k} 必须是十六进制颜色，如 #1F5C4F`); });
   });
-  if (errors.length === 0) {
-    const firstType = SECTIONS[0].id, lastType = SECTIONS[SECTIONS.length - 1].id;
-    if (firstType !== 'single' && !seenIds.has('single')) warn('未包含 single 分节：单选逻辑仍可用，但请确认题型顺序');
-    void lastType;
-  }
 }
 const TOTAL = Array.isArray(SECTIONS) && SECTIONS.length ? SECTIONS[SECTIONS.length - 1].to : 0;
 const secOf = id => (SECTIONS || []).find(s => id >= s.from && id <= s.to);
@@ -109,7 +109,8 @@ else {
       if (q.id !== qi + 1) err(`${qat}.id 应为 ${qi + 1}（题号必须从 1 起严格递增），实际为 ${q.id}`);
       const sec = secOf(q.id);
       if (!sec) { err(`${qat} 题号 ${q.id} 不在任何分节范围内`); return; }
-      if (q.type !== sec.id) err(`${qat}.type 为 "${q.type}"，但题号 ${q.id} 属于分节 "${sec.id}"（${sec.name}）`);
+      const kind = kindOf(sec);
+      if (q.type !== sec.id) err(`${qat}.type 为 "${q.type}"，但题号 ${q.id} 属于分节 "${sec.id}"（${sec.name}，作答方式 ${kind || '未知'}）`);
       if (!isStr(q.stem)) err(`${qat}.stem 必须是非空字符串`);
       else {
         const normStem = q.stem.replace(/\s+/g, '');
@@ -121,17 +122,17 @@ else {
       if (q.knowledge != null && typeof q.knowledge !== 'string') err(`${qat}.knowledge 必须是字符串`);
       if (q.tip != null && typeof q.tip !== 'string') err(`${qat}.tip 必须是字符串`);
 
-      if (q.type === 'single') {
+      if (kind === 'single') {
         if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 5) err(`${qat}.options 必须是 2–5 项的数组`);
         else if (q.options.some(o => !isStr(o))) err(`${qat}.options 每项都必须是非空字符串`);
         if (!isStr(q.answer) || q.answer.length !== 1 || KEYS.indexOf(q.answer) < 0) err(`${qat}.answer 必须是单个大写字母 A–E`);
         else if (Array.isArray(q.options) && KEYS.indexOf(q.answer) >= q.options.length) err(`${qat}.answer 超出选项范围`);
         if (!isStr(q.analysis)) err(`${qat}.analysis（解析）不能为空`);
       }
-      if (q.type === 'multi') {
+      if (kind === 'multi') {
         if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 5) err(`${qat}.options 必须是 2–5 项的数组`);
         else if (q.options.some(o => !isStr(o))) err(`${qat}.options 每项都必须是非空字符串`);
-        if (!Array.isArray(q.answer) || q.answer.length < 2) err(`${qat}.answer 必须是至少含 2 个字母的数组`);
+        if (!Array.isArray(q.answer) || q.answer.length < 1) err(`${qat}.answer 必须是非空的大写字母数组`);
         else {
           const set = new Set(q.answer);
           if (set.size !== q.answer.length) err(`${qat}.answer 含重复字母`);
@@ -139,11 +140,17 @@ else {
             if (typeof k !== 'string' || KEYS.indexOf(k) < 0) err(`${qat}.answer 含非法选项 "${k}"`);
             else if (Array.isArray(q.options) && KEYS.indexOf(k) >= q.options.length) err(`${qat}.answer 中 "${k}" 超出选项范围`);
           });
+          if (q.answer.length === 1) warn(`${qat} 多选题答案只有 1 个字母（${q.answer.join('')}），如为不定项选择题可忽略`);
           if (Array.isArray(q.options) && q.answer.length >= q.options.length) warn(`${qat} 多选题答案为全选（${q.answer.join('')}），请确认是否为设计意图`);
         }
         if (!isStr(q.analysis)) err(`${qat}.analysis（解析）不能为空`);
       }
-      if (q.type === 'fill') {
+      if (kind === 'judge') {
+        if (typeof q.answer !== 'boolean') err(`${qat}.answer 必须是 true 或 false（判断题）`);
+        if (q.options != null) warn(`${qat} 判断题无需 options 字段，已忽略`);
+        if (!isStr(q.analysis)) err(`${qat}.analysis（解析）不能为空`);
+      }
+      if (kind === 'fill') {
         const blanks = (String(q.stem || '').match(/\{\{\d+\}\}/g) || []);
         if (!blanks.length) err(`${qat}.stem 中必须包含 {{1}}、{{2}}… 形式填空占位符`);
         blanks.forEach((b, i) => { if (b !== `{{${i + 1}}}`) err(`${qat}.stem 占位符必须从 {{1}} 起连续编号，发现 ${b}`); });
@@ -156,7 +163,7 @@ else {
         }
         if (!isStr(q.analysis)) err(`${qat}.analysis（解析）不能为空`);
       }
-      if (q.type === 'short' || q.type === 'essay') {
+      if (kind === 'subjective') {
         if (!isStr(q.model)) err(`${qat}.model（参考答案，可含 HTML）不能为空`);
         if (!Array.isArray(q.rubric) || !q.rubric.length) err(`${qat}.rubric（评分要点）必须是非空数组`);
         else q.rubric.forEach((r, i) => {

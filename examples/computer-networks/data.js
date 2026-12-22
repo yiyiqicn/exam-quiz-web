@@ -1,29 +1,34 @@
 /* ============================================================
- * 示例题库：计算机网络基础（1 套卷 · 12 题 · 40 分）
- * 用于演示数据格式与快速验证构建流程，覆盖五种题型。
- * 字段说明见 SKILL.md 的「数据格式」一节。
+ * 示例题库：计算机网络基础（1 套卷 · 18 题 · 50 分）
+ * 演示“题型按文档来定”：本卷按一份含 7 种题型的试卷组织——
+ * 单选、多选、判断、名词解释、填空、简答、问答，共 7 个分节。
+ * 字段说明见 references/data-schema.md。
  * ============================================================ */
 
 const META = {
   title: '计算机网络基础 · 自测题库',
   seal: '网',
-  subtitle: '示例题库 · 1 套模拟卷 · 12 题',
-  paperNote: '示例 · 1 套模拟卷 · 12 题',
+  subtitle: '示例题库 · 1 套模拟卷 · 18 题',
+  paperNote: '示例 · 1 套模拟卷 · 18 题',
   examMinutes: 30,
   storeKey: 'demo-net-quiz'
 };
 
 const SECTIONS = [
-  { id:'single', name:'单项选择题', short:'单选', from:1,  to:4,  per:2,  points:8,  color:'#1F5C4F', soft:'#E2EEE8',
+  { id:'single', name:'单项选择题', short:'单选', kind:'single',     from:1,  to:4,  per:2, points:8,  color:'#1F5C4F', soft:'#E2EEE8',
     desc:'每题 2 分，共 8 分。每题只有一个正确选项。' },
-  { id:'multi',  name:'多项选择题', short:'多选', from:5,  to:7,  per:3,  points:9,  color:'#8A5A2B', soft:'#F3E8D5',
+  { id:'multi',  name:'多项选择题', short:'多选', kind:'multi',      from:5,  to:7,  per:3, points:9,  color:'#8A5A2B', soft:'#F3E8D5',
     desc:'每题 3 分，共 9 分。每题有两个或两个以上正确选项，多选、少选、错选均不得分。' },
-  { id:'fill',   name:'填空题',     short:'填空', from:8,  to:10, per:2,  points:6,  color:'#2F5D7C', soft:'#E1EBF2',
+  { id:'judge',  name:'判断题',     short:'判断', kind:'judge',      from:8,  to:11, per:2, points:8,  color:'#4A6B3A', soft:'#E6EEDF',
+    desc:'每题 2 分，共 8 分。判断每小题的正误。' },
+  { id:'term',   name:'名词解释',   short:'名解', kind:'subjective', from:12, to:13, per:3, points:6,  color:'#7A3E5B', soft:'#F0E2EA',
+    desc:'每题 3 分，共 6 分。写出定义或要点即可，对照参考答案自评。' },
+  { id:'fill',   name:'填空题',     short:'填空', kind:'fill',       from:14, to:16, per:2, points:6,  color:'#2F5D7C', soft:'#E1EBF2',
     desc:'每题 2 分，共 6 分。每空 1 分，按标准答案评阅。' },
-  { id:'short',  name:'简答题',     short:'简答', from:11, to:11, per:7,  points:7,  color:'#9C4A2F', soft:'#F6E4DB',
-    desc:'共 7 分。写出要点即可，对照参考答案自评。' },
-  { id:'essay',  name:'问答题',     short:'问答', from:12, to:12, per:10, points:10, color:'#5B4A7A', soft:'#ECE7F3',
-    desc:'共 10 分。要求论述完整、条理清楚，对照参考答案与评分要点自评。' }
+  { id:'short',  name:'简答题',     short:'简答', kind:'subjective', from:17, to:17, per:5, points:5,  color:'#9C4A2F', soft:'#F6E4DB',
+    desc:'共 5 分。写出要点即可，对照参考答案自评。' },
+  { id:'essay',  name:'问答题',     short:'问答', kind:'subjective', from:18, to:18, per:8, points:8,  color:'#5B4A7A', soft:'#ECE7F3',
+    desc:'共 8 分。要求论述完整、条理清楚，对照参考答案与评分要点自评。' }
 ];
 
 const PAPER1_QUESTIONS = [
@@ -111,9 +116,69 @@ const PAPER1_QUESTIONS = [
     tip: '“令牌放 URL”和“密码明文存储”都是典型的不安全做法。'
   },
 
+  /* ---------------- 判断题 ---------------- */
+  {
+    id: 8, type: 'judge',
+    stem: 'TCP 提供面向连接的、可靠的数据传输服务，而 UDP 是无连接的、尽最大努力交付的传输协议。',
+    answer: true,
+    knowledge: '传输层 · TCP 与 UDP',
+    analysis: '正确。TCP 通过三次握手建立连接，并利用序号、确认、重传、流量控制和拥塞控制保证可靠交付；UDP 不建立连接，不保证可靠到达，但首部小、时延低。'
+  },
+  {
+    id: 9, type: 'judge',
+    stem: '交换机可以隔离广播域，路由器不能隔离广播域。',
+    answer: false,
+    knowledge: '网络设备 · 交换机与路由器',
+    analysis: '错误。交换机默认所有端口同属一个广播域，只能隔离冲突域；路由器不转发广播帧，可以隔离广播域。题干把二者的作用说反了。'
+  },
+  {
+    id: 10, type: 'judge',
+    stem: 'DNS 既可以使用 UDP 传输，也可以使用 TCP 传输。',
+    answer: true,
+    knowledge: '应用层 · DNS',
+    analysis: '正确。DNS 查询通常使用 UDP 53 端口，报文较长（超过 512 字节）或区域传送（AXFR/IXFR）时使用 TCP 53 端口。'
+  },
+  {
+    id: 11, type: 'judge',
+    stem: '在 IPv4 中，子网掩码 255.255.255.192 对应的网络前缀长度是 /26。',
+    answer: true,
+    knowledge: '网络层 · 子网划分',
+    analysis: '正确。255.255.255.192 的二进制形式为 24 个 1 后接 11000000，即共 26 个连续的 1，因此前缀长度为 /26，每个子网可用主机数为 2^6 − 2 = 62。'
+  },
+
+  /* ---------------- 名词解释 ---------------- */
+  {
+    id: 12, type: 'term',
+    stem: '名词解释：OSI 参考模型。',
+    knowledge: '网络体系结构 · OSI 参考模型',
+    model: `
+      <p><b>OSI 参考模型</b>是国际标准化组织（ISO）提出的开放系统互连参考模型，它将网络通信的功能划分为七个层次：物理层、数据链路层、网络层、传输层、会话层、表示层和应用层。</p>
+      <p>该模型采用分层的思想，每一层利用下一层提供的服务并向上一层提供服务，层与层之间通过接口交互，从而把复杂的网络通信问题分解为若干相对独立、易于实现的子问题，为网络协议的设计和实现提供了统一的参考框架。</p>
+    `,
+    rubric: [
+      { s: '1.5 分', p: '指出是 ISO 提出的开放系统互连参考模型，并正确列出七层名称。' },
+      { s: '1 分', p: '说明分层思想：每层利用下层服务、向上层提供服务。' },
+      { s: '0.5 分', p: '说明其作用：为协议设计与实现提供统一参考框架。' }
+    ]
+  },
+  {
+    id: 13, type: 'term',
+    stem: '名词解释：域名系统（DNS）。',
+    knowledge: '应用层 · DNS',
+    model: `
+      <p><b>DNS（Domain Name System，域名系统）</b>是互联网中把域名解析为 IP 地址的分布式数据库系统，采用层次化的域名空间和分布式管理机制。</p>
+      <p>它通过本地缓存、递归查询和迭代查询等方式，将便于人类记忆的域名（如 www.example.com）转换为计算机通信所需的 IP 地址，是互联网应用层的基础服务之一，默认使用 UDP 53 端口，区域传送等场景使用 TCP 53 端口。</p>
+    `,
+    rubric: [
+      { s: '1.5 分', p: '指出 DNS 是把域名解析为 IP 地址的分布式数据库/系统。' },
+      { s: '1 分', p: '说明层次化域名空间或分布式管理机制。' },
+      { s: '0.5 分', p: '提到递归/迭代查询或默认使用 UDP 53 端口。' }
+    ]
+  },
+
   /* ---------------- 填空题 ---------------- */
   {
-    id: 8, type: 'fill',
+    id: 14, type: 'fill',
     stem: 'OSI 参考模型共分为 {{1}} 层；TCP/IP 体系结构常概括为应用层、传输层、{{2}} 和网络接口层四层。',
     answer: [['7', '七'], ['网际层', '网络层', 'IP 层', 'IP层']],
     knowledge: '网络体系结构 · 分层模型',
@@ -121,7 +186,7 @@ const PAPER1_QUESTIONS = [
     tip: '注意 TCP/IP 的四层叫法：网际层 = 网络层 = IP 层。'
   },
   {
-    id: 9, type: 'fill',
+    id: 15, type: 'fill',
     stem: 'IPv4 中 C 类地址的默认子网掩码是 {{1}}；将其等分为 4 个子网后，子网掩码变为 {{2}}。',
     answer: [['255.255.255.0'], ['255.255.255.192', '/26']],
     knowledge: '网络层 · 子网划分',
@@ -129,7 +194,7 @@ const PAPER1_QUESTIONS = [
     tip: '借 n 位可划分 2^n 个子网；掩码最后一段按“连续 1”计算：128、192、224、240、248、252、254。'
   },
   {
-    id: 10, type: 'fill',
+    id: 16, type: 'fill',
     stem: 'HTTP 的默认端口号是 {{1}}，HTTPS 的默认端口号是 {{2}}。',
     answer: [['80'], ['443']],
     knowledge: '应用层 · HTTP 与 HTTPS',
@@ -139,7 +204,7 @@ const PAPER1_QUESTIONS = [
 
   /* ---------------- 简答题 ---------------- */
   {
-    id: 11, type: 'short',
+    id: 17, type: 'short',
     stem: '简述 TCP 建立连接的三次握手过程，并说明为什么需要三次握手。',
     knowledge: '传输层 · TCP 连接管理',
     model: `
@@ -154,16 +219,16 @@ const PAPER1_QUESTIONS = [
       <div class="flow"><span>客户端 SYN (seq=x)</span><i>→</i><span>服务器 SYN+ACK (seq=y, ack=x+1)</span><i>→</i><span>客户端 ACK (ack=y+1)</span><i>→</i><span>连接建立</span></div>
     `,
     rubric: [
-      { s: '3 分', p: '三次握手过程：第一次 SYN（seq=x）、第二次 SYN+ACK（seq=y, ack=x+1）、第三次 ACK（ack=y+1），顺序与标志位正确。' },
-      { s: '2 分', p: '同步双方初始序号，为可靠传输奠定基础。' },
-      { s: '1 分', p: '确认双方的发送与接收能力均正常。' },
+      { s: '2 分', p: '三次握手过程：第一次 SYN（seq=x）、第二次 SYN+ACK（seq=y, ack=x+1）、第三次 ACK（ack=y+1），顺序与标志位正确。' },
+      { s: '1.5 分', p: '同步双方初始序号，为可靠传输奠定基础。' },
+      { s: '0.5 分', p: '确认双方的发送与接收能力均正常。' },
       { s: '1 分', p: '防止已失效的连接请求报文突然到达而建立无效连接。' }
     ]
   },
 
   /* ---------------- 问答题 ---------------- */
   {
-    id: 12, type: 'essay',
+    id: 18, type: 'essay',
     stem: '试述在浏览器地址栏输入网址到页面显示的主要过程，并说明其中涉及的主要协议。',
     knowledge: '网络综合 · 一次 Web 访问的完整流程',
     model: `
@@ -181,16 +246,16 @@ const PAPER1_QUESTIONS = [
     `,
     rubric: [
       { s: '2 分', p: '域名解析：说明 DNS 查询过程（缓存 → 递归/迭代查询），得到服务器 IP。' },
-      { s: '2 分', p: '建立连接：说明 TCP 三次握手，提及 HTTPS 时的 TLS 握手可加分点覆盖。' },
-      { s: '2 分', p: '发送请求与接收响应：HTTP 请求报文、服务器处理、HTTP 响应报文。' },
-      { s: '2 分', p: '浏览器渲染：DOM 树、样式树、渲染树、布局绘制，以及资源子请求。' },
-      { s: '2 分', p: '协议归纳：至少正确指出 DNS、TCP、IP、HTTP（HTTPS）及其作用，条理清楚。' }
+      { s: '1.5 分', p: '建立连接：说明 TCP 三次握手，提及 HTTPS 时的 TLS 握手可加分点覆盖。' },
+      { s: '1.5 分', p: '发送请求与接收响应：HTTP 请求报文、服务器处理、HTTP 响应报文。' },
+      { s: '1.5 分', p: '浏览器渲染：DOM 树、样式树、渲染树、布局绘制，以及资源子请求。' },
+      { s: '1.5 分', p: '协议归纳：至少正确指出 DNS、TCP、IP、HTTP（HTTPS）及其作用，条理清楚。' }
     ]
   }
 ];
 
 const PAPERS = [
-  { id: 'p1', name: '示例卷', tag: '格式演示', desc: '计算机网络基础示例题，用于验证五种题型的渲染与判分。', questions: PAPER1_QUESTIONS }
+  { id: 'p1', name: '示例卷', shortName: '示例卷', tag: '七种题型', desc: '按一份含单选、多选、判断、名词解释、填空、简答、问答的试卷组织。', questions: PAPER1_QUESTIONS }
 ];
 
 /* 考点速查 */

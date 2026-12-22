@@ -2,7 +2,7 @@
 
 **学科无关的刷题网页生成工作流（Agent Skill）**：把任意学科的复习提纲、教材、课件或笔记，变成**单文件、离线、可交互**的刷题网页——练习模式、模拟考试、自动判分、错题回顾、考点速查，一个 HTML 双击即用，无外部依赖。
 
-换学科不需要改任何代码：界面与判分引擎固定在 `assets/template/`，学科差异只在 `data.js` 一份数据里。
+换学科不需要改任何代码：界面与判分引擎固定在 `assets/template/`，学科差异只在 `data.js` 一份数据里。**题型也由上传的文档决定**——文档里有哪些题型（单选、判断、名词解释、计算题、案例分析、论述……），页面就按什么题型分节；题型名称与作答方式解耦，新题型只需声明它属于五种作答方式中的哪一种。
 
 ![桌面端预览](docs/screenshot-desktop.png)
 
@@ -12,8 +12,8 @@
 
 ```
 资料（docx / pdf / md / 图片 / 网页）
-  → ① 提炼考点树（syllabus.md）
-  → ② new_subject.py 生成题库脚手架（选预设：35 题 100 分 / 18 题 60 分）
+  → ① 先看文档的题型结构，再提炼考点树（syllabus.md）
+  → ② new_subject.py --structure 按文档题型生成脚手架（题量 / 每题分值 / 作答方式）
   → ③ 按覆盖矩阵编写题目、解析、参考答案与评分要点（data.js）
   → ④ validate.js 校验 → build.py 打包
   → ⑤ 浏览器验收 → 交付单文件 HTML
@@ -23,7 +23,9 @@
 
 ## 特性
 
-- **五种题型**：单项选择、多项选择、填空（每空独立计分、多写法兼容）、简答、问答（参考答案 + 评分要点 + 三档自评）
+- **题型按文档来定**：分节名称与题量完全照搬文档题型，题型名称（`id`）与作答方式（`kind`）解耦
+- **五种作答方式**：单选、多选（含不定项）、判断（√ / ×，点击即判）、填空（每空独立计分、多写法兼容）、主观（参考答案 + 评分要点 + 三档自评，适用于名词解释、计算、辨析、案例分析、论述等任意命名题型）
+- **内置题型别名**：`single` `multi` `judge` `fill` `term` `short` `calc` `analysis` `case` `essay` `qa`，也可用任意自定义 `id` 配合 `kind` 声明作答方式
 - **多套模拟卷**：每套独立保存进度与成绩，切换即用
 - **模拟考试**：限时倒计时、交卷前不显示答案、超时自动交卷、成绩单（总分 / 各题型得分 / 用时 / 错题号）
 - **练习模式**：即时判分与详细解析、易错提醒、错题一键重做
@@ -51,10 +53,17 @@ Copy-Item -Recurse exam-quiz-web "$env:USERPROFILE\.workbuddy-ai\skills\"
 需要 Python 3.8+；校验需要 Node.js（可选，未安装时 `build.py` 会提示并跳过校验）。
 
 ```bash
-# 换学科：为新学科生成脚手架（data.js 骨架）
+# 换学科：按文档题型结构生成脚手架（data.js 骨架）
+# --structure "题型id:题数:每题分值[:作答方式]"；题型 id 可自由命名，作答方式缺省时按内置别名推断
 python scripts/new_subject.py --title "高等数学 · 自测题库" --seal 数 \
-  --store-key math-quiz --preset standard-100 --papers 3 \
+  --store-key math-quiz --papers 3 --minutes 120 \
+  --structure "single:10:2,fill:10:2,calc:6:5,short:4:5,essay:2:10" \
   --syllabus syllabus.md --out subjects/math/data.js
+
+# 文档没有明确题型结构时，也可用预设（standard-100 / compact-60 / general-100）
+python scripts/new_subject.py --title "教育学 · 自测题库" --seal 教 \
+  --store-key edu-quiz --preset general-100 --papers 3 \
+  --syllabus syllabus.md --out subjects/edu/data.js
 
 # 校验
 node scripts/validate.js subjects/math/data.js
@@ -69,7 +78,7 @@ python scripts/build.py --data examples/cartography/data.js --out dist/cartograp
 
 仓库里已有构建好的示例，可直接打开体验：
 
-- `examples/computer-networks/computer-networks-quiz.html` —— 计算机网络基础，1 套卷 12 题 40 分（小示例）
+- `examples/computer-networks/computer-networks-quiz.html` —— 计算机网络基础，**7 种题型 18 题 50 分**（演示题型按文档来定：单选、多选、判断、名词解释、填空、简答、问答）
 - `examples/cartography/cartography-quiz.html` —— 地图学，**5 套模拟卷 175 题**（完整成品）
 
 ## 示例：地图学 5 套卷
@@ -93,7 +102,7 @@ exam-quiz-web/
 ├── LICENSE                  # MIT
 ├── assets/
 │   ├── template/            # head.html（骨架+样式）、engine.js（引擎）、tail.html
-│   └── presets/             # standard-100.json、compact-60.json
+│   └── presets/             # standard-100.json、compact-60.json、general-100.json
 ├── scripts/
 │   ├── new_subject.py       # 换学科脚手架
 │   ├── validate.js          # 题库结构校验器
@@ -103,7 +112,7 @@ exam-quiz-web/
 │   ├── data-schema.md       # 数据字段全表
 │   └── question-design.md   # 学科无关的出题规范
 ├── examples/
-│   ├── computer-networks/   # 12 题小示例（计算机网络基础）
+│   ├── computer-networks/   # 7 种题型 18 题小示例（计算机网络基础）
 │   └── cartography/         # 175 题完整示例（地图学 5 套卷）
 └── docs/                    # 截图
 ```
@@ -111,11 +120,12 @@ exam-quiz-web/
 ## 校验器会检查什么
 
 - `META` 必填字段、`storeKey` 字符集、`examMinutes` 为正数
-- `SECTIONS` 题号从 1 连续、`points = per × 题数`、颜色格式
-- 每套卷题量与总题号一致、题号 1..N 递增、`type` 与所属分节一致
-- 单选 / 多选答案合法且在选项范围内、解析非空
+- `SECTIONS` 题号从 1 连续、`points = per × 题数`、颜色格式、`id` 为字母开头的合法标识
+- 每个分节都有有效作答方式 `kind`（`single` / `multi` / `judge` / `fill` / `subjective`）；自定义题型 `id` 必须显式给出 `kind`，旧数据缺省时按内置别名推断
+- 每套卷题量与总题号一致、题号 1..N 递增、`type` 与所属分节 `id` 一致
+- 单选答案合法且在选项范围内；多选答案合法且至少 1 个（只有 1 个时提示）；判断题 `answer` 为布尔值；解析非空
 - 填空题 `{{n}}` 占位符连续、与 `answer` 组数一致、每组答案非空
-- 主观题 `model` 与 `rubric` 完整、每条评分要点含 `s` 与 `p`
+- 主观题（`kind: 'subjective'`）`model` 与 `rubric` 完整、每条评分要点含 `s` 与 `p`
 - `SYLLABUS` 结构；跨卷重复题干、多选全选等给出提示
 
 ## 许可

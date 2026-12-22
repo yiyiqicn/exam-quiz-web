@@ -6,6 +6,9 @@ const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 const STORE_KEY = (typeof META !== 'undefined' && META.storeKey) || 'quiz-state-v1';
 const EXAM_MINUTES = (typeof META !== 'undefined' && META.examMinutes) || 120;
+/* 题型名称（分节 id）与作答方式（kind）解耦：文档给什么题型，分节就叫什么 id，kind 决定作答与判分方式 */
+const LEGACY_KIND = { single:'single', multi:'multi', fill:'fill', judge:'judge', short:'subjective', essay:'subjective' };
+SECTIONS.forEach(s => { if (!s.kind) s.kind = LEGACY_KIND[s.id] || s.id; });
 function sectionOf(q){
   for (const s of SECTIONS) if (q.id >= s.from && q.id <= s.to) return s;
   return SECTIONS[0];
@@ -13,7 +16,21 @@ function sectionOf(q){
 const PAPER_IDS = PAPERS.map(p => p.id);
 const PAPER_MAPS = {};
 PAPERS.forEach(p => {
-  p.questions.forEach(q => { const s = sectionOf(q); q.points = s.per; q.sec = s.id; });
+  p.questions.forEach(q => {
+    const s = sectionOf(q);
+    q.points = s.per; q.sec = s.id; q.secKind = s.kind;
+    if (s.kind === 'judge') {
+      q.judge = true;
+      q.options = ['正确', '错误'];
+      const ans = q.answer;
+      q.answer = (ans === true || ans === 'T' || ans === 't' || ans === 'A' || ans === '√' || ans === '对' || ans === '正确') ? 'A' : 'B';
+      q.type = 'single';
+    } else if (s.kind === 'subjective') {
+      q.type = 'short';
+    } else {
+      q.type = s.kind;
+    }
+  });
   PAPER_MAPS[p.id] = new Map(p.questions.map(q => [q.id, q]));
 });
 let ACTIVE_PAPER = PAPERS[0];
@@ -332,8 +349,9 @@ function optionsHTML(q, a, submitted){
     } else if (selected) {
       cls += ' selected';
     }
+    const keyLabel = q.judge ? (i === 0 ? '√' : '×') : key;
     return `<button type="button" class="${cls}" data-opt="${key}" ${submitted ? 'disabled' : ''} aria-pressed="${selected ? 'true' : 'false'}">
-      <span class="key">${key}</span>
+      <span class="key">${keyLabel}</span>
       <span class="opt-text">${text}</span>
       <span class="mark">${mark}</span>
     </button>`;
@@ -421,7 +439,8 @@ function feedbackHTML(q, a){
     return html;
   }
 
-  const correctAns = q.type === 'single' ? q.answer : q.answer.join('、');
+  const optText = k => { const oi = 'ABCDE'.indexOf(k); return (q.judge && oi >= 0 && q.options) ? q.options[oi] : k; };
+  const correctAns = q.type === 'single' ? optText(q.answer) : q.answer.join('、');
   let banner = '';
   if (q.type === 'fill') {
     const n = (a.blankOk || []).filter(Boolean).length;
@@ -430,7 +449,7 @@ function feedbackHTML(q, a){
   } else if (a.correct) {
     banner = resultHTML('ok', '回答正确', '', `+${q.points} 分`);
   } else {
-    const your = q.type === 'single' ? (a.value || '未作答') : (Array.isArray(a.value) && a.value.length ? a.value.slice().sort().join('、') : '未作答');
+    const your = q.type === 'single' ? (a.value ? optText(a.value) : '未作答') : (Array.isArray(a.value) && a.value.length ? a.value.slice().sort().join('、') : '未作答');
     banner = resultHTML('bad', '回答错误', `你的答案：${your}　·　正确答案：${correctAns}`, `0 / ${q.points} 分`);
   }
   let ansLine = '';
