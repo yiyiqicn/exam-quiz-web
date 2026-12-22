@@ -1,0 +1,3031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>地图学 · 自测题库</title>
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B4452F'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23FBF3E6' font-family='SimSun,serif'%3E%E5%9B%BE%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F3EEE3;
+  --paper-2:#F9F6EE;
+  --card:#FCFAF4;
+  --paper-3:#EAE3D2;
+  --ink:#22302E;
+  --ink-2:#465652;
+  --ink-3:#7B8883;
+  --line:#DDD4C1;
+  --line-2:#C9BEA6;
+  --accent:#1F5C4F;
+  --accent-2:#2C7566;
+  --accent-soft:#E2EEE8;
+  --gold:#A9792F;
+  --gold-soft:#F5EAD3;
+  --correct:#2C7A5B;
+  --correct-bg:#E6F1E9;
+  --correct-line:#B9D8C6;
+  --wrong:#B4452F;
+  --wrong-bg:#F8E6DF;
+  --wrong-line:#E7BFB2;
+  --pending:#8A6A2A;
+  --pending-bg:#F7EEDB;
+  --shadow:0 24px 50px -34px rgba(34,48,46,.45);
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif;
+  --num:"Georgia","Times New Roman",serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1100px 460px at 88% -8%, rgba(169,121,47,.13), transparent 62%),
+    radial-gradient(900px 420px at -8% 4%, rgba(31,92,79,.10), transparent 60%),
+    linear-gradient(rgba(34,48,46,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,48,46,.032) 1px, transparent 1px);
+  background-size:auto,auto,26px 26px,26px 26px;
+  background-attachment:fixed;
+  min-height:100vh;
+}
+button{font-family:inherit;color:inherit;}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+[hidden]{display:none !important;}
+.sprite{position:absolute;width:0;height:0;overflow:hidden;}
+.ico{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px;}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(246,242,233,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:10px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0;}
+.brand-seal{width:42px;height:42px;border-radius:10px;background:linear-gradient(145deg,#C6583E,#9C3A26);color:#FBF3E6;font-family:var(--serif);font-weight:700;font-size:23px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,248,235,.32),0 8px 16px -10px rgba(156,58,38,.85);flex:none;}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+.brand-text strong{font-family:var(--serif);font-size:19px;letter-spacing:.05em;white-space:nowrap;}
+.brand-text small{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;white-space:nowrap;margin-top:2px;}
+.topbar-ctrl{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end;}
+.mode-switch{display:flex;background:var(--paper-3);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;}
+.mode-switch button{border:0;background:transparent;padding:7px 15px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.18s;white-space:nowrap;}
+.mode-switch button:hover{color:var(--ink);}
+.mode-switch button.is-active{background:var(--ink);color:#FBF8F0;box-shadow:0 4px 10px -6px rgba(34,48,46,.7);}
+.timer-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--gold-soft);border:1px solid #E3D0A9;color:#6E521F;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.timer-chip.warn{background:#FBE9D2;border-color:#E9C48F;color:#8A5215;}
+.timer-chip.danger{background:var(--wrong-bg);border-color:var(--wrong-line);color:var(--wrong);animation:pulse 1.2s infinite;}
+@keyframes pulse{50%{opacity:.6;}}
+.stat-chips{display:flex;gap:6px;}
+.chip{display:inline-flex;align-items:baseline;gap:5px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid var(--line);font-size:12px;color:var(--ink-3);white-space:nowrap;}
+.chip b{font-family:var(--num);font-size:14px;color:var(--ink);font-weight:700;}
+.ghost-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5);font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.16s;white-space:nowrap;}
+.ghost-btn:hover{border-color:var(--ink-2);color:var(--ink);background:#fff;}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.6);display:inline-grid;place-items:center;cursor:pointer;color:var(--ink-2);flex:none;}
+.icon-btn:hover{border-color:var(--ink);color:var(--ink);}
+.mobile-only{display:none;}
+
+/* ---------- Shell ---------- */
+.shell{max-width:1240px;margin:0 auto;padding:26px 26px 70px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start;}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:sticky;top:86px;display:flex;flex-direction:column;gap:11px;max-height:calc(100vh - 104px);overflow-y:auto;padding:2px 4px 10px 2px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:99px;}
+.side-mobile-head{display:none;}
+.panel{background:rgba(252,250,244,.88);border:1px solid var(--line);border-radius:16px;padding:14px 15px;}
+.progress-panel{display:flex;gap:13px;align-items:center;background:linear-gradient(160deg,#FCFAF4,#F2ECDD);}
+.ring{position:relative;width:84px;height:84px;flex:none;}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg);display:block;}
+.ring .track{fill:none;stroke:var(--paper-3);stroke-width:7;}
+.ring .bar{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .5s ease;}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;}
+.ring-label b{font-family:var(--num);font-size:23px;font-weight:700;letter-spacing:-.01em;}
+.ring-label span{font-size:10px;color:var(--ink-3);letter-spacing:.04em;margin-top:2px;}
+.progress-info{min-width:0;flex:1;}
+.p-kicker{font-size:11px;color:var(--ink-3);letter-spacing:.14em;}
+.p-sub{font-family:var(--num);font-size:14.5px;color:var(--ink-2);margin-top:3px;font-weight:600;}
+.p-bar{height:6px;border-radius:99px;background:var(--paper-3);overflow:hidden;margin:8px 0 7px;}
+.p-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s ease;}
+.p-meta{font-size:11.5px;color:var(--ink-3);line-height:1.55;}
+.panel-title{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin:0 0 10px;display:flex;align-items:center;gap:7px;font-weight:700;}
+.panel-title::before{content:"";width:3px;height:13px;background:var(--gold);border-radius:2px;}
+.sec-item{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border-radius:11px;border:1px solid transparent;background:transparent;cursor:pointer;text-align:left;transition:.16s;}
+.sec-item:hover{background:rgba(31,92,79,.06);}
+.sec-item.is-active{background:#fff;border-color:var(--line);box-shadow:0 8px 18px -16px rgba(34,48,46,.55);}
+.sec-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--sec);box-shadow:0 0 0 3px var(--sec-soft);}
+.sec-main{flex:1;min-width:0;}
+.sec-name{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline;}
+.sec-name em{font-style:normal;font-family:var(--num);font-size:12px;color:var(--ink-3);font-weight:400;}
+.sec-prog{height:3px;border-radius:99px;background:var(--paper-3);margin-top:6px;overflow:hidden;}
+.sec-prog i{display:block;height:100%;width:0;background:var(--sec);border-radius:99px;transition:width .35s;}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.panel-head .panel-title{margin:0;}
+.filter-chips{display:flex;gap:2px;background:var(--paper-3);padding:2px;border-radius:99px;}
+.filter-chips button{border:0;background:transparent;font-size:11.5px;padding:4px 9px;border-radius:99px;color:var(--ink-2);cursor:pointer;font-weight:600;white-space:nowrap;}
+.filter-chips button.is-active{background:#fff;color:var(--ink);box-shadow:0 2px 6px -3px rgba(0,0,0,.25);}
+body.exam-live .filter-chips{display:none;}
+.pal-group{margin-bottom:10px;}
+.pal-group:last-child{margin-bottom:0;}
+.pal-label{font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
+.pal-label i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sec);margin-right:4px;vertical-align:1px;}
+.pal-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;}
+.pal-btn{aspect-ratio:1/1;border:1px solid var(--line);border-radius:7px;background:#FDFBF6;font-family:var(--num);font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .14s,border-color .14s,background .14s;position:relative;}
+.pal-btn:hover{border-color:var(--sec);color:var(--sec);transform:translateY(-1px);}
+.pal-btn.is-correct{background:var(--correct-bg);border-color:var(--correct-line);color:#1E6248;}
+.pal-btn.is-wrong{background:var(--wrong-bg);border-color:var(--wrong-line);color:var(--wrong);}
+.pal-btn.is-partial{background:var(--gold-soft);border-color:#E3CFA8;color:#7A5A22;}
+.pal-btn.is-pending{background:#FBF4E4;border-color:#E0C99A;color:#8A6A2A;border-style:dashed;}
+.pal-btn.is-done{background:var(--ink);border-color:var(--ink);color:#FBF8F0;}
+.pal-btn.is-dim{opacity:.25;}
+.pal-btn.is-current{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent);z-index:1;}
+.legend{display:flex;flex-wrap:wrap;gap:4px 11px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-3);}
+.legend span{display:inline-flex;align-items:center;gap:4px;}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;border:1px solid var(--line-2);background:#FDFBF6;}
+.legend i.lg-ok{background:var(--correct-bg);border-color:var(--correct-line);}
+.legend i.lg-bad{background:var(--wrong-bg);border-color:var(--wrong-line);}
+.legend i.lg-part{background:var(--gold-soft);border-color:#E3CFA8;}
+.legend i.lg-pend{background:#FBF4E4;border-color:#E0C99A;border-style:dashed;}
+.legend i.lg-done{background:var(--ink);border-color:var(--ink);}
+.tools-panel{display:flex;gap:8px;padding:10px;}
+.tool-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:#FDFBF6;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.15s;white-space:nowrap;}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent);background:#fff;}
+
+/* ---------- Paper bar ---------- */
+.paper-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.paper-tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;}
+.paper-tabs::-webkit-scrollbar{display:none;}
+.paper-tab{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(252,250,244,.82);cursor:pointer;font-size:13px;color:var(--ink-2);white-space:nowrap;transition:.16s;}
+.paper-tab:hover{border-color:var(--accent);color:var(--accent);background:#fff;}
+.paper-tab .pt-name{font-weight:700;font-family:var(--serif);letter-spacing:.03em;font-size:13.5px;}
+.paper-tab .pt-tag{font-size:11px;color:var(--ink-3);}
+.paper-tab .pt-count{font-family:var(--num);font-size:11.5px;color:var(--ink-3);background:var(--paper-3);border-radius:99px;padding:1px 7px;}
+.paper-tab.is-active{background:var(--ink);border-color:var(--ink);color:#FBF8F0;box-shadow:0 8px 16px -12px rgba(34,48,46,.8);}
+.paper-tab.is-active .pt-tag,.paper-tab.is-active .pt-count{color:rgba(251,248,240,.78);}
+.paper-tab.is-active .pt-count{background:rgba(255,255,255,.16);}
+.paper-note{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap;}
+
+/* ---------- Stage ---------- */
+.stage{min-width:0;}
+.exam-banner{display:flex;align-items:center;gap:10px;padding:10px 15px;border-radius:13px;margin-bottom:13px;font-size:13.5px;border:1px solid;line-height:1.55;flex-wrap:wrap;}
+.exam-banner.live{background:var(--gold-soft);border-color:#E3CFA8;color:#6E521F;}
+.exam-banner.done{background:var(--accent-soft);border-color:#BBD6CB;color:#1B5346;}
+.exam-banner .grow{flex:1;min-width:160px;}
+.exam-banner b{font-weight:700;}
+.q-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 34px 30px;box-shadow:var(--shadow);overflow:hidden;--sec:#1F5C4F;--sec-soft:#E2EEE8;}
+.q-card::after{content:"";position:absolute;right:-46px;top:-56px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 35% 35%, var(--sec-soft), transparent 68%);opacity:.95;pointer-events:none;}
+.q-inner{position:relative;z-index:1;}
+.q-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px;}
+.q-sec{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--sec-soft);color:var(--sec);font-size:12.5px;font-weight:700;letter-spacing:.03em;}
+.q-sec i{width:6px;height:6px;border-radius:50%;background:var(--sec);}
+.q-index{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+.q-points{margin-left:auto;font-family:var(--num);font-size:12.5px;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:4px 11px;border-radius:999px;white-space:nowrap;}
+.q-points b{font-size:15px;color:var(--ink);}
+.q-stem{font-size:19px;line-height:1.8;font-weight:700;margin:0 0 21px;letter-spacing:.01em;color:var(--ink);}
+.options{display:flex;flex-direction:column;gap:10px;}
+.option{display:flex;align-items:flex-start;gap:13px;width:100%;text-align:left;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#FDFBF6;font:inherit;font-size:16px;line-height:1.65;color:var(--ink);cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s,transform .16s;}
+.option:hover:not(:disabled){border-color:var(--accent);background:#fff;box-shadow:0 8px 18px -14px rgba(31,92,79,.55);transform:translateY(-1px);}
+.option .key{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--num);font-weight:700;font-size:13.5px;color:var(--ink-2);background:var(--paper);margin-top:1px;transition:.16s;}
+.option .opt-text{flex:1;min-width:0;}
+.option .mark{flex:none;width:22px;height:22px;display:grid;place-items:center;margin-top:4px;}
+.option .mark svg{width:17px;height:17px;}
+.option.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent);}
+.option.selected .key{background:var(--accent);border-color:var(--accent);color:#fff;}
+.option.correct{border-color:#4E9A7C;background:var(--correct-bg);box-shadow:inset 0 0 0 1px #4E9A7C;}
+.option.correct .key{background:var(--correct);border-color:var(--correct);color:#fff;}
+.option.correct .mark{color:var(--correct);}
+.option.wrong{border-color:#C96852;background:var(--wrong-bg);box-shadow:inset 0 0 0 1px #C96852;}
+.option.wrong .key{background:var(--wrong);border-color:var(--wrong);color:#fff;}
+.option.wrong .mark{color:var(--wrong);}
+.option.dim{opacity:.52;}
+.option:disabled{cursor:default;}
+.q-actions{display:flex;align-items:center;gap:12px;margin-top:19px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:11px 22px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.16s;white-space:nowrap;line-height:1.4;}
+.btn.primary{background:var(--ink);color:#FBF8F0;box-shadow:0 10px 20px -14px rgba(34,48,46,.9);}
+.btn.primary:hover:not(:disabled){background:#1A2725;transform:translateY(-1px);}
+.btn.primary:disabled{opacity:.32;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn.accent{background:var(--accent);color:#fff;box-shadow:0 10px 20px -14px rgba(31,92,79,.9);}
+.btn.accent:hover:not(:disabled){background:#184C41;transform:translateY(-1px);}
+.btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2);}
+.btn.ghost:hover{border-color:var(--ink-2);background:rgba(255,255,255,.6);}
+.btn.danger{background:var(--wrong);color:#fff;}
+.btn.danger:hover{background:#9C3824;}
+.btn.sm{padding:7px 14px;font-size:13px;border-radius:9px;}
+.action-hint{font-size:12.5px;color:var(--ink-3);line-height:1.6;}
+
+/* ---------- Feedback & analysis ---------- */
+.feedback{margin-top:21px;padding-top:19px;border-top:1px dashed var(--line-2);animation:rise .3s ease both;}
+@keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.result{display:flex;align-items:center;gap:11px;padding:11px 15px;border-radius:13px;border:1px solid;flex-wrap:wrap;}
+.result .r-ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;}
+.result .r-ico svg{width:15px;height:15px;}
+.result .r-main{font-weight:700;font-size:15.5px;}
+.result .r-sub{font-size:13px;opacity:.88;font-weight:400;margin-top:1px;}
+.result .r-score{margin-left:auto;font-family:var(--num);font-size:19px;font-weight:700;white-space:nowrap;}
+.result.ok{background:var(--correct-bg);border-color:var(--correct-line);color:#1C5B44;}
+.result.ok .r-ico{background:var(--correct);}
+.result.bad{background:var(--wrong-bg);border-color:var(--wrong-line);color:#8C3320;}
+.result.bad .r-ico{background:var(--wrong);}
+.result.pending{background:var(--pending-bg);border-color:#E3CFA8;color:#6E521F;}
+.result.pending .r-ico{background:var(--gold);}
+.ans-line{display:flex;flex-wrap:wrap;gap:7px 10px;margin-top:11px;font-size:13px;color:var(--ink-2);align-items:center;}
+.ans-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.5;}
+.ans-chip em{font-style:normal;font-family:var(--num);color:var(--ink-3);font-weight:400;font-size:12px;}
+.ans-chip.ok{color:#1C5B44;border-color:var(--correct-line);background:var(--correct-bg);}
+.ans-chip.bad{color:var(--wrong);border-color:var(--wrong-line);background:var(--wrong-bg);}
+.analysis{margin-top:13px;background:#FAF7EF;border:1px solid var(--line);border-radius:15px;padding:17px 20px 16px;}
+.analysis-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;}
+.a-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.08em;color:var(--sec);}
+.a-tag::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--sec);}
+.kp{margin-left:auto;font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.65);white-space:nowrap;}
+.analysis p{font-size:15px;line-height:1.9;color:#33423F;margin:0 0 10px;text-align:justify;}
+.analysis p:last-child{margin-bottom:0;}
+.analysis b{color:var(--ink);}
+.tip{margin-top:11px;padding:10px 13px;background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 9px 9px 0;font-size:13.5px;line-height:1.75;color:#6B4E1F;}
+.tip b{display:inline-block;margin-right:6px;color:#8A5F1D;letter-spacing:.04em;}
+.model-body p{font-size:15px;line-height:1.9;color:#33423F;margin:0 0 10px;text-align:justify;}
+.model-body p:last-child{margin-bottom:0;}
+.model-body .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 2px;padding:11px 13px;background:#fff;border:1px dashed var(--line-2);border-radius:12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.6;}
+.model-body .flow i{font-style:normal;color:var(--gold);font-weight:700;}
+.model-body .flow span{padding:3px 8px;background:var(--accent-soft);border-radius:7px;color:#1B5346;}
+.rubric{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line-2);}
+.rubric h5{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;color:var(--ink-2);font-weight:700;}
+.rubric ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.rubric li{display:flex;gap:10px;font-size:13.5px;line-height:1.65;color:#3B4A46;align-items:flex-start;}
+.rubric li .pts{flex:none;min-width:46px;text-align:center;font-family:var(--num);font-size:11.5px;font-weight:700;color:#1B5346;background:var(--accent-soft);border-radius:6px;padding:2px 6px;white-space:nowrap;}
+.grade-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:13px;background:var(--paper-2);border:1px solid var(--line);}
+.grade-row .g-label{font-size:13px;color:var(--ink-2);font-weight:600;margin-right:2px;}
+.redo-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:13px;font-size:12.5px;color:var(--ink-3);}
+.redo-row .btn{padding:6px 12px;font-size:12.5px;}
+.grade-btn{border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.15s;}
+.grade-btn:hover{border-color:var(--accent);color:var(--accent);}
+.grade-btn.g-full.is-on{background:var(--correct-bg);border-color:var(--correct);color:#1C5B44;}
+.grade-btn.g-half.is-on{background:var(--gold-soft);border-color:var(--gold);color:#6E521F;}
+.grade-btn.g-none.is-on{background:var(--wrong-bg);border-color:var(--wrong);color:#8C3320;}
+.draft-wrap{margin-top:2px;}
+.draft{width:100%;min-height:116px;border:1px solid var(--line);border-radius:13px;background:#FDFBF6;padding:13px 15px;font:inherit;font-size:15px;line-height:1.8;resize:vertical;outline:none;color:var(--ink);transition:.15s;display:block;}
+.draft:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(31,92,79,.12);}
+.draft-hint{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-3);margin-top:6px;flex-wrap:wrap;}
+.my-draft{margin:0 0 13px;padding:11px 14px;border-left:3px solid var(--line-2);background:rgba(255,255,255,.6);border-radius:0 10px 10px 0;font-size:14px;line-height:1.8;color:var(--ink-2);white-space:pre-wrap;}
+.my-draft b{display:block;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:3px;font-weight:600;}
+.blank-input{width:9em;max-width:100%;border:0;border-bottom:2px solid var(--accent);background:rgba(31,92,79,.06);padding:1px 8px 3px;font:inherit;font-size:.94em;font-weight:600;color:var(--accent);text-align:center;border-radius:6px 6px 0 0;outline:none;transition:.15s;margin:0 2px;vertical-align:baseline;}
+.blank-input::placeholder{color:var(--ink-3);font-weight:400;opacity:.5;}
+.blank-input:focus{background:#fff;border-color:var(--gold);box-shadow:0 3px 0 -1px rgba(169,121,47,.25);}
+.blank-input.ok{color:#1C5B44;border-color:#4E9A7C;background:var(--correct-bg);}
+.blank-input.bad{color:var(--wrong);border-color:#C96852;background:var(--wrong-bg);}
+.stage-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;}
+.nav-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:12px;border:1px solid var(--line-2);background:rgba(252,250,244,.82);font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.16s;white-space:nowrap;}
+.nav-btn:hover:not(:disabled){border-color:var(--ink);color:var(--ink);background:#fff;transform:translateY(-1px);}
+.nav-btn:disabled{opacity:.36;cursor:not-allowed;}
+.nav-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 20px -14px rgba(31,92,79,.9);}
+.nav-btn.primary:hover:not(:disabled){background:#184C41;color:#fff;}
+.nav-btn.exam-finish{background:var(--wrong);border-color:var(--wrong);color:#fff;box-shadow:0 10px 20px -14px rgba(180,69,47,.9);}
+.nav-btn.exam-finish:hover:not(:disabled){background:#9C3824;color:#fff;}
+.kbd-hint{font-size:11.5px;color:var(--ink-3);text-align:center;line-height:1.7;}
+.kbd-hint kbd{font-family:var(--num);font-size:11px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:#FDFBF6;color:var(--ink-2);margin:0 1px;}
+.empty-card{text-align:center;padding:64px 24px 58px;}
+.empty-mark{width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,#C6583E,#9C3A26);color:#FBF3E6;font-family:var(--serif);font-size:28px;font-weight:700;display:grid;place-items:center;margin:0 auto 18px;box-shadow:inset 0 0 0 2px rgba(255,248,235,.3);}
+.empty-card h2{font-family:var(--serif);font-size:21px;margin:0 0 8px;letter-spacing:.04em;}
+.empty-card p{font-size:14px;color:var(--ink-3);margin:0 0 20px;line-height:1.7;}
+
+/* ---------- Modal ---------- */
+.modal-root{position:fixed;inset:0;z-index:90;background:rgba(22,32,30,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;overflow-y:auto;}
+.modal{width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:pop .22s ease both;}
+.modal.wide{width:min(700px,100%);}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985);}to{opacity:1;transform:none;}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.modal-title{font-family:var(--serif);font-size:21px;letter-spacing:.04em;margin:0;font-weight:700;}
+.modal-sub{font-size:12.5px;color:var(--ink-3);margin-top:4px;line-height:1.6;}
+.modal-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink-2);flex:none;}
+.modal-close:hover{border-color:var(--ink);color:var(--ink);}
+.modal-body p{font-size:14.5px;line-height:1.85;color:#33423F;margin:0 0 10px;}
+.modal-body p:last-child{margin-bottom:0;}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.report-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:2px 0 18px;border-bottom:1px dashed var(--line-2);}
+.score-ring{position:relative;width:132px;height:132px;flex:none;}
+.score-ring svg{width:132px;height:132px;transform:rotate(-90deg);display:block;}
+.score-ring .track{fill:none;stroke:var(--paper-3);stroke-width:9;}
+.score-ring .val{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s ease;}
+.score-ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;}
+.score-ring-label b{font-family:var(--num);font-size:38px;font-weight:700;letter-spacing:-.01em;}
+.score-ring-label span{font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-top:5px;}
+.report-summary{flex:1;min-width:210px;}
+.report-summary h3{font-family:var(--serif);font-size:16px;margin:0 0 6px;letter-spacing:.04em;}
+.report-summary p{font-size:13.5px;color:var(--ink-2);margin:0 0 4px;line-height:1.7;}
+.report-summary b{font-family:var(--num);font-size:15px;color:var(--ink);}
+.sec-rows{display:flex;flex-direction:column;gap:9px;margin:16px 0 4px;}
+.sec-row{display:flex;align-items:center;gap:9px;font-size:13.5px;}
+.sr-dot{width:8px;height:8px;border-radius:50%;flex:none;}
+.sr-name{width:84px;flex:none;font-weight:600;color:var(--ink-2);}
+.sr-count{width:54px;flex:none;color:var(--ink-3);font-size:12px;font-variant-numeric:tabular-nums;}
+.sr-bar{flex:1;height:6px;border-radius:99px;background:var(--paper-3);overflow:hidden;min-width:50px;}
+.sr-bar i{display:block;height:100%;border-radius:99px;}
+.sr-score{width:64px;text-align:right;font-family:var(--num);font-weight:700;font-size:14px;flex:none;}
+.sr-score em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--ink-3);}
+.notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 13px;border-radius:11px;background:var(--pending-bg);border:1px solid #E3CFA8;color:#6E521F;font-size:13px;line-height:1.6;}
+.notice .btn{margin-left:auto;}
+.wrong-block{margin-top:15px;}
+.wrong-block h4{font-size:12px;letter-spacing:.1em;color:var(--ink-3);margin:0 0 8px;font-weight:600;}
+.w-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.w-chip{width:34px;height:34px;border-radius:9px;border:1px solid var(--wrong-line);background:var(--wrong-bg);color:var(--wrong);font-family:var(--num);font-weight:700;font-size:13px;cursor:pointer;transition:.15s;}
+.w-chip:hover{background:var(--wrong);color:#fff;}
+.syl-group{margin-bottom:15px;}
+.syl-group:last-child{margin-bottom:0;}
+.syl-group h4{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:15px;margin:0 0 7px;letter-spacing:.04em;}
+.syl-group h4 span{width:21px;height:21px;border-radius:6px;background:var(--accent-soft);color:#1B5346;font-family:var(--num);font-size:11.5px;display:grid;place-items:center;flex:none;}
+.syl-group ul{list-style:none;margin:0;padding:0 0 0 29px;display:flex;flex-direction:column;gap:4px;}
+.syl-group li{position:relative;font-size:13.5px;line-height:1.7;color:#384743;}
+.syl-group li::before{content:"";position:absolute;left:-14px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+.help-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 14px;}
+.help-table th,.help-table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+.help-table th{font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.04em;white-space:nowrap;}
+.help-table td:nth-child(1),.help-table td:nth-child(2),.help-table td:nth-child(3),.help-table td:nth-child(4){white-space:nowrap;}
+.help-table td:nth-child(1){font-weight:600;color:var(--ink);}
+.help-table td b{font-family:var(--num);}
+.help-list{margin:0 0 12px;padding:0 0 0 18px;font-size:14px;line-height:1.85;color:#33423F;}
+.help-list li{margin-bottom:3px;}
+body.modal-open{overflow:hidden;}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,18px);background:var(--ink);color:#FBF8F0;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:120;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);white-space:nowrap;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.scrim{display:none;}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1120px){
+  .shell{grid-template-columns:minmax(0,1fr);max-width:900px;padding:18px 18px 64px;}
+  .brand{flex:1;}
+  .mobile-only{display:inline-flex;}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(336px,88vw);max-height:none;z-index:70;background:var(--paper);padding:14px 14px 26px;transform:translateX(-105%);transition:transform .26s ease;box-shadow:22px 0 50px -30px rgba(0,0,0,.55);overflow-y:auto;border-right:1px solid var(--line);}
+  body.sidebar-open .sidebar{transform:none;}
+  .side-mobile-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 2px;}
+  .side-mobile-head b{font-family:var(--serif);font-size:16px;letter-spacing:.06em;}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(22,32,30,.45);z-index:65;opacity:0;pointer-events:none;transition:.25s;}
+  body.sidebar-open .scrim{opacity:1;pointer-events:auto;}
+  .brand-text small{display:none;}
+}
+@media (max-width:380px){
+  .paper-tab{padding:6px 6px;gap:4px;}
+  .paper-tab .pt-name{font-size:12.5px;}
+  .paper-tab .pt-count{font-size:10.5px;padding:1px 5px;}
+}
+@media (max-width:380px){
+  .paper-tab{padding:6px 6px;gap:4px;}
+  .paper-tab .pt-name{font-size:12.5px;}
+  .paper-tab .pt-count{font-size:10.5px;padding:1px 5px;}
+}
+@media (max-width:720px){
+  .topbar-inner{padding:8px 14px;gap:8px;flex-wrap:wrap;}
+  .brand{flex:1;}
+  .brand-seal{width:36px;height:36px;font-size:20px;border-radius:9px;}
+  .brand-text strong{font-size:16.5px;}
+  .topbar-ctrl{gap:4px;width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow:visible;padding-bottom:0;}
+  .mode-switch button{padding:6px 8px;font-size:12px;}
+  .stat-chips{gap:4px;}
+  .chip{padding:5px 7px;font-size:11px;gap:4px;}
+  .chip b{font-size:12.5px;}
+  .topbar-ctrl .chip:nth-child(3){display:none;}
+  .ghost-btn{padding:7px 8px;font-size:12px;}
+  .ghost-btn .btn-label{display:none;}
+  .timer-chip{padding:5px 7px;font-size:12px;gap:5px;}
+  .timer-word{display:none;}
+  .shell{padding:14px 12px 60px;}
+  .q-card{padding:20px 17px 22px;border-radius:16px;}
+  .q-stem{font-size:17px;line-height:1.78;margin-bottom:17px;}
+  .option{font-size:15px;padding:11px 12px;gap:10px;border-radius:11px;}
+  .option .key{width:26px;height:26px;font-size:12.5px;}
+  .analysis{padding:14px 14px 12px;border-radius:13px;}
+  .analysis p,.model-body p{font-size:14.5px;line-height:1.85;}
+  .kbd-hint{display:none;}
+  .paper-bar{margin-bottom:10px;}
+  .paper-tabs{width:100%;gap:5px;}
+  .paper-tab{flex:1;justify-content:center;padding:6px 8px;gap:5px;}
+  .paper-tab .pt-tag,.paper-note{display:none;}
+  .stage-nav{gap:8px;}
+  .nav-btn{padding:10px 14px;font-size:13px;flex:1;justify-content:center;}
+  .btn{padding:10px 18px;font-size:14px;}
+  .modal{padding:20px 18px;border-radius:17px;}
+  .modal-title{font-size:19px;}
+  .sr-name{width:70px;font-size:13px;}
+  .sr-count{width:46px;}
+  .report-top{gap:16px;}
+  .score-ring,.score-ring svg{width:112px;height:112px;}
+  .score-ring-label b{font-size:32px;}
+  .grade-row{padding:11px 12px;}
+  .grade-btn{padding:6px 10px;font-size:12.5px;}
+  .kbd-hint{display:none;}
+  .toast{white-space:normal;max-width:86vw;text-align:center;}
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-.8 5.5-.4 8 1.2 2.5-1.6 5.2-2 8-1.2v12.6c-2.8-.8-5.5-.4-8 1.2-2.5-1.6-5.2-2-8-1.2V5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4.5M6 5h11.5l-2.6 3.6 2.6 3.6H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" id="brandHome" aria-label="返回第 1 题">
+      <span class="brand-seal" id="brandSeal">题</span>
+      <span class="brand-text">
+        <strong id="brandTitle">自测题库</strong>
+        <small id="brandSub">离线刷题 · 自动判分 · 错题回顾</small>
+      </span>
+    </a>
+    <button type="button" class="icon-btn mobile-only" id="btnCard" aria-label="打开答题卡" title="答题卡"><svg class="ico"><use href="#i-card"></use></svg></button>
+    <div class="topbar-ctrl">
+      <div class="mode-switch" role="tablist" aria-label="模式切换">
+        <button type="button" data-mode="practice" class="is-active" role="tab">练习模式</button>
+        <button type="button" data-mode="exam" role="tab">模拟考试</button>
+      </div>
+      <div class="timer-chip" id="timerChip" hidden></div>
+      <div class="stat-chips" id="statChips"></div>
+      <button type="button" class="ghost-btn" id="btnReset" title="重置当前模式的作答记录" aria-label="重置当前模式的作答记录"><svg class="ico" style="width:14px;height:14px"><use href="#i-reset"></use></svg><span class="btn-label">重置</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="答题卡与导航">
+    <div class="side-mobile-head">
+      <b>答题卡</b>
+      <button type="button" class="icon-btn" id="btnCloseSide" aria-label="收起答题卡"><svg class="ico"><use href="#i-close"></use></svg></button>
+    </div>
+
+    <section class="panel progress-panel">
+      <div class="ring">
+        <svg viewBox="0 0 84 84" aria-hidden="true">
+          <circle class="track" cx="42" cy="42" r="34"></circle>
+          <circle class="bar" id="ringBar" cx="42" cy="42" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"></circle>
+        </svg>
+        <div class="ring-label"><b id="ringScore">0</b><span id="ringSub">得分 / 100</span></div>
+      </div>
+      <div class="progress-info">
+        <div class="p-kicker" id="pKicker">答题进度</div>
+        <div class="p-sub" id="pSub">已答 0 / 35</div>
+        <div class="p-bar"><i id="pBar"></i></div>
+        <div class="p-meta" id="pMeta">尚未开始作答</div>
+      </div>
+    </section>
+
+    <section class="panel tools-panel">
+      <button type="button" class="tool-btn" id="btnSyllabus"><svg class="ico" style="width:14px;height:14px"><use href="#i-book"></use></svg>考点速查</button>
+      <button type="button" class="tool-btn" id="btnHelp"><svg class="ico" style="width:14px;height:14px"><use href="#i-info"></use></svg>答题说明</button>
+    </section>
+
+    <section class="panel">
+      <h3 class="panel-title">题型导航</h3>
+      <nav class="section-nav" id="sectionNav"></nav>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">答题卡</h3>
+        <div class="filter-chips" id="filterChips" role="group" aria-label="题目筛选">
+          <button type="button" data-filter="all" class="is-active">全部</button>
+          <button type="button" data-filter="wrong">错题</button>
+          <button type="button" data-filter="unanswered">未答</button>
+        </div>
+      </div>
+      <div class="palette" id="palette"></div>
+      <div class="legend" id="paletteLegend"></div>
+    </section>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="stage">
+    <div class="paper-bar" id="paperBar"></div>
+    <div class="exam-banner" id="examBanner" hidden></div>
+    <article class="q-card" id="qCard"></article>
+    <div class="stage-nav">
+      <button type="button" class="nav-btn" id="btnPrev"><svg class="ico"><use href="#i-left"></use></svg>上一题</button>
+      <div class="kbd-hint"><kbd>A</kbd>–<kbd>E</kbd> 选择 · <kbd>Enter</kbd> 提交 / 下一题 · <kbd>←</kbd> <kbd>→</kbd> 切换题目</div>
+      <button type="button" class="nav-btn primary" id="btnNext">下一题<svg class="ico"><use href="#i-right"></use></svg></button>
+    </div>
+  </main>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+/* ===================== 题库数据 ===================== */
+const SECTIONS = [
+  { id:'single', name:'单项选择题', short:'单选', from:1,  to:10, per:2,  points:20, color:'#1F5C4F', soft:'#E2EEE8',
+    desc:'每题 2 分，共 20 分。每题只有一个正确选项。' },
+  { id:'multi',  name:'多项选择题', short:'多选', from:11, to:20, per:3,  points:30, color:'#8A5A2B', soft:'#F3E8D5',
+    desc:'每题 3 分，共 30 分。每题有两个或两个以上正确选项，多选、少选、错选均不得分。' },
+  { id:'fill',   name:'填空题',     short:'填空', from:21, to:30, per:2,  points:20, color:'#2F5D7C', soft:'#E1EBF2',
+    desc:'每题 2 分，共 20 分。每空 1 分，按标准答案评阅。' },
+  { id:'short',  name:'简答题',     short:'简答', from:31, to:34, per:5,  points:20, color:'#9C4A2F', soft:'#F6E4DB',
+    desc:'每题 5 分，共 20 分。写出要点即可，对照参考答案自评。' },
+  { id:'essay',  name:'问答题',     short:'问答', from:35, to:35, per:10, points:10, color:'#5B4A7A', soft:'#ECE7F3',
+    desc:'共 10 分。要求论述完整、条理清楚，对照参考答案与评分要点自评。' }
+];
+
+const PAPER1_QUESTIONS = [
+  /* ---------------- 单项选择题 ---------------- */
+  {
+    id: 1, type: 'single',
+    stem: '高斯-克吕格投影属于（　）。',
+    options: ['横切圆柱投影', '正轴圆柱投影', '横割圆柱投影', '正轴圆锥投影'],
+    answer: 'A',
+    knowledge: '地图投影 · 高斯投影',
+    analysis: '高斯-克吕格投影是等角横切椭圆柱投影。假想一个椭圆柱面横套在地球椭球体外，与某一条经线（中央经线）相切，把椭球面上的经纬网投影到椭圆柱面上，再展开为平面，因此称为“横切圆柱投影”。圆柱轴位于赤道平面内（横轴），所以它不是正轴圆柱投影（如墨卡托投影）；横割圆柱投影是 UTM 投影；正轴圆锥投影是兰伯特投影。高斯投影中央经线长度比为 1，离开中央经线越远，长度变形越大。',
+    tip: '抓住“横”与“切”两个字：高斯是横切，UTM 是横割，墨卡托是正轴切圆柱。'
+  },
+  {
+    id: 2, type: 'single',
+    stem: '关于高斯-克吕格投影的分带，下列说法正确的是（　）。',
+    options: [
+      '6°带从东经 1.5° 起划分，3°带从 0° 起划分',
+      '6°带从 0° 子午线起划分，3°带从东经 1.5° 起划分',
+      '6°带和 3°带都从 0° 子午线起划分',
+      '6°带从 180° 起划分，3°带从 0° 起划分'
+    ],
+    answer: 'B',
+    knowledge: '高斯投影 · 分带方法',
+    analysis: '高斯投影 6°带从 0° 子午线起，自西向东每隔经差 6° 划分一带，全球共 60 带，带号 N=1,2,…,60，中央经线 L0=6°N−3°；3°带从东经 1.5° 起，每隔 3° 划分一带，共 120 带，带号 n=1,2,…,120，中央经线 L0=3°n。以北京（约 116°E）为例：6°带带号 N=116÷6 取整加 1=20，中央经线 117°E；3°带带号 n=(116−1.5)÷3 取整加 1=39，中央经线 117°E。D 项“从 180° 起划分”是 UTM 投影的分带方式。',
+    tip: '记两个起点：高斯 6°带从 0° 起，3°带从 1.5° 起；UTM 从 180° 起。'
+  },
+  {
+    id: 3, type: 'single',
+    stem: '下列关于 UTM 投影的叙述，正确的是（　）。',
+    options: [
+      '属于正轴圆柱投影，中央经线长度比为 1',
+      '与高斯投影的分带方式相同，均从 0° 子午线起划分',
+      '属于等面积投影，而高斯投影属于等角投影',
+      '属于横割圆柱投影，中央经线长度比为 0.9996，6°带从 180° 起划分'
+    ],
+    answer: 'D',
+    knowledge: '地图投影 · UTM 投影',
+    analysis: 'UTM（通用横轴墨卡托投影）是横轴割圆柱等角投影：椭圆柱面横套在椭球外并与椭球面相割，中央经线长度比为 0.9996（比实地缩小 0.0004），两条割线上长度比为 1，从而把长度变形控制在较小范围内。UTM 自 180° 经线起自西向东每 6° 分带，共 60 带，带号 1～60；高斯投影则自 0° 起分带。在我国范围内，UTM 带号 = 高斯 6°带带号 + 30。A、B、C 三项分别错在“正轴”“从 0° 起分带”“等面积”。',
+    tip: '0.9996 是 UTM 的标志性数字；高斯投影中央经线长度比为 1。'
+  },
+  {
+    id: 4, type: 'single',
+    stem: '地球椭球的三要素是长半轴 a、短半轴 b 和扁率 α，其中扁率 α 的计算公式是（　）。',
+    options: ['(a−b)/b', '(a+b)/a', '(a−b)/a', '(a−b)/(a+b)'],
+    answer: 'C',
+    knowledge: '地球椭球 · 三要素',
+    analysis: '地球椭球由长半轴 a、短半轴 b 和扁率 α 三个要素确定，扁率 α=(a−b)/a，表示椭球的扁平程度，是一个无量纲量。因为 a>b，所以 α>0；当 a=b 时椭球变为球体，α=0。例如 WGS-84 椭球 a=6378137 m，α≈1/298.257223563。选项 A 的分母误用短半轴 b；B、D 均不符合定义。此外，第一偏心率 e=√(a²−b²)/a 也是描述椭球形状的常用参数。',
+    tip: '分母是长半轴 a，不是 b；扁率越小，椭球越接近球体。'
+  },
+  {
+    id: 5, type: 'single',
+    stem: '下列坐标系统中，以大地水准面和铅垂线为基准的是（　）。',
+    options: ['大地坐标系', '空间直角坐标系', '球面坐标系', '天文坐标系'],
+    answer: 'D',
+    knowledge: '坐标系统 · 基准面与基准线',
+    analysis: '天文坐标系以大地水准面为基准面、以铅垂线为基准线，用天文经纬度（φ，λ）表示地面点的位置，是直接由天文观测得到的坐标系。大地坐标系以参考椭球面为基准面、以法线为基准线，用大地经纬度（B，L，H）表示点位；空间直角坐标系以椭球中心为原点，用 X、Y、Z 表示点位；球面坐标系以球心为原点，用经度、纬度（和向径）表示点位。平面直角坐标系则是经投影得到的平面坐标。',
+    tip: '“天文—大地水准面—铅垂线”“大地—参考椭球面—法线”，两套基准要成对记忆。'
+  },
+  {
+    id: 6, type: 'single',
+    stem: '我国 1∶100 万地形图采用的兰伯特投影，属于（　）。',
+    options: ['正轴等角割圆锥投影', '正轴等面积割圆锥投影', '正轴等角切圆锥投影', '横轴等角割圆柱投影'],
+    answer: 'A',
+    knowledge: '地图投影 · 兰伯特圆锥投影',
+    analysis: '兰伯特圆锥投影是正轴等角割圆锥投影：圆锥面与椭球面相割于两条纬线（两条标准纬线），标准纬线上长度比为 1、没有长度变形；等角性质使角度不变形、局部形状保持相似。我国 1∶100 万地形图采用兰伯特等角圆锥投影。B 错在“等面积”；C 错在“切圆锥”（切圆锥只有一条标准纬线）；D 描述的是 UTM 投影。',
+    tip: '兰伯特 = 正轴 + 等角 + 割圆锥（两条标准纬线）。'
+  },
+  {
+    id: 7, type: 'single',
+    stem: '河流、道路、境界等线状地物，其长度按比例尺缩绘而宽度不能按比例尺缩绘，这类符号按尺度分类属于（　）。',
+    options: ['依比例符号', '不依比例符号', '半依比例符号', '定性符号'],
+    answer: 'C',
+    knowledge: '地图符号 · 按尺度分类',
+    analysis: '按符号与实地的比例关系，地图符号分为依比例符号、半依比例符号和不依比例符号。依比例符号用于面积较大的面状地物（如街区、湖泊、森林），轮廓按比例尺缩绘；半依比例符号用于线状地物（如河流、道路、境界），长度按比例尺缩绘、宽度不能按比例尺缩绘；不依比例符号用于面积很小但重要的点状地物（如三角点、独立树），符号大小与比例尺无关。D 项“定性符号”是按属性特征分类的类别。',
+    tip: '线状地物 → 半依比例；面状地物 → 依比例；点状地物 → 不依比例。'
+  },
+  {
+    id: 8, type: 'single',
+    stem: '色彩三要素中，表示色彩明暗程度的是（　）。',
+    options: ['亮度', '色相', '饱和度', '密度'],
+    answer: 'A',
+    knowledge: '地图色彩 · 色彩三要素',
+    analysis: '色彩三要素是色相、亮度和饱和度。色相是色彩的相貌和种类（红、橙、黄、绿、青、蓝、紫等）；亮度（明度）是色彩的明暗程度；饱和度（纯度）是色彩的鲜艳程度。密度是地图符号的视觉变量之一，表示符号排列的疏密，不属于色彩三要素。',
+    tip: '不要与视觉变量混淆：视觉变量包括尺寸、亮度、密度、色彩、方向、形状。'
+  },
+  {
+    id: 9, type: 'single',
+    stem: '在普通地图上，用等值线表示气温、降水、气压等连续分布现象的数量变化，这种表示方法属于（　）。',
+    options: ['点状要素表示法', '线状要素表示法', '面状要素表示法', '体状分布要素表示法'],
+    answer: 'D',
+    knowledge: '地图表示方法 · 等值线法',
+    analysis: '等值线法是用一组等值线表示连续分布且逐渐变化现象数量特征的表示方法，适用于气温、降水、气压、高程等呈体状连续分布的现象，能反映现象的数量梯度、分布规律和极值中心。点状分布用定点符号法；线状分布用线状符号法、动线法；面状分布用范围法、质底法、等值区域法、点值法、分区统计图表法；地貌则用等高线法、分层设色法、晕渲法等表示。',
+    tip: '等值线法、地貌表示法对应“体状分布要素”，不要因为等值线是“线”就误选线状要素。'
+  },
+  {
+    id: 10, type: 'single',
+    stem: '对数字化航空航天影像进行多种纠正，并经影像镶嵌、图廓整饰、绘制矢量符号、附加地名注记等处理得到的数字地图产品是（　）。',
+    options: ['数字矢量地图', '数字正射影像图', '数字栅格地图', '数字高程模型'],
+    answer: 'B',
+    knowledge: '数字地图 · 基本类型',
+    analysis: '数字正射影像图（DOM）是对数字化航空航天影像进行多种纠正（几何纠正、正射校正等），并经影像镶嵌、图廓整饰、绘制矢量符号、附加地名注记等处理得到的数字图像产品，既有影像的直观信息，又有地图的几何精度和整饰要素。数字矢量地图（DLG）用坐标位置、编码、属性描述和拓扑关系表示地理要素；数字栅格地图（DRG）是以栅格数据格式存放的地图图形数据集（如扫描地形图）；数字高程模型（DEM）是用一组有序数值阵列表示地面高程的数据集。',
+    tip: '抓住关键词“航空航天影像”“纠正”“镶嵌”“正射”。'
+  },
+
+  /* ---------------- 多项选择题 ---------------- */
+  {
+    id: 11, type: 'multi',
+    stem: '下列关于地图投影分类的说法，正确的有（　）。',
+    options: [
+      '按变形性质，可分为等角投影、等面积投影和任意投影',
+      '按正轴投影的经纬线形状，可分为方位投影、圆柱投影和圆锥投影',
+      '等距离投影是任意投影的特例',
+      '高斯-克吕格投影属于横轴圆柱投影',
+      '墨卡托投影属于圆锥投影'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图投影 · 分类体系',
+    analysis: '按变形性质，地图投影分为等角投影、等面积投影和任意投影；等距离投影既不等角也不等面积，是任意投影的特例（主方向长度比为 1），故 A、C 正确。按正轴投影的经纬线形状，分为方位投影、圆柱投影和圆锥投影，故 B 正确。高斯投影是横轴（横切）圆柱投影，D 正确。墨卡托投影是正轴等角圆柱投影，不是圆锥投影，E 错误；兰伯特圆锥投影才是圆锥投影。',
+    tip: '分类依据要分清：“按变形性质”与“按正轴投影经纬线形状”是两套并列的分类体系。'
+  },
+  {
+    id: 12, type: 'multi',
+    stem: '关于方位投影，下列说法正确的有（　）。',
+    options: [
+      '按投影轴与地轴的关系，可分为正方位投影、横方位投影和斜方位投影',
+      '按透视方位（视点位置），可分为球心方位投影、球面方位投影等',
+      '等面积方位投影、等距离方位投影都是常用的方位投影',
+      '方位投影属于圆锥投影的一种，适用于沿纬线延伸的地区',
+      '正轴方位投影的纬线投影为同心圆，经线投影为放射状直线'
+    ],
+    answer: ['A', 'B', 'C', 'E'],
+    knowledge: '地图投影 · 方位投影',
+    analysis: '方位投影按投影轴与地轴的关系分为正方位投影、横方位投影和斜方位投影；按透视方位（视点位置）分为球心方位投影、球面方位投影等；按变形性质有等面积方位投影、等距离方位投影等。正轴方位投影的纬线为同心圆、经线为放射状直线。方位投影与圆柱投影、圆锥投影是按正轴经纬线形状划分出的并列三类，D 错误；方位投影适用于沿经线或纬线延伸不大的圆形区域（如极区地图、半球地图），沿纬线延伸的地区多用圆锥投影。',
+    tip: '方位投影的“方位”指投影面与球面相切于一点，切点不同即得正、横、斜方位投影。'
+  },
+  {
+    id: 13, type: 'multi',
+    stem: '下列关于地图符号分类的说法，正确的有（　）。',
+    options: [
+      '按空间特征，可分为点状符号、线状符号和面状符号',
+      '按尺度，可分为依比例符号、半依比例符号和不依比例符号',
+      '按属性特征，可分为定性符号和定量符号',
+      '按抽象程度，可分为几何符号、象形符号和真形符号',
+      '按显示状态，可分为依比例符号、半依比例符号和不依比例符号'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图符号 · 符号分类',
+    analysis: '地图符号按空间特征分为点状、线状、面状符号（A）；按尺度分为依比例、半依比例、不依比例符号（B）；按属性特征分为定性符号、定量符号（C）；按抽象程度分为几何符号、象形符号、真形符号（D）。按显示状态应分为静态符号和动态符号，E 项内容与 B 重复且分类依据不符，错误。此外还有按显示效果（一般效果、特殊效果）、按维度（2 维、2.5 维、3 维）等分类。',
+    tip: '七个分类维度成对记忆：空间特征、尺度、属性特征、抽象程度、显示状态、显示效果、维度。'
+  },
+  {
+    id: 14, type: 'multi',
+    stem: '地图注记按作用（内容）可分为（　）。',
+    options: ['名称注记', '文字说明注记', '数字说明注记', '注释', '图例'],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图注记 · 注记种类',
+    analysis: '地图注记按作用分为名称注记（地名、河名、山名等）、文字说明注记（如用“咸”表示咸水湖）、数字说明注记（如高程点数字、水深、里程）和注释（对图面内容的补充说明）。图例是解释地图符号与色彩含义的读图工具，不属于注记种类。注记设计包括字体、字大、字隔、字列、字向、特效等；电子地图注记还有字色、描边、阴影等设计内容。',
+    tip: '注记设计六要素：字体、字大、字隔、字列、字向、特效。'
+  },
+  {
+    id: 15, type: 'multi',
+    stem: '关于地图要素概括，下列说法正确的有（　）。',
+    options: [
+      '形状化简的基本方法有删除、夸大、合并、分割',
+      '处理地图要素之间关系常用的方法是平移',
+      '物体分类法、等级合并法、概念转换法、图形转换法属于要素特征的概括方法',
+      '夸大是将重要但图形过小、难以辨认的要素适当放大表示',
+      '合并是把不同类别的要素合并为一个符号表示'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图概括 · 形状化简与关系处理',
+    analysis: '形状化简的基本方法有删除（舍去次要、过小的图形）、夸大（把重要而图形过小的要素适当放大）、合并（相邻同类要素合并为较大图形）、分割（把较大图形按需要分成几部分），A、D 正确；处理要素间关系常用的方法是平移（为保持要素相对位置而移动符号），B 正确；要素特征概括包括物体分类法、等级合并法、概念转换法、图形转换法，C 正确。合并是同类要素的合并，不同类别要素不能随意合并，E 错误。',
+    tip: '“删除、夸大、合并、分割”是形状化简，“平移”是关系处理，二者不要混为一谈。'
+  },
+  {
+    id: 16, type: 'multi',
+    stem: '在普通地图上，表示面状分布要素的常用方法有（　）。',
+    options: ['范围法', '质底法', '等值区域法', '点值法', '动线法'],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图表示方法 · 面状分布要素',
+    analysis: '面状分布要素的表示方法有范围法、质底法、等值区域法、点值法和分区统计图表法。动线法用于表示线状分布要素的运动现象（如洋流、航线、人口迁移），与线状符号法同属线状分布要素的表示方法，E 错误。点状分布用定点符号法，体状（连续分布）现象用等值线法、地貌表示法。',
+    tip: '面状五法：范围、质底、等值区域、点值、分区统计图表；动线法属于线状。'
+  },
+  {
+    id: 17, type: 'multi',
+    stem: '下列属于地貌表示方法的有（　）。',
+    options: ['写景法', '等高线法', '分层设色法', '晕渲法', '质底法'],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图表示方法 · 地貌表示',
+    analysis: '地貌表示方法有写景法（透视写景，直观但精度较低）、等高线法（用等高线表示高程，精确且便于量测）、分层设色法（按高程分层着色，增强立体感）、晕渲法（用光影明暗表现地貌起伏）和地貌虚拟表示法（利用虚拟现实、三维可视化技术）。质底法用于表示面状分布现象（如土壤类型、土地利用类型），不属于地貌表示方法，E 错误。',
+    tip: '地貌五法：写景、等高线、分层设色、晕渲、地貌虚拟表示。'
+  },
+  {
+    id: 18, type: 'multi',
+    stem: '关于普通地图、专题地图及其底图，下列说法正确的有（　）。',
+    options: [
+      '普通地图是以相对平衡的详细程度表示地面各种自然要素和社会经济要素的地图',
+      '专题地图是突出而较完备地表示一种或几种自然或社会经济现象的地图',
+      '地理底图以普通地图为基础，根据专题内容的需要重新编排',
+      '出版底图的内容应比工作底图更详细',
+      '工作底图以浅色表示为宜，便于在上面转绘专题内容'
+    ],
+    answer: ['A', 'B', 'C', 'E'],
+    knowledge: '普通地图与专题地图 · 底图',
+    analysis: 'A、B 分别是普通地图和专题地图的定义；地理底图以普通地图为基础，根据专题内容需要重新编排，C 正确。工作底图是编制过程中使用的底图，其内容应比出版底图更详细，并应以浅色表示为宜，D 错误、E 正确。出版底图是正式出版时使用的底图，经过取舍概括和图面整饰，内容比工作底图简练、清晰。',
+    tip: '内容详略：工作底图 > 出版底图；工作底图宜浅色，便于转绘。'
+  },
+  {
+    id: 19, type: 'multi',
+    stem: '移动导航电子地图涉及的关键技术主要有（　）。',
+    options: ['嵌入式技术', '通信技术', '移动定位技术', '虚拟现实技术', '超媒体技术'],
+    answer: ['A', 'B', 'C'],
+    knowledge: '电子地图 · 移动导航电子地图',
+    analysis: '移动导航电子地图是在移动定位技术支持下、以提供导航服务为目的的电子地图系统，其关键技术包括嵌入式技术（在车载、手持等移动设备上运行）、通信技术（获取实时交通信息、更新地图数据）和移动定位技术（GPS、北斗等）。虚拟现实技术主要支撑三维电子地图，超媒体技术主要支撑多媒体电子地图，D、E 不属于移动导航电子地图的关键技术。',
+    tip: '三类电子地图对应三组技术：移动导航—嵌入式/通信/定位；三维—虚拟现实/图形学/WebGIS；多媒体—多媒体技术/超媒体。'
+  },
+  {
+    id: 20, type: 'multi',
+    stem: '下列属于数字地图基本类型的有（　）。',
+    options: ['数字矢量地图', '数字栅格地图', '数字高程模型', '数字正射影像图', '数字导航地图'],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '数字地图 · 基本类型',
+    analysis: '数字地图的基本类型包括数字矢量地图（DLG）、数字栅格地图（DRG）、数字高程模型（DEM）和数字正射影像图（DOM），A、B、C、D 正确。“数字导航地图”不是数字地图的基本类型；移动导航电子地图属于电子地图的常用类型，与三维电子地图、多媒体电子地图并列，E 错误。',
+    tip: '数字地图四类型：矢量、栅格、高程模型、正射影像；电子地图三常用：移动导航、三维、多媒体。'
+  },
+
+  /* ---------------- 填空题 ---------------- */
+  {
+    id: 21, type: 'fill',
+    stem: '地球椭球的三要素是长半轴 a、短半轴 b 和 {{1}}；扁率 α 的计算公式为 α = {{2}}。',
+    answer: [['扁率', '扁率α'], ['(a-b)/a', '1-b/a', '(a-b)÷a', 'α=(a-b)/a']],
+    knowledge: '地球椭球 · 三要素',
+    analysis: '地球椭球由长半轴 a、短半轴 b 和扁率 α 三个要素确定，其中扁率 α=(a−b)/a，表示椭球的扁平程度，是一个无量纲量。注意公式的分母是长半轴 a。当 a=b 时，α=0，椭球变为球体；扁率越小，椭球越接近球体（如 WGS-84 椭球的扁率约为 1/298.257）。'
+  },
+  {
+    id: 22, type: 'fill',
+    stem: '在圆锥投影中，投影后长度比为 1、没有长度变形的纬线称为 {{1}}；投影中长度比取得极值、互相垂直的两个方向称为 {{2}}。',
+    answer: [['标准纬线', '标准线', '两条标准纬线'], ['主方向']],
+    knowledge: '地图投影 · 投影变形',
+    analysis: '标准纬线（标准线）是投影后长度比为 1、没有长度变形的线：割圆锥投影有两条标准纬线，切圆锥投影有一条。主方向是投影中长度比取得极值（最大和最小）的两个互相垂直的方向；等角投影沿主方向长度比相等，因此角度不变形。标准纬线和主方向都是投影中“不变形”的特殊线、特殊方向。'
+  },
+  {
+    id: 23, type: 'fill',
+    stem: '地图符号系统主要由图形符号、{{1}} 和 {{2}} 三部分组成。',
+    answer: [['色彩', '颜色'], ['注记']],
+    knowledge: '地图符号 · 符号系统',
+    analysis: '地图符号系统由图形符号、色彩和注记三部分组成。图形符号是表示地理要素位置、形状、大小和类别的基本手段；色彩用于区分要素类别、表示数量等级、增强图面的视觉层次；注记用于标注名称、说明属性和数字。三者相互配合，共同完成地图信息的表达。'
+  },
+  {
+    id: 24, type: 'fill',
+    stem: '地图符号的视觉变量主要有尺寸、亮度、密度、色彩、{{1}} 和形状；它们能引起整体感、等级感、数量感、质量感、{{2}} 和立体感等视觉感受。',
+    answer: [['方向'], ['动态感']],
+    knowledge: '地图符号 · 视觉变量',
+    analysis: '视觉变量是构成地图符号、引起视觉差异的基本要素，包括尺寸、亮度、密度、色彩、方向、形状六种；由视觉变量产生的视觉感受有整体感、等级感、数量感、质量感、动态感和立体感。注意“色相、亮度、饱和度”是色彩的三要素，不要与视觉变量混淆。'
+  },
+  {
+    id: 25, type: 'fill',
+    stem: '地图注记设计主要包括字体、字大、字隔、{{1}}、字向和 {{2}} 六个方面。',
+    answer: [['字列', '字列方式', '排列方式', '排列'], ['特效', '特殊效果']],
+    knowledge: '地图注记 · 注记设计',
+    analysis: '注记设计包括字体、字大、字隔、字列、字向和特效。字体（宋体、黑体、仿宋等）体现注记的性质；字大表示要素的等级；字隔表示注记所指范围连续分布的程度；字列指注记的排列方式（水平、垂直、弯曲、斜列等）；字向指字头的朝向；特效包括描边、阴影等。电子地图注记的设计还包括字色、描边、阴影和特效。'
+  },
+  {
+    id: 26, type: 'fill',
+    stem: '普通地图按内容和概括程度可分为 {{1}} 和 {{2}} 两类。',
+    answer: [['地形图'], ['地理图']],
+    knowledge: '普通地图 · 基本类型',
+    analysis: '普通地图是以相对平衡的详细程度表示地面各种自然要素和社会经济要素的地图，按内容和概括程度分为地形图和地理图两类：地形图比例尺较大、内容详细、精度较高；地理图比例尺较小、内容概括，着重反映区域宏观特征。专题地图则突出而较完备地表示一种或几种自然或社会经济现象。'
+  },
+  {
+    id: 27, type: 'fill',
+    stem: '表示面状分布要素的方法有范围法、{{1}}、等值区域法、点值法和分区统计图表法；表示线状分布要素的方法有线状符号法和 {{2}}。',
+    answer: [['质底法'], ['动线法']],
+    knowledge: '地图表示方法 · 面状与线状要素',
+    analysis: '面状分布要素的表示方法有范围法、质底法、等值区域法、点值法和分区统计图表法；线状分布要素用线状符号法和动线法；点状分布要素用定点符号法；体状（连续分布）要素用等值线法和地貌表示法。动线法通过带箭头的线状符号表示现象的运动方向、路线和强度（如洋流、航线、人口迁移）。'
+  },
+  {
+    id: 28, type: 'fill',
+    stem: '数字地图的基本类型包括数字矢量地图、数字栅格地图、{{1}} 和数字正射影像图；其中数字高程模型是用一组有序数值阵列表示 {{2}} 的数据集。',
+    answer: [['数字高程模型', 'DEM', '数字高程模型DEM'], ['地面高程', '高程', '地面点高程', '地面点的高程']],
+    knowledge: '数字地图 · 基本类型',
+    analysis: '数字地图的四种基本类型是数字矢量地图（DLG）、数字栅格地图（DRG）、数字高程模型（DEM）和数字正射影像图（DOM）。数字高程模型是由一组有序数值阵列形式表示地面高程的数据集，是地形分析、三维建模和地貌虚拟表示的基础数据。'
+  },
+  {
+    id: 29, type: 'fill',
+    stem: '地图数据质量评价主要包括图形精度、属性精度、元数据质量、{{1}}、完整性和 {{2}}。',
+    answer: [['逻辑一致性'], ['现势性']],
+    knowledge: '数字地图 · 数据质量',
+    analysis: '地图数据质量评价包括图形精度（位置精度）、属性精度、元数据质量、逻辑一致性、完整性和现势性六个方面。逻辑一致性指数据之间的关系正确、无矛盾（如拓扑关系正确、属性与图形匹配）；完整性指要素齐全、无遗漏；现势性指数据反映现实世界最新状况的程度。'
+  },
+  {
+    id: 30, type: 'fill',
+    stem: '电子地图常用的数据结构有分层结构、{{1}}、多比例尺分级结构和 {{2}}。',
+    answer: [['分块结构', '分块'], ['超媒体结构']],
+    knowledge: '电子地图 · 数据结构',
+    analysis: '电子地图常用的数据结构有分层结构（按要素类别分层组织，便于分层显示和专题提取）、分块结构（按区域分块存储，便于局部调用和快速显示）、多比例尺分级结构（按比例尺分级组织数据，满足不同缩放级别的显示需要）和超媒体结构（用超链接把图形、图像、音频、视频、文字等关联组织，支持交互查询）。'
+  },
+
+  /* ---------------- 简答题 ---------------- */
+  {
+    id: 31, type: 'short',
+    stem: '描述各球体与坐标系的关系。',
+    knowledge: '坐标系统 · 球体与坐标系',
+    model: `
+      <p>地图编制的过程，实质上是把地球表面（大地体）上的点，经过归算、缩小和投影，逐步转换到地图平面上的过程。各球体与坐标系的关系可概括为：</p>
+      <p><b>① 大地体与天文坐标系。</b>通过大地测量获得大地体，其基准面是大地水准面，基准线是铅垂线，点的位置用天文经纬度（φ，λ）表示，构成天文坐标系。</p>
+      <p><b>② 参考椭球与大地坐标系。</b>对大地测量数据进行归算，可得到参考椭球；以参考椭球面为基准面、法线为基准线，用大地经纬度（B，L，H）表示点位，构成大地坐标系。</p>
+      <p><b>③ 球体与球面坐标系。</b>把地球近似看作球体，以球心为原点，用经度、纬度（和向径）表示点位，构成球面坐标系；大地体通过坐标换算也可以得到地球球体。</p>
+      <p><b>④ 空间直角坐标系。</b>以椭球（或球体）中心为原点，用 X、Y、Z 表示空间点位，是不同坐标系之间转换以及 GNSS 定位计算的常用桥梁。</p>
+      <p><b>⑤ 投影与地图平面坐标系。</b>把缩小后的球体或椭球体按一定的数学法则投影到平面上，得到地图平面直角坐标系（如高斯平面直角坐标系），地图上的点便可用平面坐标表示。</p>
+      <div class="flow"><span>大地体 · 天文坐标系</span><i>→</i><span>参考椭球 · 大地坐标系</span><i>→</i><span>缩小</span><i>→</i><span>投影</span><i>→</i><span>地图 · 平面直角坐标系</span></div>
+    `,
+    rubric: [
+      { s: '1 分', p: '天文坐标系：以大地水准面为基准面、铅垂线为基准线，用天文经纬度（φ，λ）表示点位。' },
+      { s: '1 分', p: '大地坐标系：以参考椭球面为基准面、法线为基准线，用大地经纬度（B，L，H）表示点位。' },
+      { s: '1 分', p: '球面坐标系：把地球看作球体，以球心为原点，用经度、纬度（和向径）表示球面上的点。' },
+      { s: '1 分', p: '空间直角坐标系：以椭球（球体）中心为原点，用 X、Y、Z 表示点位，起坐标转换的桥梁作用。' },
+      { s: '1 分', p: '缩小与投影：缩小后的球体或椭球体经投影得到地图平面直角坐标系。' }
+    ]
+  },
+  {
+    id: 32, type: 'short',
+    stem: '简述普通地图与专题地图的定义，并说明二者的主要区别。',
+    knowledge: '普通地图与专题地图 · 概念辨析',
+    model: `
+      <p><b>普通地图：</b>以相对平衡的详细程度表示地面各种自然要素和社会经济要素的地图，主要包括地形图和地理图。</p>
+      <p><b>专题地图：</b>突出而较完备地表示一种或几种自然或社会经济现象的地图。</p>
+      <p><b>主要区别：</b></p>
+      <p>① <b>内容不同：</b>普通地图内容综合、全面，各类要素相对平衡；专题地图只突出表示一种或几种专题要素，其余要素作为地理底图背景。</p>
+      <p>② <b>用途不同：</b>普通地图是通用的地理参考图，可供多用途使用；专题地图服务于特定专题的分析、评价与决策。</p>
+      <p>③ <b>编制方式不同：</b>专题地图通常以普通地图（经重新编排）作为地理底图，再把专题内容转绘上去。</p>
+    `,
+    rubric: [
+      { s: '2 分', p: '普通地图定义：关键词“相对平衡的详细程度”“自然要素和社会经济要素”。' },
+      { s: '2 分', p: '专题地图定义：关键词“突出而较完备”“一种或几种自然或社会经济现象”。' },
+      { s: '1 分', p: '主要区别：答出内容、用途、编制方式中的一至两点，表述合理即可。' }
+    ]
+  },
+  {
+    id: 33, type: 'short',
+    stem: '地理底图、工作底图与出版底图有何区别？地理底图在专题地图编制中有哪些作用？',
+    knowledge: '专题地图 · 底图体系',
+    model: `
+      <p><b>区别：</b></p>
+      <p>① <b>地理底图</b>以普通地图为基础，根据专题内容的需要重新编排而成，是专题地图的骨架和承载专题内容的基础。</p>
+      <p>② <b>工作底图：</b>地形图和地理图经描绘后可用于编制工作底图。工作底图是编制过程中使用的底图，其内容应比出版底图更详细，且应以浅色表示为宜，便于在上面转绘专题内容。</p>
+      <p>③ <b>出版底图：</b>正式出版时使用的底图，内容经过取舍概括和图面整饰，比工作底图简练、清晰，与专题内容协调统一。</p>
+      <p><b>地理底图的作用：</b>① 建立专题地图的骨架；② 作为转绘专题内容的控制基础；③ 有助于更深入地提取专题地图的信息。</p>
+    `,
+    rubric: [
+      { s: '1 分', p: '地理底图：以普通地图为基础，根据专题内容需要重新编排。' },
+      { s: '1.5 分', p: '工作底图：由地形图、地理图描绘得到；内容比出版底图更详细，以浅色表示为宜。' },
+      { s: '1 分', p: '出版底图：正式出版使用，经取舍概括与图面整饰，内容较工作底图简练。' },
+      { s: '1.5 分', p: '地理底图的三点作用（骨架、转绘控制基础、提取专题信息），每点 0.5 分。' }
+    ]
+  },
+  {
+    id: 34, type: 'short',
+    stem: '什么是数字地图？简述数字地图的基本类型及其特点。',
+    knowledge: '数字地图 · 定义与类型',
+    model: `
+      <p><b>定义：</b>数字地图是一组地理空间信息数据的集合，即按照一定的地理框架组合的、带有确定坐标和属性标志的、描述地理要素和现象的离散数字的集合。它在计算机环境下生产制作和应用，是以数字形式记录和存储的地图。</p>
+      <p><b>基本类型：</b></p>
+      <p>① <b>数字矢量地图（DLG）：</b>具有一定的矢量型数据结构，以坐标位置、编码、属性描述以及拓扑关系来表示地理要素的数据集。</p>
+      <p>② <b>数字栅格地图（DRG）：</b>以栅格数据格式存放的地图图形数据集。</p>
+      <p>③ <b>数字高程模型（DEM）：</b>由一组有序数值阵列形式表示地面高程的数据集。</p>
+      <p>④ <b>数字正射影像图（DOM）：</b>对数字化航空航天影像进行多种纠正，并经影像镶嵌、图廓整饰、绘制矢量符号、附加地名注记等得到的数字图像产品。</p>
+      <p>与四类数字地图相对应，地图数据库主要包括数字线划地图数据库、数字栅格数据库、数字高程模型数据库、数字正射影像图数据库、地名数据库和元数据库。</p>
+    `,
+    rubric: [
+      { s: '2 分', p: '数字地图定义：地理空间数据的集合、按地理框架组合、带有确定坐标和属性标志、以数字形式记录和存储。' },
+      { s: '3 分', p: '四种基本类型及特点：数字矢量地图、数字栅格地图、数字高程模型、数字正射影像图，每种 0.75 分，写出关键特点即可。' }
+    ]
+  },
+
+  /* ---------------- 问答题 ---------------- */
+  {
+    id: 35, type: 'essay',
+    stem: '试述电子地图的定义与基本特征，说明电子地图常用的数据结构与表示方法，并列举三种常用的电子地图类型及其主要特点。',
+    knowledge: '电子地图 · 定义、结构、表示与类型',
+    model: `
+      <p><b>一、电子地图的定义与基本特征</b></p>
+      <p>电子地图是具有地图内涵、以数字地图为数据基础、以计算机系统为处理平台，能够在屏幕上动态显示、实时处理并能进行传输的地图。其基本特征是：以数字地图为数据基础；以计算机系统为处理平台；可在屏幕上动态显示、实时处理和传输；表示方法多样，支持交互操作。</p>
+      <p><b>二、电子地图常用的数据结构</b></p>
+      <p>① <b>分层结构：</b>按要素类别分层组织数据，便于分层显示和专题提取；② <b>分块结构：</b>按区域分块存储，便于局部调用和快速显示；③ <b>多比例尺分级结构：</b>按比例尺分级组织数据，满足不同缩放级别的显示需要；④ <b>超媒体结构：</b>用超链接把图形、图像、音频、视频、文字等关联起来，支持交互式查询。</p>
+      <p><b>三、电子地图的表示方法</b></p>
+      <p>① <b>图形符号法：</b>定点符号法、分区统计图表法、线状符号法、动线法、等值线法、点值法等；② <b>色彩表示法：</b>范围法、质底法、等值区域法等；③ <b>注记表示法：</b>利用注记或注释直接表示地理要素或现象的属性信息，注记设计除字体、字色、字大、间隔和排列外，还包括描边、阴影和特效；④ <b>多媒体表示法：</b>利用音频、视频、图像、文字等多媒体信息和技术综合表现地理空间信息，是人与计算机系统之间的交互表示方式。</p>
+      <p><b>四、三种常用的电子地图类型及其特点</b></p>
+      <p>① <b>移动导航电子地图：</b>在移动定位技术支持下、以提供导航服务为目的的电子地图系统，涉及嵌入式技术、通信技术和移动定位技术；② <b>三维电子地图：</b>利用虚拟现实、计算机图形学、WebGIS 等技术，将现实世界的地理实体转化为三维模型并在计算机屏幕上显示，使浏览者产生三维立体视觉；③ <b>多媒体电子地图：</b>利用多媒体技术建立、存储和传输的电子地图产品。</p>
+    `,
+    rubric: [
+      { s: '2 分', p: '电子地图定义与基本特征：地图内涵、数字地图为数据基础、计算机系统为处理平台、动态显示与传输。' },
+      { s: '2 分', p: '四种常用数据结构：分层结构、分块结构、多比例尺分级结构、超媒体结构，答出两种以上并作解释即可给分。' },
+      { s: '3 分', p: '表示方法：图形符号法、色彩表示法、注记表示法、多媒体表示法；图形符号法与色彩表示法需列举具体方法。' },
+      { s: '3 分', p: '三种常用类型及主要特点：移动导航电子地图、三维电子地图、多媒体电子地图，每类 1 分。' }
+    ]
+  }
+];
+/* ===================== 模拟卷二 · 强化提升 ===================== */
+const PAPER2_QUESTIONS = [
+  /* ---------------- 单项选择题 ---------------- */
+  {
+    id: 1, type: 'single',
+    stem: '某地位于东经 114°30′，其所在的高斯 6°带带号与中央经线分别是（　）。',
+    options: ['19 带，111°', '19 带，114°', '20 带，117°', '20 带，120°'],
+    answer: 'C',
+    knowledge: '高斯投影 · 带号与中央经线',
+    analysis: '6°带带号 N = 经度 ÷ 6 取整加 1 = 114.5 ÷ 6 = 19.08，取整为 19，加 1 得 20；中央经线 L0 = 6°N − 3° = 6°×20 − 3° = 117°。第 20 带的经度范围为 114°E～120°E，114°30′ 正位于其中。A、B 两项误用第 19 带（范围为 108°E～114°E，中央经线 111°）；D 项中央经线计算错误。',
+    tip: '6°带中央经线 = 带号 × 6° − 3°；先定带号，再算中央经线。'
+  },
+  {
+    id: 2, type: 'single',
+    stem: '某地 3°带的带号为 38，该带中央经线的经度是（　）。',
+    options: ['114°', '115.5°', '117°', '112.5°'],
+    answer: 'A',
+    knowledge: '高斯投影 · 3°带',
+    analysis: '3°带中央经线 L0 = 3°n = 3°×38 = 114°。该带经度范围为 112.5°E～115.5°E，中央经线为 114°E。3°带从东经 1.5° 起划分，第 1 带中央经线为 3°E，相邻 3°带的中央经线相差 3°。B 项 115.5° 是第 38 带的东边界，C 项 117° 是第 39 带的中央经线，D 项 112.5° 是第 38 带的西边界。',
+    tip: '3°带中央经线是 3° 的整数倍，直接用 L0=3°n 计算。'
+  },
+  {
+    id: 3, type: 'single',
+    stem: '按变形性质分类，投影后面积比等于 1、但角度变形较大的投影是（　）。',
+    options: ['等角投影', '等面积投影', '任意投影', '等距离投影'],
+    answer: 'B',
+    knowledge: '地图投影 · 按变形性质分类',
+    analysis: '等面积投影保持面积比等于 1（面积不变形），但角度变形较大，图形形状会发生扭曲；等角投影角度变形为零、局部形状保持相似，但面积变形较大；任意投影介于两者之间，等距离投影是任意投影的特例（主方向长度比为 1）。因此面积不变形的是等面积投影。',
+    tip: '等角保形状、等面积保面积，二者一般不能同时满足。'
+  },
+  {
+    id: 4, type: 'single',
+    stem: '与切圆锥投影相比，割圆锥投影的主要特点是（　）。',
+    options: ['只有一条标准纬线', '有两条标准纬线，带内长度变形分布更均匀', '中央经线长度比为 0.9996', '属于等面积投影'],
+    answer: 'B',
+    knowledge: '地图投影 · 割圆锥投影',
+    analysis: '割圆锥投影的圆锥面与椭球面相割于两条纬线，即两条标准纬线，标准纬线上长度比为 1；两条标准纬线之间长度比小于 1，标准纬线之外长度比大于 1，长度变形分布在较大范围内更均匀。切圆锥投影只有一条标准纬线。C 项 0.9996 是 UTM 投影中央经线的长度比；D 项错误，兰伯特圆锥投影是等角投影。',
+    tip: '切圆锥一条标准纬线，割圆锥两条标准纬线。'
+  },
+  {
+    id: 5, type: 'single',
+    stem: '按抽象程度分类，用简化的几何图形（如圆形、方形）表示地物、不直接模仿地物外形的符号是（　）。',
+    options: ['象形符号', '几何符号', '真形符号', '文字符号'],
+    answer: 'B',
+    knowledge: '地图符号 · 按抽象程度分类',
+    analysis: '按抽象程度，地图符号分为几何符号、象形符号和真形符号。几何符号用简化的几何图形表示地物，抽象程度最高；象形符号模仿地物外形，形象直观；真形符号较真实地描绘地物轮廓。文字符号是按注记形式划分的类别，不属于这一分类体系。',
+    tip: '抽象程度由高到低：几何符号 → 象形符号 → 真形符号。'
+  },
+  {
+    id: 6, type: 'single',
+    stem: '在专题地图上，用不同的底色或花纹区分各区域的土壤类型，这种表示方法是（　）。',
+    options: ['范围法', '质底法', '点值法', '等值区域法'],
+    answer: 'B',
+    knowledge: '地图表示方法 · 质底法',
+    analysis: '质底法用不同的底色或花纹表示面状现象的质量差异（如土壤类型、土地利用类型、地质年代），各区域按类型填色，不表示数量等级。范围法表示现象分布的轮廓范围；等值区域法（分级统计图法）按统计单元的数值分级填色，表示数量差异；点值法用一定数量的点表示要素数量。',
+    tip: '质量差异（类型）用质底法，数量等级用等值区域法。'
+  },
+  {
+    id: 7, type: 'single',
+    stem: '用等值区域法表示人口密度时，通常以（　）为统计单元，按数值分级填色。',
+    options: ['高程点', '行政区划单元', '等值线交点', '三角点'],
+    answer: 'B',
+    knowledge: '地图表示方法 · 等值区域法',
+    analysis: '等值区域法（分级统计图法）以行政区划等统计单元为单位，先统计各单元的数值（如人口密度、人均收入），按数值分级，再用不同深浅或色调填色表示数量差异。它表示的是统计单元内的平均值或总量等级，不能反映单元内部的差异。',
+    tip: '等值区域法的统计单元多为行政区；等值线法用于连续分布现象。'
+  },
+  {
+    id: 8, type: 'single',
+    stem: '地图上标注的“高程 235.6”属于（　）。',
+    options: ['名称注记', '文字说明注记', '数字说明注记', '注释'],
+    answer: 'C',
+    knowledge: '地图注记 · 注记种类',
+    analysis: '地图注记按作用分为名称注记、文字说明注记、数字说明注记和注释。名称注记标注地名、河名、山名等；文字说明注记用文字说明地物性质（如“咸”表示咸水湖）；数字说明注记用数字说明数量（如高程点数字、水深、里程）；注释是对图面内容的补充说明。',
+    tip: '注记四类：名称、文字说明、数字说明、注释。'
+  },
+  {
+    id: 9, type: 'single',
+    stem: '电子地图中，用超链接把图形、图像、音频、视频、文字等关联组织起来的数据结构是（　）。',
+    options: ['分层结构', '分块结构', '多比例尺分级结构', '超媒体结构'],
+    answer: 'D',
+    knowledge: '电子地图 · 数据结构',
+    analysis: '电子地图常用的数据结构有分层结构（按要素分层）、分块结构（按区域分块）、多比例尺分级结构（按比例尺分级）和超媒体结构。超媒体结构用超链接把图形、图像、音频、视频、文字等关联起来，支持交互式查询与多媒体表达。',
+    tip: '看到“超链接、音频、视频关联”就选超媒体结构。'
+  },
+  {
+    id: 10, type: 'single',
+    stem: '地图数据质量评价中，反映数据反映现实世界最新状况程度的是（　）。',
+    options: ['完整性', '逻辑一致性', '现势性', '属性精度'],
+    answer: 'C',
+    knowledge: '数字地图 · 数据质量',
+    analysis: '现势性指数据反映现实世界最新状况的程度，数据越新、更新越及时，现势性越好。完整性指要素齐全、无遗漏；逻辑一致性指数据之间关系正确、无矛盾；属性精度指属性值的正确程度；图形精度指位置精度。',
+    tip: '现势性看“新不新”，完整性看“全不全”，逻辑一致性看“矛不矛盾”。'
+  },
+
+  /* ---------------- 多项选择题 ---------------- */
+  {
+    id: 11, type: 'multi',
+    stem: '关于高斯-克吕格投影的变形，下列说法正确的有（　）。',
+    options: [
+      '中央经线长度比为 1，没有长度变形',
+      '离中央经线越远，长度变形越大',
+      '高斯投影是等角投影，角度不变形',
+      '同一条纬线上，离中央经线越远，面积变形越大',
+      '高斯投影在整个投影带内长度变形都为零'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '高斯投影 · 变形规律',
+    analysis: '高斯投影是等角横切圆柱投影，中央经线与椭球面相切，长度比为 1，没有长度变形；离中央经线越远，长度变形越大，因此采用分带投影限制变形范围。等角投影角度变形为零，局部形状保持相似，但面积变形随远离中央经线而增大。E 错误，带内只有中央经线没有长度变形。',
+    tip: '高斯投影“中央经线不变形，越远变形越大”。'
+  },
+  {
+    id: 12, type: 'multi',
+    stem: '关于割圆锥投影，下列说法正确的有（　）。',
+    options: [
+      '圆锥面与椭球面相割于两条纬线',
+      '两条标准纬线上长度比为 1',
+      '兰伯特投影是正轴等角割圆锥投影',
+      '割圆锥投影只有一条标准纬线',
+      '两条标准纬线之间长度比小于 1，标准纬线之外长度比大于 1'
+    ],
+    answer: ['A', 'B', 'C', 'E'],
+    knowledge: '地图投影 · 割圆锥投影',
+    analysis: '割圆锥投影的圆锥面与椭球面相割于两条纬线（两条标准纬线），标准纬线上长度比为 1；两条标准纬线之间长度比小于 1，之外长度比大于 1，长度变形分布较均匀。兰伯特投影是正轴等角割圆锥投影，我国 1∶100 万地形图即采用该投影。D 错误，只有切圆锥投影才有一条标准纬线。',
+    tip: '割圆锥有两条标准纬线：两线之间长度比小于 1，两线之外大于 1。'
+  },
+  {
+    id: 13, type: 'multi',
+    stem: '关于地图符号按属性特征与抽象程度的分类，下列说法正确的有（　）。',
+    options: [
+      '定性符号用于表示要素的类别差异',
+      '定量符号用于表示要素的数量大小',
+      '几何符号用简化的几何图形表示地物',
+      '象形符号模仿地物外形，形象直观',
+      '真形符号不依比例，只表示地物的位置'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图符号 · 属性与抽象程度',
+    analysis: '按属性特征，符号分为定性符号（表示类别）和定量符号（表示数量），A、B 正确；按抽象程度，分为几何符号（简化几何图形）、象形符号（模仿外形）、真形符号（较真实地描绘地物轮廓），C、D 正确。真形符号并非“不依比例只表示位置”，E 错误；“不依比例符号”是按尺度分类的概念。',
+    tip: '属性特征分定性、定量；抽象程度分几何、象形、真形。'
+  },
+  {
+    id: 14, type: 'multi',
+    stem: '关于视觉变量及其视觉感受，下列说法正确的有（　）。',
+    options: [
+      '尺寸的变化通常产生数量感',
+      '亮度与色彩的变化可以表现要素的等级或类别',
+      '方向的变化可以表示现象的移动方向，产生动态感',
+      '立体感属于地图符号的视觉变量',
+      '密度可以表示符号排列的疏密程度'
+    ],
+    answer: ['A', 'B', 'C', 'E'],
+    knowledge: '地图符号 · 视觉变量与视觉感受',
+    analysis: '视觉变量包括尺寸、亮度、密度、色彩、方向、形状。尺寸变化通常产生数量感；亮度、色彩的变化可表现要素的等级或类别；方向变化可表示移动方向、产生动态感；密度表示符号排列的疏密程度。立体感是由视觉变量引起的视觉感受之一，不是视觉变量，D 错误。视觉感受包括整体感、等级感、数量感、质量感、动态感、立体感。',
+    tip: '视觉变量是“手段”（尺寸、亮度、密度、色彩、方向、形状），视觉感受是“效果”（六感）。'
+  },
+  {
+    id: 15, type: 'multi',
+    stem: '关于地图注记，下列说法正确的有（　）。',
+    options: [
+      '名称注记用于标注地名、河名、山名等',
+      '文字说明注记如用“咸”字说明咸水湖',
+      '数字说明注记是用文字对地物属性作补充说明',
+      '注释是对图面内容的补充说明',
+      '高程点数字属于数字说明注记'
+    ],
+    answer: ['A', 'B', 'D', 'E'],
+    knowledge: '地图注记 · 注记种类',
+    analysis: '名称注记标注地名、河名、山名等（A）；文字说明注记用文字说明地物性质，如“咸”表示咸水湖（B）；数字说明注记用数字说明数量，高程点数字、水深、里程均属此类（E）；注释是对图面内容的补充说明（D）。C 错误，数字说明注记用数字而非文字说明属性，C 描述的是文字说明注记。',
+    tip: '数字说明注记的关键是“用数字说话”。'
+  },
+  {
+    id: 16, type: 'multi',
+    stem: '关于地图要素的形状化简，下列说法正确的有（　）。',
+    options: [
+      '删除是舍去次要的、过小的图形',
+      '夸大是舍去次要的、过小的图形',
+      '合并是把相邻的同类要素合并为较大图形',
+      '分割是把较大的图形按需要分成几部分',
+      '平移属于要素之间关系的处理'
+    ],
+    answer: ['A', 'C', 'D', 'E'],
+    knowledge: '地图概括 · 形状化简',
+    analysis: '形状化简的基本方法有删除（舍去次要、过小图形）、夸大（把重要而图形过小的要素适当放大）、合并（相邻同类要素合并为较大图形）、分割（把较大图形按需要分成几部分）。B 项把“夸大”解释成“删除”，错误。平移用于处理要素之间的位置关系（如为保持相对位置而移动符号），不属于形状化简，E 正确。',
+    tip: '删除、夸大、合并、分割是形状化简；平移是关系处理。'
+  },
+  {
+    id: 17, type: 'multi',
+    stem: '关于地貌表示方法，下列说法正确的有（　）。',
+    options: [
+      '写景法直观形象，但精度较低，难以量测',
+      '等高线法能较精确地表示地面高低起伏，便于量测',
+      '分层设色法是用等值线表示地貌的方法',
+      '晕渲法利用光影明暗表现地貌起伏',
+      '地貌虚拟表示法利用虚拟现实、三维可视化技术'
+    ],
+    answer: ['A', 'B', 'D', 'E'],
+    knowledge: '地图表示方法 · 地貌表示',
+    analysis: '写景法用透视写景表现地貌，直观但精度低（A）；等高线法用等高线表示高程，精确且便于量测（B）；分层设色法按高程分层着色，增强立体感，并不是用等值线表示地貌（C 错误）；晕渲法用光影明暗表现地貌起伏（D）；地貌虚拟表示法利用虚拟现实、三维可视化技术（E）。用等值线表示地貌的是等高线法。',
+    tip: '分层设色法强调“按高程分层着色”，不要与等高线法混淆。'
+  },
+  {
+    id: 18, type: 'multi',
+    stem: '关于专题地图的底图，下列说法正确的有（　）。',
+    options: [
+      '地理底图是建立专题地图的骨架',
+      '地理底图是转绘专题内容的控制基础',
+      '地理底图有助于更深入地提取专题地图的信息',
+      '工作底图的内容应比出版底图简略',
+      '工作底图以浅色表示为宜'
+    ],
+    answer: ['A', 'B', 'C', 'E'],
+    knowledge: '专题地图 · 底图的作用',
+    analysis: '地理底图的作用是建立专题地图的骨架、作为转绘专题内容的控制基础、有助于更深入地提取专题地图的信息（A、B、C）。工作底图的内容应比出版底图更详细，且以浅色表示为宜，便于转绘专题内容，D 错误、E 正确。',
+    tip: '工作底图：更详细、宜浅色；出版底图：经概括、较简练。'
+  },
+  {
+    id: 19, type: 'multi',
+    stem: '关于数字地图与地图数据库，下列说法正确的有（　）。',
+    options: [
+      '数字矢量地图以坐标位置、编码、属性描述和拓扑关系表示地理要素',
+      '数字栅格地图以栅格数据格式存放地图图形数据',
+      '数字高程模型用一组有序数值阵列表示地面高程',
+      '地名数据库存储各级行政区、居民地、交通等地名信息',
+      '元数据库存储的是地图图形数据本身'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '数字地图 · 数据库类型',
+    analysis: 'A、B、C 分别是数字矢量地图、数字栅格地图、数字高程模型的定义；地名数据库存储各级行政区、居民地、交通等地名信息以及各种自然地理信息，D 正确。元数据是关于数据的描述性数据，元数据库存储的是元数据而不是图形数据本身，E 错误。',
+    tip: '元数据是“关于数据的数据”，不是数据本身。'
+  },
+  {
+    id: 20, type: 'multi',
+    stem: '关于三种常用电子地图，下列说法正确的有（　）。',
+    options: [
+      '移动导航电子地图以提供导航服务为目的',
+      '三维电子地图利用虚拟现实、计算机图形学、WebGIS 等技术',
+      '多媒体电子地图利用多媒体技术建立、存储和传输',
+      '移动导航电子地图涉及嵌入式技术、通信技术和移动定位技术',
+      '三维电子地图只能显示二维平面图形'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '电子地图 · 常用类型',
+    analysis: '移动导航电子地图是在移动定位技术支持下、以提供导航服务为目的的电子地图系统，涉及嵌入式技术、通信技术和移动定位技术（A、D）；三维电子地图利用虚拟现实、计算机图形学、WebGIS 等技术，将地理实体转化为三维模型，使浏览者产生三维立体视觉（B）；多媒体电子地图利用多媒体技术建立、存储和传输（C）。E 错误，三维电子地图显示的正是三维立体模型。',
+    tip: '移动导航—定位/通信/嵌入式；三维—虚拟现实/图形学/WebGIS；多媒体—多媒体技术。'
+  },
+
+  /* ---------------- 填空题 ---------------- */
+  {
+    id: 21, type: 'fill',
+    stem: '某地位于东经 114°30′，其 6°带带号为 {{1}}，该带中央经线为 {{2}}°。',
+    answer: [['20', '20带', '第20带'], ['117', '117°']],
+    knowledge: '高斯投影 · 带号计算',
+    analysis: '6°带带号 N = 114.5÷6 取整加 1 = 20；中央经线 L0 = 6°N − 3° = 6°×20 − 3° = 117°。该带经度范围为 114°E～120°E。'
+  },
+  {
+    id: 22, type: 'fill',
+    stem: '地图投影按变形性质分为等角投影、{{1}} 投影和任意投影；其中等角投影的 {{2}} 变形为零。',
+    answer: [['等面积'], ['角度']],
+    knowledge: '地图投影 · 按变形性质分类',
+    analysis: '按变形性质，地图投影分为等角投影、等面积投影和任意投影。等角投影角度变形为零、局部形状保持相似；等面积投影面积比为 1；任意投影介于两者之间，等距离投影是任意投影的特例。'
+  },
+  {
+    id: 23, type: 'fill',
+    stem: '地图符号按属性特征分为 {{1}} 符号和 {{2}} 符号；按抽象程度分为几何符号、象形符号和真形符号。',
+    answer: [['定性'], ['定量']],
+    knowledge: '地图符号 · 属性特征分类',
+    analysis: '按属性特征，地图符号分为定性符号（表示要素类别）和定量符号（表示要素数量）；按抽象程度分为几何符号、象形符号、真形符号。另有按空间特征、尺度、显示状态、显示效果、维度等分类。'
+  },
+  {
+    id: 24, type: 'fill',
+    stem: '地图注记按作用分为名称注记、文字说明注记、{{1}} 和 {{2}}。',
+    answer: [['数字说明注记'], ['注释']],
+    knowledge: '地图注记 · 注记种类',
+    analysis: '地图注记按作用分为名称注记、文字说明注记、数字说明注记和注释。名称注记标注地名、河名等；文字说明注记说明地物性质；数字说明注记用数字表示数量；注释对图面内容作补充说明。'
+  },
+  {
+    id: 25, type: 'fill',
+    stem: '在专题地图编制中，作为专题内容承载骨架的底图称为 {{1}}，正式出版时使用的底图称为 {{2}}。',
+    answer: [['地理底图'], ['出版底图']],
+    knowledge: '专题地图 · 底图体系',
+    analysis: '地理底图以普通地图为基础，根据专题内容需要重新编排，是建立专题地图的骨架、转绘专题内容的控制基础；工作底图是编制过程中使用的底图，内容比出版底图更详细、以浅色表示为宜；出版底图是正式出版时使用的底图，经取舍概括与图面整饰。'
+  },
+  {
+    id: 26, type: 'fill',
+    stem: '在普通地图上，表示点状分布要素用 {{1}} 法；表示线状分布要素用线状符号法和 {{2}} 法。',
+    answer: [['定点符号'], ['动线']],
+    knowledge: '地图表示方法 · 点状与线状要素',
+    analysis: '点状分布要素用定点符号法；线状分布要素用线状符号法和动线法；面状分布要素用范围法、质底法、等值区域法、点值法和分区统计图表法；体状（连续分布）要素用等值线法和地貌表示法。'
+  },
+  {
+    id: 27, type: 'fill',
+    stem: '数字高程模型（DEM）是用一组有序数值阵列表示 {{1}} 的数据集；数字正射影像图的英文缩写是 {{2}}。',
+    answer: [['地面高程', '高程', '地面点高程', '地面点的高程'], ['DOM']],
+    knowledge: '数字地图 · 基本类型',
+    analysis: '数字高程模型（DEM）由一组有序数值阵列形式表示地面高程，是地形分析、三维建模的基础数据；数字正射影像图的英文缩写为 DOM，数字矢量地图、数字栅格地图的缩写分别为 DLG、DRG。'
+  },
+  {
+    id: 28, type: 'fill',
+    stem: '地图数据质量评价包括图形精度、属性精度、元数据质量、逻辑一致性、完整性和 {{1}}；其中数据之间关系正确、无矛盾，属于 {{2}}。',
+    answer: [['现势性'], ['逻辑一致性']],
+    knowledge: '数字地图 · 数据质量',
+    analysis: '数据质量评价包括图形精度、属性精度、元数据质量、逻辑一致性、完整性和现势性六个方面。逻辑一致性指数据之间关系正确、无矛盾（如拓扑关系正确、属性与图形匹配）；现势性指数据反映现实世界最新状况的程度。'
+  },
+  {
+    id: 29, type: 'fill',
+    stem: '电子地图的表示方法主要有图形符号法、{{1}}、注记表示法和 {{2}}。',
+    answer: [['色彩表示法', '色彩表示'], ['多媒体表示法', '多媒体表示']],
+    knowledge: '电子地图 · 表示方法',
+    analysis: '电子地图的表示方法有图形符号法（定点符号法、分区统计图表法、线状符号法、动线法、等值线法、点值法）、色彩表示法（范围法、质底法、等值区域法）、注记表示法（利用注记或注释直接表示属性信息）和多媒体表示法（综合运用音频、视频、图像、文字等）。'
+  },
+  {
+    id: 30, type: 'fill',
+    stem: '电子地图常用的数据结构有分层结构、分块结构、{{1}} 和 {{2}}。',
+    answer: [['多比例尺分级结构', '多比例尺分级'], ['超媒体结构', '超媒体']],
+    knowledge: '电子地图 · 数据结构',
+    analysis: '电子地图常用数据结构：分层结构（按要素分层）、分块结构（按区域分块）、多比例尺分级结构（按比例尺分级组织数据，满足不同缩放级别显示需要）、超媒体结构（用超链接组织多媒体信息，支持交互查询）。'
+  },
+
+  /* ---------------- 简答题 ---------------- */
+  {
+    id: 31, type: 'short',
+    stem: '简述地图投影变形的主要类型，并说明标准纬线与主方向的含义。',
+    knowledge: '地图投影 · 投影变形',
+    model: `
+      <p>地图投影是把球面（或椭球面）上的经纬网按一定数学法则投影到平面上的过程，投影后必然产生变形。投影变形主要有三种：</p>
+      <p><b>① 长度变形：</b>投影后长度与实地长度之比（长度比）不等于 1 所产生的变形。</p>
+      <p><b>② 面积变形：</b>投影后面积与实地面积之比（面积比）不等于 1 所产生的变形。</p>
+      <p><b>③ 角度变形：</b>投影后角度与实地角度之差，通常用最大角度变形来度量。</p>
+      <p><b>标准纬线：</b>投影后长度比为 1、没有长度变形的纬线。割圆锥投影有两条标准纬线，切圆锥投影有一条标准纬线。</p>
+      <p><b>主方向：</b>投影中长度比取得极值（最大和最小）的两个互相垂直的方向。等角投影沿主方向长度比相等，因此角度不变形。</p>
+    `,
+    rubric: [
+      { s: '1 分', p: '长度变形：长度比不等于 1 所产生的变形。' },
+      { s: '1 分', p: '面积变形：面积比不等于 1 所产生的变形。' },
+      { s: '1 分', p: '角度变形：投影后角度与实地角度之差。' },
+      { s: '1 分', p: '标准纬线：长度比为 1、无长度变形的纬线；割圆锥两条、切圆锥一条。' },
+      { s: '1 分', p: '主方向：长度比取得极值的两个互相垂直的方向。' }
+    ]
+  },
+  {
+    id: 32, type: 'short',
+    stem: '简述地图符号按尺度、属性特征和抽象程度的分类。',
+    knowledge: '地图符号 · 分类体系',
+    model: `
+      <p><b>① 按尺度（符号与实地的比例关系）分类：</b>依比例符号（用于面状地物，轮廓按比例尺缩绘）、半依比例符号（用于线状地物，长度依比例、宽度不依比例）、不依比例符号（用于点状地物，符号大小与比例尺无关）。</p>
+      <p><b>② 按属性特征分类：</b>定性符号（表示要素的类别差异）、定量符号（表示要素的数量大小）。</p>
+      <p><b>③ 按抽象程度分类：</b>几何符号（用简化的几何图形表示地物）、象形符号（模仿地物外形，形象直观）、真形符号（较真实地描绘地物轮廓）。</p>
+    `,
+    rubric: [
+      { s: '2 分', p: '按尺度分三类：依比例、半依比例、不依比例，每类 0.5 分，举例恰当加 0.5 分。' },
+      { s: '1.5 分', p: '按属性特征分两类：定性符号、定量符号，并说明含义。' },
+      { s: '1.5 分', p: '按抽象程度分三类：几何符号、象形符号、真形符号，并说明含义。' }
+    ]
+  },
+  {
+    id: 33, type: 'short',
+    stem: '简述地图概括中形状化简的基本方法，并举例说明。',
+    knowledge: '地图概括 · 形状化简',
+    model: `
+      <p>地图概括中，形状化简的基本方法有四种：</p>
+      <p><b>① 删除：</b>舍去次要的、过小的图形，如删去小比例尺地图上过小的居民点、短小支流。</p>
+      <p><b>② 夸大：</b>把重要但图形过小、难以辨认的要素适当放大表示，如夸大重要地标、窄小的重要通道。</p>
+      <p><b>③ 合并：</b>把相邻的同类要素合并为较大的图形，如把密集的居民地合并为一个较大居民地。</p>
+      <p><b>④ 分割：</b>把较大的图形按需要分成几部分表示，如把大面积连续分布的要素按类型或区域分割表示。</p>
+      <p>此外，处理要素之间关系常用平移；要素特征的概括则有物体分类法、等级合并法、概念转换法、图形转换法等。</p>
+    `,
+    rubric: [
+      { s: '1 分', p: '删除：舍去次要、过小的图形。' },
+      { s: '1 分', p: '夸大：把重要而图形过小的要素适当放大。' },
+      { s: '1 分', p: '合并：相邻同类要素合并为较大图形。' },
+      { s: '1 分', p: '分割：把较大图形按需要分成几部分。' },
+      { s: '1 分', p: '举例恰当、表述清楚。' }
+    ]
+  },
+  {
+    id: 34, type: 'short',
+    stem: '简述数字地图与电子地图的联系与区别。',
+    knowledge: '数字地图与电子地图 · 概念辨析',
+    model: `
+      <p><b>数字地图：</b>是一组地理空间信息数据的集合，即按照一定的地理框架组合的、带有确定坐标和属性标志的、描述地理要素和现象的离散数字的集合，在计算机环境下生产制作和应用，以数字形式记录和存储。</p>
+      <p><b>电子地图：</b>是具有地图内涵、以数字地图为数据基础、以计算机系统为处理平台，能够在屏幕上动态显示、实时处理并能进行传输的地图。</p>
+      <p><b>联系：</b>数字地图是电子地图的数据基础，电子地图是数字地图在计算机屏幕上的可视化、交互化应用；没有数字地图的数据组织，就没有电子地图的显示与分析。</p>
+      <p><b>区别：</b>数字地图强调地理空间数据的组织、存储与管理，侧重数据层面；电子地图强调地图的可视化表达、动态显示、实时处理与人机交互，侧重应用与表示层面，并具有地图内涵和交互传输能力。</p>
+    `,
+    rubric: [
+      { s: '1.5 分', p: '数字地图定义：地理空间数据集合、带确定坐标和属性标志、以数字形式记录和存储。' },
+      { s: '1.5 分', p: '电子地图定义：以数字地图为数据基础、计算机系统为平台、动态显示与传输。' },
+      { s: '1 分', p: '联系：数字地图是电子地图的数据基础，电子地图是数字地图的可视化与交互应用。' },
+      { s: '1 分', p: '区别：数字地图侧重数据组织与存储，电子地图侧重可视化表达与人机交互。' }
+    ]
+  },
+
+  /* ---------------- 问答题 ---------------- */
+  {
+    id: 35, type: 'essay',
+    stem: '试述地图投影变形的种类及地图投影的分类，并结合高斯-克吕格投影说明其分带方法、变形规律及其与 UTM 投影的区别。',
+    knowledge: '地图投影 · 变形、分类与高斯投影',
+    model: `
+      <p><b>一、地图投影变形的种类</b></p>
+      <p>地图投影的变形主要有长度变形、面积变形和角度变形。投影后长度比为 1 的线称为标准线（标准纬线）；长度比取得极值的两个互相垂直的方向称为主方向。</p>
+      <p><b>二、地图投影的分类</b></p>
+      <p>按变形性质，分为等角投影、等面积投影和任意投影（等距离投影是任意投影的特例）；按正轴投影的经纬线形状，分为方位投影、圆柱投影和圆锥投影。方位投影又分正、横、斜方位投影，球心、球面方位投影，等面积、等距离方位投影等；圆柱投影包括墨卡托投影、高斯投影、UTM 投影；圆锥投影如兰伯特圆锥投影。</p>
+      <p><b>三、高斯-克吕格投影的分带方法与变形规律</b></p>
+      <p>高斯-克吕格投影是等角横切椭圆柱投影。6°带从 0° 子午线起自西向东每 6° 一带，带号 N，中央经线 L0=6°N−3°；3°带从东经 1.5° 起每 3° 一带，带号 n，中央经线 L0=3°n。中央经线长度比为 1、没有长度变形；离中央经线越远，长度变形越大；等角投影角度不变形，面积变形随远离中央经线而增大。分带投影正是为了把长度变形限制在允许范围内。</p>
+      <p><b>四、与 UTM 投影的区别</b></p>
+      <p>UTM 投影是横轴割圆柱等角投影，中央经线长度比为 0.9996，两条割线上长度比为 1；自 180° 经线起每 6° 分带，共 60 带。高斯投影是横切圆柱投影，中央经线长度比为 1，自 0° 起分带。在我国范围内，UTM 带号 = 高斯 6°带带号 + 30。我国大中比例尺地形图采用高斯-克吕格投影。</p>
+    `,
+    rubric: [
+      { s: '2 分', p: '投影变形种类：长度变形、面积变形、角度变形；标准线（标准纬线）与主方向。' },
+      { s: '2 分', p: '投影分类：按变形性质分三类；按正轴投影经纬线形状分三类，并各举一例。' },
+      { s: '3 分', p: '高斯投影分带：6°带与 3°带的起点、带号与中央经线公式；变形规律：中央经线不变形、越远变形越大、等角。' },
+      { s: '3 分', p: '与 UTM 的区别：切圆柱与割圆柱、中央经线长度比 1 与 0.9996、分带起点 0° 与 180°、带号相差 30。' }
+    ]
+  }
+];
+/* ===================== 模拟卷三 · 冲刺提分 ===================== */
+const PAPER3_QUESTIONS = [
+  /* ---------------- 单项选择题 ---------------- */
+  {
+    id: 1, type: 'single',
+    stem: '高斯 6°带第 20 带的经度范围是（　）。',
+    options: ['114°E～120°E', '117°E～123°E', '108°E～114°E', '120°E～126°E'],
+    answer: 'A',
+    knowledge: '高斯投影 · 分带范围',
+    analysis: '6°带第 N 带的经度范围为 6°(N−1)～6°N，第 20 带为 114°E～120°E，中央经线为 117°E。B 项范围错误；C 项 108°E～114°E 是第 19 带；D 项 120°E～126°E 是第 21 带。',
+    tip: '第 N 带范围：6°(N−1)～6°N；中央经线 6°N−3°。'
+  },
+  {
+    id: 2, type: 'single',
+    stem: '某地位于东经 103°，其所在 3°带的带号是（　）。',
+    options: ['33', '34', '35', '36'],
+    answer: 'B',
+    knowledge: '高斯投影 · 3°带带号',
+    analysis: '3°带从东经 1.5° 起划分，带号 n = (103−1.5)÷3 取整加 1 = 33.83 取整为 33，加 1 得 34。该带范围为 100.5°E～103.5°E，中央经线为 102°E。也可用 L0=3°n 反算：n=34 时中央经线 102°，103° 距 102° 在 ±1.5° 范围内。',
+    tip: '3°带带号 =（经度 − 1.5）÷ 3 取整加 1。'
+  },
+  {
+    id: 3, type: 'single',
+    stem: '与高斯投影相比，UTM 投影长度变形分布的特点是（　）。',
+    options: [
+      '中央经线长度比为 1，向两侧变形增大',
+      '中央经线长度比为 0.9996，两条割线上长度比为 1，带内长度变形较小',
+      '中央经线长度比为 0.9996，边缘长度比为 1',
+      '全带长度比均为 1'
+    ],
+    answer: 'B',
+    knowledge: '地图投影 · UTM 投影',
+    analysis: 'UTM 是横轴割圆柱等角投影，中央经线长度比为 0.9996，两条割线上长度比为 1，带内长度变形被限制在较小范围内。A 描述的是高斯投影；C 错误，带边缘长度比大于 1；D 错误，投影必然有变形。',
+    tip: 'UTM 用 0.9996 的中央经线长度比换取带内更均匀的变形分布。'
+  },
+  {
+    id: 4, type: 'single',
+    stem: '正轴方位投影的投影中心（切点）位于（　）。',
+    options: ['赤道上一点', '极点', '任意经线上一点', '地心'],
+    answer: 'B',
+    knowledge: '地图投影 · 方位投影',
+    analysis: '正轴方位投影的投影轴与地轴重合，投影面与球面相切于极点；横轴方位投影的切点在赤道上；斜轴方位投影的切点位于任意点。正轴方位投影的纬线为同心圆、经线为放射状直线，适用于极区地图。',
+    tip: '正轴切极、横轴切赤道、斜轴切任意点。'
+  },
+  {
+    id: 5, type: 'single',
+    stem: '下列地图符号中，属于不依比例符号的是（　）。',
+    options: ['湖泊', '公路', '三角点', '森林'],
+    answer: 'C',
+    knowledge: '地图符号 · 按尺度分类',
+    analysis: '不依比例符号用于面积很小但重要的点状地物（如三角点、独立树、水井），符号大小与比例尺无关。湖泊、森林是依比例符号（轮廓按比例尺缩绘）；公路是半依比例符号（长度依比例、宽度不依比例）。',
+    tip: '点状地物多用不依比例符号，线状地物多用半依比例符号，面状地物多用依比例符号。'
+  },
+  {
+    id: 6, type: 'single',
+    stem: '晕渲法表示地貌主要是利用（　）。',
+    options: ['等高线的疏密', '光影明暗的变化', '分层着色', '透视写景'],
+    answer: 'B',
+    knowledge: '地图表示方法 · 晕渲法',
+    analysis: '晕渲法根据光照方向，用色调的明暗变化表现地貌起伏和坡向，立体感强，但难以精确量测。等高线法用等高线表示高程；分层设色法按高程分层着色；写景法用透视写景表现地貌。',
+    tip: '晕渲法看“光影明暗”，等高线法看“高程线条”，分层设色法看“分层着色”。'
+  },
+  {
+    id: 7, type: 'single',
+    stem: '用点值法表示人口分布时，每个点代表一定数量的人口，点子的疏密主要反映（　）。',
+    options: ['人口密度', '人口总数', '人口年龄结构', '人口迁移方向'],
+    answer: 'A',
+    knowledge: '地图表示方法 · 点值法',
+    analysis: '点值法用大小相同的点表示要素的数量，每个点代表一定数值，点子的疏密反映分布密度，点子的总数反映总量。人口年龄结构常用分区统计图表法表示，人口迁移方向用动线法表示。',
+    tip: '点值法：点子疏密看密度，点子总数看总量。'
+  },
+  {
+    id: 8, type: 'single',
+    stem: '与纸质地图相比，电子地图最突出的特点是（　）。',
+    options: ['不需要地图投影', '可动态显示、实时处理与交互查询', '不能表示高程', '只能表示矢量数据'],
+    answer: 'B',
+    knowledge: '电子地图 · 基本特征',
+    analysis: '电子地图是以数字地图为数据基础、以计算机系统为处理平台，能在屏幕上动态显示、实时处理并能传输的地图，具有动态性、交互性和多媒体表达等特点。电子地图同样需要地图投影，可以表示高程，也可综合矢量、栅格、DEM、DOM 等数据。',
+    tip: '电子地图的关键词：动态显示、实时处理、交互查询、传输。'
+  },
+  {
+    id: 9, type: 'single',
+    stem: '数字地图中，以坐标位置、编码、属性描述以及拓扑关系表示地理要素的是（　）。',
+    options: ['数字栅格地图', '数字矢量地图', '数字高程模型', '数字正射影像图'],
+    answer: 'B',
+    knowledge: '数字地图 · 基本类型',
+    analysis: '数字矢量地图（DLG）具有一定的矢量型数据结构，以坐标位置、编码、属性描述以及拓扑关系来表示地理要素；数字栅格地图以栅格数据格式存放图形数据；数字高程模型用有序数值阵列表示地面高程；数字正射影像图是经纠正、镶嵌、整饰的数字影像产品。',
+    tip: '看到“坐标、编码、属性、拓扑关系”就选数字矢量地图（DLG）。'
+  },
+  {
+    id: 10, type: 'single',
+    stem: '移动导航电子地图中，用于获取实时交通信息和更新地图数据的关键技术是（　）。',
+    options: ['嵌入式技术', '通信技术', '移动定位技术', '虚拟现实技术'],
+    answer: 'B',
+    knowledge: '电子地图 · 移动导航技术',
+    analysis: '移动导航电子地图的关键技术包括嵌入式技术（在移动设备上运行）、通信技术（获取实时交通信息、更新地图数据）和移动定位技术（确定车辆或用户位置）。虚拟现实技术主要支撑三维电子地图。',
+    tip: '嵌入式管“运行”，通信管“信息更新”，定位管“我在哪”。'
+  },
+
+  /* ---------------- 多项选择题 ---------------- */
+  {
+    id: 11, type: 'multi',
+    stem: '关于 6°带与 3°带，下列说法正确的有（　）。',
+    options: [
+      '6°带从 0° 起划分，3°带从东经 1.5° 起划分',
+      '6°带带号 N 与中央经线 L0 的关系为 L0=6°N−3°',
+      '3°带带号 n 与中央经线 L0 的关系为 L0=3°n',
+      '我国领土跨 6°带 12～23 带',
+      '3°带带号 n 与 6°带带号 N 的关系为 n=2N−1 或 n=2N'
+    ],
+    answer: ['A', 'B', 'C', 'E'],
+    knowledge: '高斯投影 · 分带关系',
+    analysis: '6°带从 0° 起、3°带从东经 1.5° 起划分（A）；6°带中央经线 L0=6°N−3°（B），3°带中央经线 L0=3°n（C）；同一个 6°带对应两个 3°带，n=2N−1 或 n=2N（E）。我国经度约 73°E～135°E，跨 6°带 13～23 带，D 错误（73°E 位于第 13 带，范围为 72°E～78°E）。',
+    tip: '我国跨 6°带 13～23 带、3°带 24～45 带，可结合经度范围推算。'
+  },
+  {
+    id: 12, type: 'multi',
+    stem: '关于方位投影与圆锥投影，下列说法正确的有（　）。',
+    options: [
+      '正轴方位投影适用于极区地图',
+      '正轴圆锥投影适用于沿纬线延伸的中纬度地区',
+      '横方位投影的投影面与赤道相切',
+      '正轴圆柱投影的经线投影为相互平行的直线',
+      '圆锥投影只有一条标准纬线'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图投影 · 方位与圆锥投影',
+    analysis: '正轴方位投影切点在极点，适用于极区（A）；正轴圆锥投影适用于沿纬线延伸的中纬度地区（B）；横方位投影切点在赤道（C）；正轴圆柱投影的经线为平行直线（D）。圆锥投影中切圆锥有一条标准纬线，割圆锥有两条，E 错误。',
+    tip: '方位投影适合圆形区域，圆锥投影适合沿纬线延伸的中纬度区域，圆柱投影适合沿经线延伸或全球区域。'
+  },
+  {
+    id: 13, type: 'multi',
+    stem: '关于地图符号的视觉变量，下列说法正确的有（　）。',
+    options: [
+      '尺寸、亮度、密度、色彩、方向、形状都属于视觉变量',
+      '改变符号的尺寸可以表示要素的数量等级',
+      '改变符号的形状可以区分不同类别的要素',
+      '色彩三要素是色相、亮度、饱和度',
+      '视觉变量只包括尺寸和形状两种'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图符号 · 视觉变量',
+    analysis: '视觉变量包括尺寸、亮度、密度、色彩、方向、形状（A）；尺寸可表示数量等级（B），形状可区分类别（C）；色彩三要素是色相、亮度、饱和度（D）。E 错误，视觉变量共有六种。',
+    tip: '六个视觉变量、六个视觉感受、三个色彩要素，注意区分。'
+  },
+  {
+    id: 14, type: 'multi',
+    stem: '关于地图注记设计，下列说法正确的有（　）。',
+    options: [
+      '注记设计包括字体、字大、字隔、字列、字向和特效',
+      '字体可以体现注记所指要素的性质',
+      '字大可以表示要素的等级',
+      '字隔表示注记所指范围连续分布的程度',
+      '电子地图注记不需要考虑描边、阴影等效果'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图注记 · 注记设计',
+    analysis: '注记设计包括字体、字大、字隔、字列、字向、特效（A）；字体体现要素性质（B）；字大表示等级（C）；字隔表示注记所指范围连续分布的程度（D）。电子地图注记的设计还包括字色、描边、阴影和特效，E 错误。',
+    tip: '注记设计六要素：字体、字大、字隔、字列、字向、特效。'
+  },
+  {
+    id: 15, type: 'multi',
+    stem: '下列关于地图概括的说法，正确的有（　）。',
+    options: [
+      '地图概括是对地图内容进行取舍、简化和综合的过程',
+      '物体分类法、等级合并法、概念转换法、图形转换法属于要素特征的概括',
+      '删除、夸大、合并、分割属于形状化简',
+      '平移用于处理要素之间的位置关系',
+      '地图概括就是把所有要素按同一比例缩小'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图概括 · 概念与方法',
+    analysis: '地图概括是根据地图用途、比例尺和区域特点，对地图内容进行取舍、简化和综合的过程（A）；要素特征概括包括物体分类法、等级合并法、概念转换法、图形转换法（B）；形状化简包括删除、夸大、合并、分割（C）；平移用于处理要素之间的位置关系（D）。E 错误，地图概括不是简单的按比例缩小，而是有选择的取舍与综合。',
+    tip: '地图概括 = 取舍 + 简化 + 综合，不是“等比缩小”。'
+  },
+  {
+    id: 16, type: 'multi',
+    stem: '关于面状分布要素的表示方法，下列说法正确的有（　）。',
+    options: [
+      '质底法用不同的底色或花纹表示各区域的质量差异',
+      '等值区域法按统计单元的分级数值填色，表示数量差异',
+      '点值法用一定数量的点表示要素数量，点的疏密反映分布密度',
+      '范围法用轮廓线或色块表示现象分布的范围',
+      '分区统计图表法只能表示点状要素的数量'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '地图表示方法 · 面状要素',
+    analysis: '质底法表示质量差异（A）；等值区域法按统计单元分级数值填色，表示数量差异（B）；点值法用点表示数量，疏密反映密度（C）；范围法表示现象分布范围（D）。分区统计图表法是在各统计单元内配置统计图表，表示其总量或结构，属于面状分布要素的表示方法，E 错误。',
+    tip: '面状五法各有所长：质底看类型、等值区域看等级、点值看密度、范围看分布、分区统计图表看总量与结构。'
+  },
+  {
+    id: 17, type: 'multi',
+    stem: '关于电子地图的表示方法，下列说法正确的有（　）。',
+    options: [
+      '图形符号法包括定点符号法、分区统计图表法、线状符号法、动线法、等值线法、点值法',
+      '色彩表示法包括范围法、质底法、等值区域法',
+      '注记表示法利用注记或注释直接表示地理要素或现象的属性信息',
+      '多媒体表示法利用音频、视频、图像、文字等综合表现地理空间信息',
+      '电子地图不能用动态符号表示地理信息'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '电子地图 · 表示方法',
+    analysis: '电子地图图形符号法包括定点符号法、分区统计图表法、线状符号法、动线法、等值线法、点值法（A）；色彩表示法包括范围法、质底法、等值区域法（B）；注记表示法利用注记或注释直接表示属性信息（C）；多媒体表示法综合运用音频、视频、图像、文字等（D）。电子地图可以显示动态符号，E 错误。',
+    tip: '电子地图表示法：图形符号法、色彩表示法、注记表示法、多媒体表示法。'
+  },
+  {
+    id: 18, type: 'multi',
+    stem: '关于地图数据库与数据质量，下列说法正确的有（　）。',
+    options: [
+      '数字线划地图数据库、数字栅格数据库、数字高程模型数据库、数字正射影像图数据库都属于地图数据库',
+      '地名数据库存储各级行政区、居民地、交通等地名信息',
+      '元数据是关于数据的描述性数据',
+      '数据质量评价包括图形精度、属性精度、元数据质量、逻辑一致性、完整性和现势性',
+      '数据现势性越好，说明数据的几何精度一定越高'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '数字地图 · 数据库与质量',
+    analysis: '地图数据库包括数字线划地图数据库、数字栅格数据库、数字高程模型数据库、数字正射影像图数据库、地名数据库和元数据库（A）；地名数据库存储地名信息（B）；元数据是关于数据的描述性数据（C）；数据质量评价包括六方面（D）。现势性与几何精度是两个独立的指标，现势性好不代表几何精度高，E 错误。',
+    tip: '现势性看“新”，图形精度看“准”，二者不能互相替代。'
+  },
+  {
+    id: 19, type: 'multi',
+    stem: '关于移动导航电子地图与三维电子地图，下列说法正确的有（　）。',
+    options: [
+      '移动导航电子地图是在移动定位技术支持下以提供导航服务为目的的电子地图系统',
+      '移动导航电子地图涉及嵌入式技术、通信技术和移动定位技术',
+      '三维电子地图利用虚拟现实、计算机图形学、WebGIS 等技术将地理实体转化为三维模型',
+      '三维电子地图能使浏览者产生三维立体视觉',
+      '三维电子地图只能显示二维平面地图'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '电子地图 · 移动导航与三维',
+    analysis: '移动导航电子地图是在移动定位技术支持下、以提供导航服务为目的的电子地图系统，涉及嵌入式、通信和移动定位技术（A、B）；三维电子地图利用虚拟现实、计算机图形学、WebGIS 等技术，将地理实体转化为三维模型并在屏幕上显示，使浏览者产生三维立体视觉（C、D）。E 错误。',
+    tip: '移动导航解决“怎么去”，三维电子地图解决“看起来像真的”，多媒体电子地图解决“多种媒介综合表达”。'
+  },
+  {
+    id: 20, type: 'multi',
+    stem: '关于专题地图与普通地图，下列说法正确的有（　）。',
+    options: [
+      '普通地图包括地形图和地理图',
+      '专题地图突出而较完备地表示一种或几种自然或社会经济现象',
+      '地理底图只能直接使用地形图，不能重新编排',
+      '工作底图的内容应比出版底图更详细',
+      '地理底图是转绘专题内容的控制基础'
+    ],
+    answer: ['A', 'B', 'D', 'E'],
+    knowledge: '普通地图与专题地图 · 底图',
+    analysis: '普通地图包括地形图和地理图（A）；专题地图突出而较完备地表示一种或几种自然或社会经济现象（B）；工作底图内容比出版底图更详细（D）；地理底图是转绘专题内容的控制基础（E）。地理底图以普通地图为基础，根据专题内容需要重新编排，C 错误。',
+    tip: '地理底图 = 普通地图 + 按专题需要重新编排。'
+  },
+
+  /* ---------------- 填空题 ---------------- */
+  {
+    id: 21, type: 'fill',
+    stem: '6°带第 20 带的中央经线为 {{1}}°；3°带第 38 带的中央经线为 {{2}}°。',
+    answer: [['117', '117°'], ['114', '114°']],
+    knowledge: '高斯投影 · 中央经线',
+    analysis: '6°带 L0=6°N−3°=6°×20−3°=117°；3°带 L0=3°n=3°×38=114°。'
+  },
+  {
+    id: 22, type: 'fill',
+    stem: '地图投影变形包括长度变形、面积变形和 {{1}} 变形；投影后长度比为 1 的线称为 {{2}}。',
+    answer: [['角度'], ['标准线', '标准纬线']],
+    knowledge: '地图投影 · 投影变形',
+    analysis: '投影变形包括长度变形、面积变形和角度变形；标准线（标准纬线）上长度比为 1、没有长度变形；主方向是长度比取得极值的两个互相垂直的方向。'
+  },
+  {
+    id: 23, type: 'fill',
+    stem: '地图符号按尺度分为依比例符号、半依比例符号和 {{1}} 符号；按显示状态分为静态符号和 {{2}} 符号。',
+    answer: [['不依比例'], ['动态']],
+    knowledge: '地图符号 · 尺度与显示状态',
+    analysis: '按尺度分为依比例、半依比例、不依比例符号；按显示状态分为静态符号和动态符号。另有按空间特征、属性特征、抽象程度、显示效果、维度等分类。'
+  },
+  {
+    id: 24, type: 'fill',
+    stem: '地图注记设计包括字体、字大、字隔、字列、{{1}} 和 {{2}}。',
+    answer: [['字向'], ['特效', '特殊效果']],
+    knowledge: '地图注记 · 注记设计',
+    analysis: '注记设计六要素：字体、字大、字隔、字列、字向、特效。字体体现性质，字大表示等级，字隔表示连续分布程度，字列指排列方式，字向指字头朝向，特效包括描边、阴影等。'
+  },
+  {
+    id: 25, type: 'fill',
+    stem: '普通地图上表示面状分布要素的方法有范围法、质底法、等值区域法、点值法和 {{1}}；表示地貌的方法有写景法、等高线法、分层设色法、晕渲法和 {{2}}。',
+    answer: [['分区统计图表法', '分区统计图表'], ['地貌虚拟表示法', '地貌虚拟表示']],
+    knowledge: '地图表示方法 · 面状与地貌',
+    analysis: '面状分布要素：范围法、质底法、等值区域法、点值法、分区统计图表法；地貌表示：写景法、等高线法、分层设色法、晕渲法、地貌虚拟表示法。'
+  },
+  {
+    id: 26, type: 'fill',
+    stem: '数字地图的基本类型有数字矢量地图、数字栅格地图、数字高程模型和 {{1}}；其中数字矢量地图的英文缩写是 {{2}}。',
+    answer: [['数字正射影像图'], ['DLG']],
+    knowledge: '数字地图 · 基本类型',
+    analysis: '数字地图四类型：数字矢量地图（DLG）、数字栅格地图（DRG）、数字高程模型（DEM）、数字正射影像图（DOM）。'
+  },
+  {
+    id: 27, type: 'fill',
+    stem: '数字制图的基本原理是：地图上的一切要素都可以看成 {{1}} 或点的集合，平面上的任一点可以用平面坐标和相应的 {{2}} 信息串来表示。',
+    answer: [['点'], ['属性']],
+    knowledge: '数字制图 · 基本原理',
+    analysis: '数字制图的基本原理：地图上的一切要素都可以看成点或点的集合，而平面上的任一点可以用平面坐标和相应的属性信息串来表示。这是把地图要素抽象为点、线、面及属性数据的基础。'
+  },
+  {
+    id: 28, type: 'fill',
+    stem: '地图数据质量评价中，反映要素齐全、无遗漏的是 {{1}}；反映数据反映现实世界最新状况程度的是 {{2}}。',
+    answer: [['完整性'], ['现势性']],
+    knowledge: '数字地图 · 数据质量',
+    analysis: '完整性指要素齐全、无遗漏；现势性指数据反映现实世界最新状况的程度。数据质量评价还包括图形精度、属性精度、元数据质量、逻辑一致性。'
+  },
+  {
+    id: 29, type: 'fill',
+    stem: '电子地图常用的数据结构有分层结构、分块结构、多比例尺分级结构和 {{1}}；电子地图的表示方法有图形符号法、{{2}}、注记表示法和多媒体表示法。',
+    answer: [['超媒体结构', '超媒体'], ['色彩表示法', '色彩表示']],
+    knowledge: '电子地图 · 数据结构与表示',
+    analysis: '电子地图数据结构：分层结构、分块结构、多比例尺分级结构、超媒体结构；表示方法：图形符号法、色彩表示法、注记表示法、多媒体表示法。'
+  },
+  {
+    id: 30, type: 'fill',
+    stem: '移动导航电子地图涉及的关键技术有嵌入式技术、{{1}} 技术和 {{2}} 技术。',
+    answer: [['通信'], ['移动定位']],
+    knowledge: '电子地图 · 移动导航技术',
+    analysis: '移动导航电子地图涉及嵌入式技术、通信技术和移动定位技术；三维电子地图涉及虚拟现实、计算机图形学、WebGIS 等；多媒体电子地图涉及多媒体技术。'
+  },
+
+  /* ---------------- 简答题 ---------------- */
+  {
+    id: 31, type: 'short',
+    stem: '简述地图投影按变形性质和按正轴投影经纬线形状的分类，并各举一例。',
+    knowledge: '地图投影 · 分类与举例',
+    model: `
+      <p><b>按变形性质分类：</b>等角投影（如高斯-克吕格投影、兰伯特等角圆锥投影、墨卡托投影）、等面积投影（如等面积方位投影）、任意投影（如等距离方位投影；等距离投影是任意投影的特例）。</p>
+      <p><b>按正轴投影的经纬线形状分类：</b>方位投影（如正轴方位投影、球心方位投影）、圆柱投影（如墨卡托投影、高斯投影、UTM 投影）、圆锥投影（如兰伯特圆锥投影）。</p>
+      <p>此外，方位投影按投影轴与地轴的关系又分为正、横、斜方位投影，按透视方位分为球心、球面方位投影等。</p>
+    `,
+    rubric: [
+      { s: '2.5 分', p: '按变形性质分三类：等角、等面积、任意，每类并举例。' },
+      { s: '2.5 分', p: '按正轴投影经纬线形状分三类：方位、圆柱、圆锥，每类并举例。' }
+    ]
+  },
+  {
+    id: 32, type: 'short',
+    stem: '简述地图符号系统的基本组成，并说明图形符号、色彩和注记各自的作用。',
+    knowledge: '地图符号 · 符号系统',
+    model: `
+      <p>地图符号系统主要由图形符号、色彩和注记三部分组成。</p>
+      <p><b>图形符号：</b>是表示地理要素位置、形状、大小、类别和数量的基本手段，按空间特征分为点状、线状、面状符号，按尺度分为依比例、半依比例、不依比例符号等。</p>
+      <p><b>色彩：</b>用于区分要素的类别、表示数量等级、增强图面的视觉层次和立体感；色彩三要素是色相、亮度和饱和度。</p>
+      <p><b>注记：</b>用于标注名称、说明属性和数字，按作用分为名称注记、文字说明注记、数字说明注记和注释，帮助读者准确理解图面内容。</p>
+      <p>三者相互配合，共同完成地图信息的表达。</p>
+    `,
+    rubric: [
+      { s: '2 分', p: '地图符号系统由图形符号、色彩和注记三部分组成。' },
+      { s: '1 分', p: '图形符号的作用：表示位置、形状、大小、类别和数量。' },
+      { s: '1 分', p: '色彩的作用：区分类别、表示数量等级、增强视觉层次。' },
+      { s: '1 分', p: '注记的作用：标注名称、说明属性与数字。' }
+    ]
+  },
+  {
+    id: 33, type: 'short',
+    stem: '简述电子地图的定义，并列举三种常用的电子地图类型及其特点。',
+    knowledge: '电子地图 · 定义与类型',
+    model: `
+      <p><b>电子地图：</b>具有地图内涵、以数字地图为数据基础、以计算机系统为处理平台，能够在屏幕上动态显示、实时处理并能进行传输的地图。</p>
+      <p><b>三种常用类型：</b></p>
+      <p>① <b>移动导航电子地图：</b>在移动定位技术支持下、以提供导航服务为目的的电子地图系统，涉及嵌入式技术、通信技术和移动定位技术。</p>
+      <p>② <b>三维电子地图：</b>利用虚拟现实、计算机图形学、WebGIS 等技术，将现实世界的地理实体转化为三维模型并在计算机屏幕上显示，使浏览者产生三维立体视觉。</p>
+      <p>③ <b>多媒体电子地图：</b>利用多媒体技术建立、存储和传输的电子地图产品。</p>
+    `,
+    rubric: [
+      { s: '2 分', p: '电子地图定义：地图内涵、数字地图为数据基础、计算机系统为平台、动态显示与传输。' },
+      { s: '3 分', p: '三种类型各 1 分：名称正确并写出主要特点。' }
+    ]
+  },
+  {
+    id: 34, type: 'short',
+    stem: '简述数字地图的基本类型，并说明地图数据质量评价的主要内容。',
+    knowledge: '数字地图 · 类型与数据质量',
+    model: `
+      <p><b>数字地图基本类型：</b></p>
+      <p>① <b>数字矢量地图（DLG）：</b>以坐标位置、编码、属性描述以及拓扑关系表示地理要素的数据集；② <b>数字栅格地图（DRG）：</b>以栅格数据格式存放的地图图形数据集；③ <b>数字高程模型（DEM）：</b>由一组有序数值阵列表示地面高程的数据集；④ <b>数字正射影像图（DOM）：</b>对数字化航空航天影像进行多种纠正，并经影像镶嵌、图廓整饰、绘制矢量符号、附加地名注记等得到的数字图像产品。</p>
+      <p><b>数据质量评价内容：</b>图形精度、属性精度、元数据质量、逻辑一致性、完整性、现势性。</p>
+      <p>逻辑一致性指数据之间关系正确、无矛盾；完整性指要素齐全、无遗漏；现势性指数据反映现实世界最新状况的程度。</p>
+    `,
+    rubric: [
+      { s: '3 分', p: '四种基本类型：数字矢量地图、数字栅格地图、数字高程模型、数字正射影像图，每种 0.75 分。' },
+      { s: '2 分', p: '数据质量评价六方面，答出四项以上并作简要说明即可给分。' }
+    ]
+  },
+
+  /* ---------------- 问答题 ---------------- */
+  {
+    id: 35, type: 'essay',
+    stem: '试述地图符号的分类体系、视觉变量与地图注记设计，并结合普通地图说明点状、线状、面状、体状分布要素的表示方法。',
+    knowledge: '地图符号、注记与表示方法综合',
+    model: `
+      <p><b>一、地图符号的分类体系</b></p>
+      <p>地图符号系统由图形符号、色彩和注记组成。按空间特征分为点状、线状、面状符号；按尺度分为依比例、半依比例、不依比例符号；按属性特征分为定性、定量符号；按抽象程度分为几何、象形、真形符号；按显示状态分为静态、动态符号；按显示效果分为一般效果、特殊效果符号；按维度分为 2 维、2.5 维、3 维符号。</p>
+      <p><b>二、视觉变量与色彩</b></p>
+      <p>视觉变量包括尺寸、亮度、密度、色彩、方向、形状，能引起整体感、等级感、数量感、质量感、动态感、立体感等视觉感受。色彩三要素是色相、亮度、饱和度。</p>
+      <p><b>三、地图注记</b></p>
+      <p>注记按作用分为名称注记、文字说明注记、数字说明注记和注释；注记设计包括字体、字大、字隔、字列、字向、特效，电子地图注记还有字色、描边、阴影等。</p>
+      <p><b>四、各类分布要素的表示方法</b></p>
+      <p>点状分布要素用定点符号法；线状分布要素用线状符号法、动线法；面状分布要素用范围法、质底法、等值区域法、点值法、分区统计图表法；体状（连续分布）要素用等值线法、地貌表示法，地貌表示方法有写景法、等高线法、分层设色法、晕渲法、地貌虚拟表示法。电子地图中，图形符号法、色彩表示法、注记表示法和多媒体表示法进一步拓展了表示手段。</p>
+    `,
+    rubric: [
+      { s: '3 分', p: '符号分类体系：空间特征、尺度、属性特征、抽象程度、显示状态、显示效果、维度，答出五类以上并准确说明。' },
+      { s: '2 分', p: '视觉变量六种、视觉感受六种、色彩三要素。' },
+      { s: '2 分', p: '注记种类四类、注记设计六要素。' },
+      { s: '3 分', p: '点、线、面、体状分布要素的表示方法及具体方法名称。' }
+    ]
+  }
+];
+/* ===================== 试卷与页面元信息 ===================== */
+const META = {
+  title: '地图学 · 自测题库',
+  seal: '图',
+  subtitle: '复习提纲配套 · 3 套模拟卷 · 105 题',
+  paperNote: '3 套模拟卷 · 共 105 题',
+  examMinutes: 120,
+  storeKey: 'carto-quiz-state-v1'
+};
+
+const PAPERS = [
+  { id: 'p1', name: '模拟卷一', tag: '基础巩固', desc: '覆盖提纲全部考点，难度贴近常规考试。', questions: PAPER1_QUESTIONS },
+  { id: 'p2', name: '模拟卷二', tag: '强化提升', desc: '侧重投影计算、概念辨析与表示方法。', questions: PAPER2_QUESTIONS },
+  { id: 'p3', name: '模拟卷三', tag: '冲刺提分', desc: '综合性强，侧重知识串联与易错点。', questions: PAPER3_QUESTIONS }
+];
+
+/* 考点速查（依据复习提纲整理） */
+const SYLLABUS = [
+  { title: '地图投影与坐标系', items: [
+    '高斯投影：横切圆柱投影；6°带从 0° 起、3°带从东经 1.5° 起分带，中央经线 L0=6°N−3° 或 L0=3°n',
+    'UTM：横割圆柱投影；从 180° 起划分 6°带，中央经线长度比 0.9996',
+    '圆锥投影：兰伯特圆锥投影（正轴等角割圆锥投影）',
+    '地球椭球三要素：长半径 a、短半径 b、扁率 α=(a−b)/a',
+    '常用坐标系统：天文坐标系、大地坐标系、空间直角坐标系、球面坐标系、平面直角坐标系',
+    '投影变形：长度变形、面积变形、角度变形；投影不变形：标准纬线、主方向',
+    '按变形性质分类：等角投影、等面积投影、任意投影（等距离投影为特例）',
+    '按正轴投影经纬线形状分类：方位投影、圆柱投影、圆锥投影',
+    '方位投影：正/横/斜方位投影；球心方位投影、球面方位投影；等面积方位投影、等距离方位投影',
+    '圆柱投影：墨卡托投影、高斯投影、UTM 投影'
+  ]},
+  { title: '地图符号、色彩与注记', items: [
+    '地图符号系统：图形符号、色彩、注记',
+    '符号分类·空间特征：点状、线状、面状',
+    '符号分类·尺度：依比例、半依比例、不依比例',
+    '符号分类·属性特征：定性符号、定量符号',
+    '符号分类·抽象程度：几何符号、象形符号、真形符号',
+    '符号分类·显示状态：静态符号、动态符号',
+    '符号分类·显示效果：一般效果、特殊效果；维度：2 维、2.5 维、3 维',
+    '视觉变量：尺寸、亮度、密度、色彩、方向、形状',
+    '视觉感受：整体感、等级感、数量感、质量感、动态感、立体感',
+    '色彩三要素：色相、亮度、饱和度',
+    '注记种类：名称注记、文字说明注记、数字说明注记、注释',
+    '注记设计：字体、字大、字隔、字列、字向、特效'
+  ]},
+  { title: '地图概括与普通地图', items: [
+    '要素特征概括：物体分类法、等级合并法、概念转换法、图形转换法',
+    '形状化简：删除、夸大、合并、分割；要素关系处理：平移',
+    '普通地图类型：地形图、地理图',
+    '点状要素：定点符号法；线状要素：线状符号法、动线法',
+    '面状要素：范围法、质底法、等值区域法、点值法、分区统计图表法',
+    '体状要素：等值线法、地貌表示法',
+    '地貌表示：写景法、等高线法、分层设色法、晕渲法、地貌虚拟表示法'
+  ]},
+  { title: '专题地图与底图', items: [
+    '普通地图：以相对平衡的详细程度表示各种自然要素和社会经济要素',
+    '专题地图：突出而较完备地表示一种或几种自然或社会经济现象',
+    '地理底图：以普通地图为基础，根据专题内容需要重新编排',
+    '工作底图：由地形图、地理图描绘；内容比出版底图更详细，以浅色表示为宜',
+    '出版底图：正式出版使用，经概括与整饰',
+    '地理底图作用：建立骨架、转绘专题内容的控制基础、有助于深入提取专题信息'
+  ]},
+  { title: '数字地图与地图数据库', items: [
+    '数字地图类型：数字矢量地图、数字栅格地图、数字高程模型、数字正射影像图',
+    '地图数据库：DLG 数据库、DRG 数据库、DEM 数据库、DOM 数据库、地名数据库、元数据库',
+    '数据质量评价：图形精度、属性精度、元数据质量、逻辑一致性、完整性、现势性',
+    '数字制图基本原理：地图要素均可看成点或点的集合，平面上任一点可用平面坐标和属性信息串表示',
+    '数字地图：按地理框架组合、带确定坐标和属性标志、描述地理要素和现象的离散数字集合'
+  ]},
+  { title: '电子地图', items: [
+    '电子地图：具有地图内涵、以数字地图为数据基础、以计算机系统为处理平台，能动态显示、实时处理并传输',
+    '图形符号法：定点符号法、分区统计图表法、线状符号法、动线法、等值线法、点值法',
+    '色彩表示法：范围法、质底法、等值区域法；另有注记表示法、多媒体表示法',
+    '三种常用电子地图：移动导航电子地图、三维电子地图、多媒体电子地图',
+    '数据结构：分层结构、分块结构、多比例尺分级结构、超媒体结构',
+    '移动导航相关技术：嵌入式技术、通信技术、移动定位技术'
+  ]}
+];
+(function(){
+'use strict';
+
+/* ===================== 基础工具 ===================== */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const STORE_KEY = (typeof META !== 'undefined' && META.storeKey) || 'quiz-state-v1';
+const EXAM_MINUTES = (typeof META !== 'undefined' && META.examMinutes) || 120;
+function sectionOf(q){
+  for (const s of SECTIONS) if (q.id >= s.from && q.id <= s.to) return s;
+  return SECTIONS[0];
+}
+const PAPER_IDS = PAPERS.map(p => p.id);
+const PAPER_MAPS = {};
+PAPERS.forEach(p => {
+  p.questions.forEach(q => { const s = sectionOf(q); q.points = s.per; q.sec = s.id; });
+  PAPER_MAPS[p.id] = new Map(p.questions.map(q => [q.id, q]));
+});
+let ACTIVE_PAPER = PAPERS[0];
+let CUR_QS = ACTIVE_PAPER.questions;
+let QMAP = PAPER_MAPS[ACTIVE_PAPER.id];
+let ALL_IDS = CUR_QS.map(q => q.id);
+function setActivePaper(id){
+  ACTIVE_PAPER = PAPERS.find(p => p.id === id) || PAPERS[0];
+  CUR_QS = ACTIVE_PAPER.questions;
+  QMAP = PAPER_MAPS[ACTIVE_PAPER.id];
+  ALL_IDS = CUR_QS.map(q => q.id);
+}
+function totalPoints(){ return CUR_QS.reduce((a, q) => a + q.points, 0); }
+function objPoints(){ return CUR_QS.filter(q => q.type === 'single' || q.type === 'multi' || q.type === 'fill').reduce((a, q) => a + q.points, 0); }
+
+function icon(name, cls){
+  return `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+}
+function escapeHTML(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escapeAttr(s){
+  return escapeHTML(s).replace(/"/g, '&quot;');
+}
+function fmt(n){
+  n = Math.round((Number(n) || 0) * 10) / 10;
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+function fmtTime(ts){
+  if (!ts) return '—';
+  const d = new Date(ts), p = n => String(n).padStart(2, '0');
+  return `${d.getMonth() + 1} 月 ${d.getDate()} 日 ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function norm(s){
+  return String(s == null ? '' : s).normalize('NFKC').toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[，。；、,.;:：!?！？]/g, '')
+    .replace(/[（]/g, '(').replace(/[）]/g, ')')
+    .replace(/[／]/g, '/').replace(/[－−–—]/g, '-')
+    .replace(/[＋]/g, '+');
+}
+function matchBlank(val, accepted){
+  const v = norm(val);
+  if (!v) return false;
+  return (accepted || []).some(a => norm(a) === v);
+}
+function sameSet(a, b){
+  const A = Array.from(new Set(a || [])).sort();
+  const B = Array.from(new Set(b || [])).sort();
+  return A.length === B.length && A.every((v, i) => v === B[i]);
+}
+
+/* ===================== 状态 ===================== */
+function defaultExam(){
+  return { answers: {}, current: 1, startedAt: null, deadline: null, submitted: false, submittedAt: null };
+}
+function defaultPaperState(){
+  return { practice: { answers: {}, current: 1 }, exam: defaultExam() };
+}
+function defaultState(){
+  const papers = {};
+  PAPERS.forEach(p => { papers[p.id] = defaultPaperState(); });
+  return { version: 2, currentPaper: PAPERS[0].id, mode: 'practice', filter: 'all', papers };
+}
+let state = defaultState();
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    if (!obj) return;
+    if (obj.version === 1) {
+      const d = defaultState();
+      d.papers.p1 = { practice: Object.assign({ answers: {}, current: 1 }, obj.practice || {}), exam: Object.assign(defaultExam(), obj.exam || {}) };
+      d.mode = obj.mode === 'exam' ? 'exam' : 'practice';
+      d.filter = ['all', 'wrong', 'unanswered'].includes(obj.filter) ? obj.filter : 'all';
+      state = d;
+      save();
+      return;
+    }
+    if (obj.version !== 2) return;
+    state = Object.assign(defaultState(), obj);
+    PAPERS.forEach(p => {
+      const src = (obj.papers && obj.papers[p.id]) || {};
+      const ps = { practice: Object.assign({ answers: {}, current: 1 }, src.practice || {}), exam: Object.assign(defaultExam(), src.exam || {}) };
+      if (!ps.practice.answers || typeof ps.practice.answers !== 'object') ps.practice.answers = {};
+      if (!ps.exam.answers || typeof ps.exam.answers !== 'object') ps.exam.answers = {};
+      if (!PAPER_MAPS[p.id].has(ps.practice.current)) ps.practice.current = 1;
+      if (!PAPER_MAPS[p.id].has(ps.exam.current)) ps.exam.current = 1;
+      state.papers[p.id] = ps;
+    });
+    if (!PAPER_IDS.includes(state.currentPaper)) state.currentPaper = PAPERS[0].id;
+    if (state.mode !== 'exam') state.mode = 'practice';
+    if (!['all', 'wrong', 'unanswered'].includes(state.filter)) state.filter = 'all';
+  } catch (e) { state = defaultState(); }
+}
+function save(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ===================== 作答存取 ===================== */
+function getPaperState(){ return state.papers[state.currentPaper]; }
+function getStore(){ return getPaperState()[state.mode]; }
+function isExamActive(){ return state.mode === 'exam' && !getPaperState().exam.submitted; }
+function currentQ(){ const id = getStore().current; return id ? QMAP.get(id) : null; }
+function getAnswer(id){ return getStore().answers[id] || null; }
+function ensureAnswer(id){
+  const store = getStore();
+  if (!store.answers[id]) {
+    store.answers[id] = { value: null, submitted: false, correct: null, score: 0, grade: null, blankOk: null };
+  }
+  return store.answers[id];
+}
+function hasValue(q, a){
+  if (!a) return false;
+  if (q.type === 'single') return typeof a.value === 'string' && a.value.length > 0;
+  if (q.type === 'multi') return Array.isArray(a.value) && a.value.length > 0;
+  if (q.type === 'fill') return Array.isArray(a.value) && a.value.some(v => String(v == null ? '' : v).trim() !== '');
+  return typeof a.value === 'string' && a.value.trim() !== '';
+}
+function isDone(q, a){
+  if (!a) return false;
+  if (state.mode === 'exam' && !getPaperState().exam.submitted) return hasValue(q, a);
+  return !!a.submitted;
+}
+function isWrong(q, a){
+  if (!a || !a.submitted) return false;
+  if (q.type === 'short' || q.type === 'essay') return a.grade === 'none';
+  return a.correct === false;
+}
+function isPartial(q, a){
+  if (!a || !a.submitted) return false;
+  if (q.type === 'short' || q.type === 'essay') return a.grade === 'half';
+  if (q.type === 'fill') return a.correct === false && (Number(a.score) || 0) > 0;
+  return false;
+}
+function needsReview(q, a){ return isWrong(q, a) || isPartial(q, a); }
+function allBlanksFilled(q, a){
+  const vals = Array.isArray(a.value) ? a.value : [];
+  return q.answer.every((_, i) => String(vals[i] == null ? '' : vals[i]).trim() !== '');
+}
+
+/* ===================== 判分 ===================== */
+function evaluateObjective(q, a){
+  if (q.type === 'single') {
+    const ok = a.value === q.answer;
+    a.correct = ok; a.score = ok ? q.points : 0;
+  } else if (q.type === 'multi') {
+    const ok = Array.isArray(a.value) && a.value.length > 0 && sameSet(a.value, q.answer);
+    a.correct = ok; a.score = ok ? q.points : 0;
+  } else if (q.type === 'fill') {
+    const vals = Array.isArray(a.value) ? a.value : [];
+    a.blankOk = q.answer.map((acc, i) => matchBlank(vals[i], acc));
+    const n = a.blankOk.filter(Boolean).length;
+    a.correct = n === q.answer.length;
+    a.score = n * (q.points / q.answer.length);
+  }
+  a.submitted = true;
+}
+
+function computeStats(){
+  const store = getStore();
+  const res = { answered: 0, objAns: 0, objCor: 0, score: 0, wrong: 0, partial: 0, pending: 0, bySec: {}, examActive: isExamActive() };
+  SECTIONS.forEach(s => { res.bySec[s.id] = { answered: 0, correct: 0, score: 0, total: s.to - s.from + 1, points: s.points }; });
+  CUR_QS.forEach(q => {
+    const a = store.answers[q.id];
+    const b = res.bySec[q.sec];
+    if (isDone(q, a)) { res.answered++; b.answered++; }
+    if (a && a.submitted) {
+      const sc = Number(a.score) || 0;
+      res.score += sc; b.score += sc;
+      if (q.type === 'single' || q.type === 'multi' || q.type === 'fill') {
+        res.objAns++;
+        if (a.correct) { res.objCor++; b.correct++; }
+        else if (isPartial(q, a)) res.partial++;
+        else res.wrong++;
+      } else {
+        if (a.grade === 'full') b.correct++;
+        else if (a.grade === 'half') res.partial++;
+        else if (a.grade === 'none') res.wrong++;
+        if (!a.grade) res.pending++;
+      }
+    }
+  });
+  res.accuracy = res.objAns ? Math.round(res.objCor / res.objAns * 100) : null;
+  return res;
+}
+
+function getVisibleIds(){
+  const store = getStore();
+  if (isExamActive() || state.filter === 'all') return ALL_IDS.slice();
+  if (state.filter === 'wrong') {
+    return ALL_IDS.filter(id => needsReview(QMAP.get(id), store.answers[id]));
+  }
+  return ALL_IDS.filter(id => !isDone(QMAP.get(id), store.answers[id]));
+}
+
+/* ===================== 渲染：顶部 ===================== */
+function renderTop(){
+  const s = computeStats();
+  $$('.mode-switch button').forEach(b => {
+    const on = b.dataset.mode === state.mode;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  let html = `<span class="chip"><i>已答</i><b>${s.answered}/${CUR_QS.length}</b></span>`;
+  if (!s.examActive) {
+    html += `<span class="chip"><i>得分</i><b>${fmt(s.score)}</b></span>`;
+    html += `<span class="chip"><i>正确率</i><b>${s.accuracy == null ? '—' : s.accuracy + '%'}</b></span>`;
+  }
+  el.statChips.innerHTML = html;
+}
+
+/* ===================== 渲染：侧栏 ===================== */
+function renderSidebar(){
+  const s = computeStats();
+  const store = getStore();
+  const examActive = s.examActive;
+  const examSubmitted = state.mode === 'exam' && getPaperState().exam.submitted;
+  const C = 2 * Math.PI * 34;
+  const ratio = examActive ? s.answered / CUR_QS.length : Math.min(1, s.score / totalPoints());
+  el.ringBar.style.strokeDashoffset = String(C * (1 - Math.max(0, Math.min(1, ratio))));
+  el.ringScore.textContent = examActive ? String(s.answered) : fmt(s.score);
+  el.ringSub.textContent = examActive ? `已答 / ${CUR_QS.length}` : `得分 / ${totalPoints()}`;
+  el.pKicker.textContent = `${ACTIVE_PAPER.name} · ${examActive ? '考试进度' : (examSubmitted ? '考试得分' : '答题进度')}`;
+  el.pSub.textContent = `已答 ${s.answered} / ${CUR_QS.length}`;
+  el.pBar.style.width = (s.answered / CUR_QS.length * 100) + '%';
+
+  let meta;
+  if (examActive) meta = '交卷前不显示正误与解析';
+  else if (s.answered === 0) meta = '尚未开始作答';
+  else {
+    meta = `客观题正确率 ${s.accuracy == null ? '—' : s.accuracy + '%'}`;
+    if (s.wrong) meta += ` · 错题 ${s.wrong}`;
+    if (s.partial) meta += ` · 部分 ${s.partial}`;
+    if (s.pending) meta += ` · 待自评 ${s.pending}`;
+  }
+  el.pMeta.textContent = meta;
+
+  const cur = currentQ();
+  el.sectionNav.innerHTML = SECTIONS.map(sec => {
+    const b = s.bySec[sec.id];
+    const active = cur && cur.sec === sec.id ? ' is-active' : '';
+    const pct = b.total ? Math.round(b.answered / b.total * 100) : 0;
+    return `<button type="button" class="sec-item${active}" data-sec="${sec.id}" style="--sec:${sec.color};--sec-soft:${sec.soft}">
+      <span class="sec-dot"></span>
+      <span class="sec-main">
+        <span class="sec-name"><span>${sec.name}</span><em>${b.answered}/${b.total}</em></span>
+        <span class="sec-prog"><i style="width:${pct}%"></i></span>
+      </span>
+    </button>`;
+  }).join('');
+
+  const visible = new Set(getVisibleIds());
+  el.palette.innerHTML = SECTIONS.map(sec => {
+    const btns = [];
+    for (let id = sec.from; id <= sec.to; id++) {
+      const q = QMAP.get(id);
+      const a = store.answers[id];
+      let cls = 'pal-btn';
+      if (examActive) {
+        if (a && hasValue(q, a)) cls += ' is-done';
+      } else if (a && a.submitted) {
+        if (q.type === 'short' || q.type === 'essay') {
+          cls += a.grade === 'full' ? ' is-correct' : a.grade === 'half' ? ' is-partial' : a.grade === 'none' ? ' is-wrong' : ' is-pending';
+        } else {
+          cls += a.correct ? ' is-correct' : (isPartial(q, a) ? ' is-partial' : ' is-wrong');
+        }
+      }
+      if (!examActive && state.filter !== 'all' && !visible.has(id)) cls += ' is-dim';
+      if (store.current === id) cls += ' is-current';
+      btns.push(`<button type="button" class="${cls}" data-goto="${id}" title="第 ${id} 题" aria-label="第 ${id} 题">${id}</button>`);
+    }
+    return `<div class="pal-group" style="--sec:${sec.color}">
+      <div class="pal-label"><span><i></i>${sec.short} · ${sec.per} 分</span><span>${sec.from}–${sec.to}</span></div>
+      <div class="pal-grid">${btns.join('')}</div>
+    </div>`;
+  }).join('');
+
+  if (examActive) {
+    el.legend.innerHTML = `<span><i class="lg-done"></i>已答</span><span><i></i>未答</span>`;
+  } else {
+    el.legend.innerHTML = `<span><i class="lg-ok"></i>答对</span><span><i class="lg-bad"></i>答错</span><span><i class="lg-part"></i>部分掌握</span><span><i class="lg-pend"></i>待自评</span><span><i></i>未答</span>`;
+  }
+  $$('#filterChips button').forEach(b => b.classList.toggle('is-active', b.dataset.filter === state.filter));
+}
+
+/* ===================== 渲染：题目 ===================== */
+function fillStemHTML(q, a, submitted){
+  const vals = Array.isArray(a.value) ? a.value : [];
+  return q.stem.replace(/\{\{(\d+)\}\}/g, (m, n) => {
+    const i = Number(n) - 1;
+    const val = vals[i] == null ? '' : String(vals[i]);
+    let cls = 'blank-input';
+    if (submitted) cls += (a.blankOk && a.blankOk[i]) ? ' ok' : ' bad';
+    const acc = q.answer[i] || [];
+    const w = Math.min(12, Math.max(3.8, String(acc[0] || '').length + 1.3));
+    return `<input class="${cls}" data-blank="${i}" type="text" autocomplete="off" spellcheck="false" value="${escapeAttr(val)}" style="width:${w}em" ${submitted ? 'disabled' : ''} aria-label="第 ${i + 1} 空" placeholder="填写答案">`;
+  });
+}
+
+function optionsHTML(q, a, submitted){
+  const keys = 'ABCDE';
+  const multi = q.type === 'multi';
+  return q.options.map((text, i) => {
+    const key = keys[i];
+    const selected = multi ? (Array.isArray(a.value) && a.value.includes(key)) : a.value === key;
+    const correctOpt = multi ? q.answer.includes(key) : q.answer === key;
+    let cls = 'option', mark = '';
+    if (submitted) {
+      cls += ' locked';
+      if (correctOpt) { cls += ' correct'; mark = icon('check'); }
+      else if (selected) { cls += ' wrong'; mark = icon('x'); }
+      else cls += ' dim';
+    } else if (selected) {
+      cls += ' selected';
+    }
+    return `<button type="button" class="${cls}" data-opt="${key}" ${submitted ? 'disabled' : ''} aria-pressed="${selected ? 'true' : 'false'}">
+      <span class="key">${key}</span>
+      <span class="opt-text">${text}</span>
+      <span class="mark">${mark}</span>
+    </button>`;
+  }).join('');
+}
+
+function actionsHTML(q, a, submitted, examActive){
+  if (submitted) return '';
+  if (q.type === 'single') {
+    return `<div class="q-actions"><span class="action-hint">${examActive ? '请选择一个选项；交卷前可随时修改。' : '点击选项即可作答，作答后立即显示答案与解析。'}</span></div>`;
+  }
+  if (q.type === 'multi') {
+    if (examActive) return `<div class="q-actions"><span class="action-hint">可选择多个选项；交卷前可随时修改。</span></div>`;
+    const has = Array.isArray(a.value) && a.value.length > 0;
+    return `<div class="q-actions">
+      <button type="button" class="btn primary" id="btnSubmit" ${has ? '' : 'disabled'}>提交答案</button>
+      <span class="action-hint">每题有两个或两个以上正确选项；多选、少选、错选均不得分。</span>
+    </div>`;
+  }
+  if (q.type === 'fill') {
+    if (examActive) return `<div class="q-actions"><span class="action-hint">在空格中填写答案；交卷前可随时修改。</span></div>`;
+    const filled = allBlanksFilled(q, a);
+    return `<div class="q-actions">
+      <button type="button" class="btn primary" id="btnSubmit" ${filled ? '' : 'disabled'}>提交答案</button>
+      <span class="action-hint">每空 1 分，共 ${q.points} 分；全部填完后提交。</span>
+    </div>`;
+  }
+  return '';
+}
+
+function subjectiveHTML(q, a, submitted, examActive){
+  if (submitted) return '';
+  const draft = typeof a.value === 'string' ? a.value : '';
+  let html = `<div class="draft-wrap">
+    <textarea class="draft" id="draftBox" placeholder="先自己梳理要点，在这里写下答题思路（可选）……">${escapeHTML(draft)}</textarea>
+    <div class="draft-hint"><span>建议分点作答：先写概念，再写分类或要点，最后作简要比较或总结。</span><span>${draft.length} 字</span></div>
+  </div>`;
+  if (examActive) {
+    html += `<div class="q-actions"><span class="action-hint">考试中可先写下要点；交卷后可对照参考答案自评得分。</span></div>`;
+  } else {
+    html += `<div class="q-actions">
+      <button type="button" class="btn primary" id="btnReveal">对照参考答案</button>
+      <span class="action-hint">先独立作答，再展开参考答案与评分要点，按掌握程度自评。</span>
+    </div>`;
+  }
+  return html;
+}
+
+function resultHTML(kind, title, sub, score){
+  const ic = kind === 'ok' ? 'check' : kind === 'bad' ? 'x' : 'minus';
+  return `<div class="result ${kind}">
+    <span class="r-ico">${icon(ic)}</span>
+    <div><div class="r-main">${title}</div>${sub ? `<div class="r-sub">${sub}</div>` : ''}</div>
+    <span class="r-score">${score}</span>
+  </div>`;
+}
+function gradeBtn(g, label, pts, a){
+  const on = a && a.grade === g ? ' is-on' : '';
+  return `<button type="button" class="grade-btn g-${g}${on}" data-grade="${g}">${label} · ${fmt(pts)} 分</button>`;
+}
+
+function feedbackHTML(q, a){
+  const isSubj = q.type === 'short' || q.type === 'essay';
+  if (isSubj) {
+    let html = `<div class="feedback">`;
+    if (a.grade) {
+      const kind = a.grade === 'full' ? 'ok' : a.grade === 'half' ? 'pending' : 'bad';
+      const label = a.grade === 'full' ? '完全掌握' : a.grade === 'half' ? '基本掌握' : '尚未掌握';
+      html += resultHTML(kind, `自评：${label}`, '', `${fmt(a.score)} / ${q.points} 分`);
+    }
+    const draft = typeof a.value === 'string' ? a.value.trim() : '';
+    if (draft) html += `<div class="my-draft" style="margin-top:12px"><b>我的作答</b>${escapeHTML(draft)}</div>`;
+    html += `<div class="analysis">
+      <div class="analysis-head"><span class="a-tag">参考答案</span><span class="kp">${q.knowledge}</span></div>
+      <div class="model-body">${q.model}</div>
+      <div class="rubric"><h5>评分要点 · 满分 ${q.points} 分</h5><ul>${q.rubric.map(r => `<li><span class="pts">${r.s}</span><span>${r.p}</span></li>`).join('')}</ul></div>
+    </div>
+    <div class="grade-row">
+      <span class="g-label">对照参考答案，给自己评分：</span>
+      ${gradeBtn('full', '完全掌握', q.points, a)}
+      ${gradeBtn('half', '基本掌握', q.points / 2, a)}
+      ${gradeBtn('none', '尚未掌握', 0, a)}
+    </div>
+    </div>`;
+    return html;
+  }
+
+  const correctAns = q.type === 'single' ? q.answer : q.answer.join('、');
+  let banner = '';
+  if (q.type === 'fill') {
+    const n = (a.blankOk || []).filter(Boolean).length;
+    if (a.correct) banner = resultHTML('ok', '回答正确', `答对 ${n} 空，得 ${fmt(a.score)} 分`, `+${fmt(a.score)} 分`);
+    else banner = resultHTML('bad', '回答错误', `答对 ${n} 空，得 ${fmt(a.score)} 分`, `${fmt(a.score)} / ${q.points} 分`);
+  } else if (a.correct) {
+    banner = resultHTML('ok', '回答正确', '', `+${q.points} 分`);
+  } else {
+    const your = q.type === 'single' ? (a.value || '未作答') : (Array.isArray(a.value) && a.value.length ? a.value.slice().sort().join('、') : '未作答');
+    banner = resultHTML('bad', '回答错误', `你的答案：${your}　·　正确答案：${correctAns}`, `0 / ${q.points} 分`);
+  }
+  let ansLine = '';
+  if (q.type === 'fill') {
+    ansLine = `<div class="ans-line"><span>正确答案：</span>${q.answer.map((acc, i) => {
+      const ok = a.blankOk && a.blankOk[i];
+      return `<span class="ans-chip ${ok ? 'ok' : 'bad'}"><em>${i + 1}</em>${acc[0]}</span>`;
+    }).join('')}</div>`;
+  }
+  return `<div class="feedback">
+    ${banner}
+    ${ansLine}
+    <div class="analysis">
+      <div class="analysis-head"><span class="a-tag">解析</span><span class="kp">${q.knowledge}</span></div>
+      <p>${q.analysis}</p>
+      ${q.tip ? `<div class="tip"><b>易错提醒</b>${q.tip}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function questionHTML(q){
+  const sec = sectionOf(q);
+  const store = getStore();
+  const examActive = isExamActive();
+  const a = store.answers[q.id] || {};
+  const submitted = !!a.submitted && !examActive;
+  const idx = q.id - sec.from + 1;
+  const total = sec.to - sec.from + 1;
+
+  let html = `<div class="q-inner">
+    <div class="q-top">
+      <span class="q-sec"><i></i>${sec.name}</span>
+      <span class="q-index">第 ${q.id} 题 · 本类 ${idx}/${total}</span>
+      <span class="q-points"><b>${q.points}</b> 分</span>
+    </div>`;
+  if (q.type === 'fill') html += `<h2 class="q-stem">${fillStemHTML(q, a, submitted)}</h2>`;
+  else html += `<h2 class="q-stem">${q.stem}</h2>`;
+
+  if (q.type === 'single' || q.type === 'multi') {
+    html += `<div class="options" role="group" aria-label="选项">${optionsHTML(q, a, submitted)}</div>`;
+    html += actionsHTML(q, a, submitted, examActive);
+  } else if (q.type === 'fill') {
+    html += actionsHTML(q, a, submitted, examActive);
+  } else {
+    html += subjectiveHTML(q, a, submitted, examActive);
+  }
+  if (submitted) {
+    html += feedbackHTML(q, a);
+    if (state.mode === 'practice') {
+      html += `<div class="redo-row"><span>想再练一次？</span><button type="button" class="btn ghost sm" data-act="redo">${icon('reset')}重做本题</button></div>`;
+    }
+  }
+  html += `</div>`;
+  return html;
+}
+
+function emptyHTML(){
+  let title = '暂无题目', text = '';
+  if (state.filter === 'wrong') { title = '暂无错题'; text = '当前还没有答错或自评未掌握的题目，继续保持。'; }
+  else if (state.filter === 'unanswered') { title = '题目已全部作答'; text = '可以切换到“错题”回顾，或重置后重新练习。'; }
+  return `<div class="empty-card">
+    <div class="empty-mark">${(typeof META !== 'undefined' && META.seal) || '题'}</div>
+    <h2>${title}</h2>
+    <p>${text}</p>
+    <button type="button" class="btn primary" data-act="show-all">查看全部题目</button>
+  </div>`;
+}
+
+function renderBanner(){
+  const b = el.banner;
+  if (state.mode !== 'exam') { b.hidden = true; b.innerHTML = ''; return; }
+  const ex = getPaperState().exam;
+  b.hidden = false;
+  if (!ex.submitted) {
+    b.className = 'exam-banner live';
+    b.innerHTML = `${icon('clock')}<span class="grow"><b>模拟考试进行中</b> · 限时 ${EXAM_MINUTES} 分钟，交卷前不显示答案与解析，可随时修改作答。</span><button type="button" class="btn danger sm" data-act="submit-exam">交卷</button>`;
+  } else {
+    b.className = 'exam-banner done';
+    b.innerHTML = `${icon('flag')}<span class="grow"><b>考试已交卷</b> · 可逐题查看解析，并为简答题、问答题自评得分。</span><button type="button" class="btn ghost sm" data-act="open-report">查看成绩单</button>`;
+  }
+}
+
+function renderNav(visible, q){
+  const idx = q ? visible.indexOf(q.id) : -1;
+  el.btnPrev.disabled = idx <= 0;
+  let label = '下一题', cls = 'nav-btn primary', disabled = false;
+  if (!q) { disabled = true; }
+  else if (idx === visible.length - 1) {
+    if (state.mode === 'exam' && !getPaperState().exam.submitted) { label = '交卷'; cls = 'nav-btn exam-finish'; }
+    else if (state.mode === 'practice') { label = '完成练习'; }
+    else { label = '已到末尾'; disabled = true; }
+  }
+  el.btnNext.className = cls;
+  el.btnNext.disabled = disabled;
+  el.btnNext.innerHTML = `${label} ${icon('right')}`;
+}
+
+function normalizeCurrent(){
+  const store = getStore();
+  const visible = getVisibleIds();
+  if (visible.length) {
+    if (!visible.includes(store.current)) { store.current = visible[0]; save(); }
+  } else {
+    store.current = null;
+  }
+  return visible;
+}
+
+function renderStage(){
+  const store = getStore();
+  const visible = normalizeCurrent();
+  renderBanner();
+  const q = store.current ? QMAP.get(store.current) : null;
+  if (!q) {
+    el.qCard.removeAttribute('style');
+    el.qCard.innerHTML = emptyHTML();
+  } else {
+    const sec = sectionOf(q);
+    el.qCard.style.setProperty('--sec', sec.color);
+    el.qCard.style.setProperty('--sec-soft', sec.soft);
+    el.qCard.innerHTML = questionHTML(q);
+  }
+  renderNav(visible, q);
+}
+
+function paperProgress(pid){
+  const ps = state.papers[pid]; if (!ps) return 0;
+  const map = PAPER_MAPS[pid];
+  let n = 0;
+  Object.keys(ps.practice.answers || {}).forEach(k => {
+    const a = ps.practice.answers[k];
+    const q = map.get(Number(k));
+    if (q && a && a.submitted) n++;
+  });
+  return n;
+}
+
+function renderPaperBar(){
+  const bar = el.paperBar;
+  if (!bar) return;
+  if (state.mode === 'exam') { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.hidden = false;
+  const tabs = PAPERS.map(p => {
+    const on = p.id === state.currentPaper;
+    const n = paperProgress(p.id);
+    return `<button type="button" class="paper-tab${on ? ' is-active' : ''}" data-paper="${p.id}" role="tab" aria-selected="${on}">
+      <span class="pt-name">${p.name}</span><span class="pt-tag">${p.tag}</span><span class="pt-count">${n}/${CUR_QS.length}</span>
+    </button>`;
+  }).join('');
+  const note = (typeof META !== 'undefined' && META.paperNote) || `${PAPERS.length} 套模拟卷 · 共 ${PAPERS.reduce((a, p) => a + p.questions.length, 0)} 题`;
+  bar.innerHTML = `<div class="paper-tabs" role="tablist" aria-label="试卷选择">${tabs}</div><div class="paper-note">${note}</div>`;
+}
+
+function switchPaper(id){
+  if (state.mode !== 'practice') return;
+  if (!PAPER_IDS.includes(id) || id === state.currentPaper) return;
+  state.currentPaper = id;
+  state.filter = 'all';
+  setActivePaper(id);
+  save();
+  renderAll();
+  const p = PAPERS.find(x => x.id === id);
+  toast(`已切换到${p.name}（${p.tag}）`);
+}
+
+function renderAll(){
+  setActivePaper(state.currentPaper);
+  document.body.classList.toggle('exam-live', isExamActive());
+  normalizeCurrent();
+  renderTop();
+  renderPaperBar();
+  renderSidebar();
+  renderStage();
+  updateTimerChip();
+}
+
+/* ===================== 倒计时 ===================== */
+function updateTimerChip(){
+  const chip = el.timerChip;
+  if (state.mode !== 'exam') { chip.hidden = true; chip.innerHTML = ''; return; }
+  const ex = getPaperState().exam;
+  chip.hidden = false;
+  if (ex.submitted) {
+    chip.className = 'timer-chip';
+    chip.innerHTML = `${icon('flag')} 已交卷`;
+    return;
+  }
+  if (!ex.deadline) { chip.hidden = true; return; }
+  const left = Math.max(0, Math.floor((ex.deadline - Date.now()) / 1000));
+  const m = Math.floor(left / 60), s = left % 60;
+  chip.className = 'timer-chip' + (left <= 120 ? ' danger' : left <= 600 ? ' warn' : '');
+  chip.innerHTML = `${icon('clock')}<span class="timer-word">剩余 </span>${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+/* ===================== 作答动作 ===================== */
+function handleOption(key){
+  const q = currentQ(); if (!q) return;
+  if (q.type !== 'single' && q.type !== 'multi') return;
+  const examActive = isExamActive();
+  const a = ensureAnswer(q.id);
+  if (!examActive && a.submitted) return;
+  if (q.type === 'single') {
+    a.value = key;
+    if (examActive) { save(); renderAll(); }
+    else { evaluateObjective(q, a); save(); renderAll(); }
+  } else {
+    const arr = Array.isArray(a.value) ? a.value.slice() : [];
+    const i = arr.indexOf(key);
+    if (i >= 0) arr.splice(i, 1); else arr.push(key);
+    a.value = arr.sort();
+    save(); renderAll();
+  }
+}
+
+function submitCurrent(){
+  const q = currentQ(); if (!q || isExamActive()) return;
+  const a = ensureAnswer(q.id);
+  if (a.submitted) return;
+  if (q.type === 'multi') {
+    if (!Array.isArray(a.value) || !a.value.length) { toast('请至少选择一个选项'); return; }
+  } else if (q.type === 'fill') {
+    if (!allBlanksFilled(q, a)) { toast('请先填写所有空格'); return; }
+  } else if (q.type === 'single') {
+    if (!a.value) return;
+  } else {
+    return;
+  }
+  evaluateObjective(q, a);
+  save();
+  renderAll();
+}
+
+function revealCurrent(){
+  const q = currentQ(); if (!q) return;
+  if (q.type !== 'short' && q.type !== 'essay') return;
+  if (isExamActive()) return;
+  const a = ensureAnswer(q.id);
+  if (a.submitted) return;
+  a.submitted = true; a.correct = null; a.score = 0; a.grade = null;
+  save(); renderAll();
+}
+
+function redoCurrent(){
+  const q = currentQ(); if (!q) return;
+  if (state.mode !== 'practice') return;
+  delete getStore().answers[q.id];
+  state.filter = 'all';
+  save();
+  renderAll();
+  toast('已清除本题作答，可以重新练习');
+}
+
+function gradeCurrent(g){
+  const q = currentQ(); if (!q) return;
+  if (q.type !== 'short' && q.type !== 'essay') return;
+  const a = ensureAnswer(q.id);
+  if (!a.submitted) return;
+  a.grade = g;
+  a.correct = g === 'full';
+  a.score = g === 'full' ? q.points : g === 'half' ? q.points / 2 : 0;
+  save(); renderAll();
+}
+
+/* ===================== 导航 ===================== */
+function closeSidebar(){ document.body.classList.remove('sidebar-open'); }
+
+function goTo(id){
+  if (!QMAP.has(id)) return;
+  getStore().current = id;
+  save();
+  closeSidebar();
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function onPrev(){
+  const visible = getVisibleIds();
+  const i = visible.indexOf(getStore().current);
+  if (i > 0) goTo(visible[i - 1]);
+}
+function onNext(){
+  const visible = getVisibleIds();
+  if (!visible.length) return;
+  const i = visible.indexOf(getStore().current);
+  if (i >= 0 && i < visible.length - 1) { goTo(visible[i + 1]); return; }
+  if (state.mode === 'exam' && !getPaperState().exam.submitted) { confirmSubmitExam(); return; }
+  if (state.mode === 'practice') { openPracticeSummary(); return; }
+  toast('已经是最后一题');
+}
+
+/* ===================== 模式切换 ===================== */
+function switchMode(mode){
+  if (mode === state.mode) return;
+  if (mode === 'practice') {
+    state.mode = 'practice'; state.filter = 'all'; save(); closeSidebar(); renderAll();
+    toast('已切换到练习模式');
+    return;
+  }
+  const ex = getPaperState().exam;
+  if (ex.submitted) {
+    state.mode = 'exam'; state.filter = 'all'; save(); closeSidebar(); renderAll();
+    toast('已进入考试回顾，可查看解析或重新考试');
+    return;
+  }
+  if (ex.deadline) {
+    state.mode = 'exam'; state.filter = 'all'; save(); closeSidebar(); renderAll();
+    toast('继续模拟考试');
+    return;
+  }
+  openModal(confirmStartExamHTML());
+}
+
+function startExam(){
+  const ps = getPaperState();
+  ps.exam = defaultExam();
+  ps.exam.startedAt = Date.now();
+  ps.exam.deadline = Date.now() + EXAM_MINUTES * 60000;
+  state.mode = 'exam';
+  state.filter = 'all';
+  save(); closeModal(); closeSidebar(); renderAll();
+  toast(`${ACTIVE_PAPER.name} · 模拟考试开始（${EXAM_MINUTES} 分钟）`);
+}
+
+function finalizeExam(auto){
+  const ex = getPaperState().exam;
+  if (state.mode !== 'exam' || ex.submitted) return;
+  CUR_QS.forEach(q => {
+    const a = ex.answers[q.id] || (ex.answers[q.id] = { value: null, submitted: false, correct: null, score: 0, grade: null, blankOk: null });
+    if (q.type === 'single' || q.type === 'multi' || q.type === 'fill') {
+      if (hasValue(q, a)) {
+        if (q.type === 'fill' && !Array.isArray(a.value)) a.value = [];
+        evaluateObjective(q, a);
+      } else {
+        a.submitted = true; a.correct = false; a.score = 0;
+        if (q.type === 'fill') { a.blankOk = q.answer.map(() => false); if (!Array.isArray(a.value)) a.value = []; }
+      }
+    } else {
+      a.submitted = true; a.correct = null; a.score = 0; a.grade = null;
+    }
+  });
+  ex.submitted = true;
+  ex.submittedAt = Date.now();
+  save();
+  renderAll();
+  openReport(auto ? '考试时间到，已自动交卷' : '');
+  if (auto) toast('考试时间到，已自动交卷');
+}
+
+function resetCurrent(){
+  const ps = getPaperState();
+  if (state.mode === 'exam') {
+    ps.exam = defaultExam();
+    state.mode = 'practice';
+    state.filter = 'all';
+    ps.practice.current = 1;
+    save(); closeModal(); renderAll();
+    toast(`已清空${ACTIVE_PAPER.name}考试记录，返回练习模式`);
+  } else {
+    ps.practice = { answers: {}, current: 1 };
+    state.filter = 'all';
+    save(); closeModal(); renderAll();
+    toast(`已重置${ACTIVE_PAPER.name}练习记录`);
+  }
+}
+
+function firstPending(){
+  return ALL_IDS.find(id => {
+    const a = getPaperState().exam.answers[id];
+    const q = QMAP.get(id);
+    return a && a.submitted && (q.type === 'short' || q.type === 'essay') && !a.grade;
+  });
+}
+
+/* ===================== 弹窗 ===================== */
+let modalLocked = false;
+function openModal(html, opts){
+  opts = opts || {};
+  modalLocked = !!opts.locked;
+  el.modalRoot.innerHTML = `<div class="modal${opts.wide ? ' wide' : ''}" role="dialog" aria-modal="true">${html}</div>`;
+  el.modalRoot.hidden = false;
+  document.body.classList.add('modal-open');
+  el.modalRoot.scrollTop = 0;
+}
+function closeModal(){
+  el.modalRoot.hidden = true;
+  el.modalRoot.innerHTML = '';
+  document.body.classList.remove('modal-open');
+  modalLocked = false;
+}
+function modalHead(title, sub){
+  return `<div class="modal-head">
+    <div><h3 class="modal-title">${title}</h3>${sub ? `<div class="modal-sub">${sub}</div>` : ''}</div>
+    <button type="button" class="modal-close" data-close aria-label="关闭">${icon('close')}</button>
+  </div>`;
+}
+
+function confirmStartExamHTML(){
+  return `${modalHead(`${ACTIVE_PAPER.name} · 开始模拟考试`, `限时 ${EXAM_MINUTES} 分钟 · 满分 ${totalPoints()} 分`)}
+  <div class="modal-body">
+    <p>${ACTIVE_PAPER.name}（${ACTIVE_PAPER.tag}）按正式考试的题型与分值组卷：${SECTIONS.map(s => `${s.name} ${s.to - s.from + 1} 题（${s.points} 分）`).join('、')}，满分 ${totalPoints()} 分。</p>
+    <p>考试过程中<b>不显示答案与解析</b>；交卷后客观题自动评分，简答题与问答题由你对照参考答案自评。练习模式下的作答记录不受影响。</p>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-action="cancel">再想想</button>
+    <button type="button" class="btn accent" data-action="start-exam">开始考试</button>
+  </div>`;
+}
+
+function confirmSubmitExam(){
+  const ex = getPaperState().exam;
+  let unanswered = 0;
+  CUR_QS.forEach(q => { if (!hasValue(q, ex.answers[q.id])) unanswered++; });
+  const txt = unanswered ? `还有 <b>${unanswered}</b> 道题未作答，确定现在交卷吗？` : '全部题目均已作答，确定交卷吗？';
+  openModal(`${modalHead('交卷确认', '交卷后将显示答案与解析，并自动评阅客观题')}
+  <div class="modal-body"><p>${txt}交卷后不能再修改答案，简答题与问答题可在解析页对照参考答案自评得分。</p></div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-close>继续答题</button>
+    <button type="button" class="btn danger" data-action="submit-exam-confirm">确认交卷</button>
+  </div>`);
+}
+
+function confirmResetHTML(){
+  const isExam = state.mode === 'exam';
+  return `${modalHead('重置作答记录', '')}
+  <div class="modal-body"><p>${isExam ? `将清空${ACTIVE_PAPER.name}的本次模拟考试作答与成绩，并返回练习模式。` : `将清空${ACTIVE_PAPER.name}练习模式下的全部作答、得分与错题记录。`}此操作不可撤销。</p></div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-close>取消</button>
+    <button type="button" class="btn danger" data-action="reset-confirm">确认重置</button>
+  </div>`;
+}
+
+function confirmResetPracticeHTML(){
+  return `${modalHead('重置练习', '')}
+  <div class="modal-body"><p>将清空${ACTIVE_PAPER.name}练习模式下的全部作答、得分与错题记录，此操作不可撤销。</p></div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-close>取消</button>
+    <button type="button" class="btn danger" data-action="reset-practice-confirm">确认重置</button>
+  </div>`;
+}
+
+function confirmRetakeHTML(){
+  return `${modalHead('重新考试', '')}
+  <div class="modal-body"><p>重新考试将清空${ACTIVE_PAPER.name}的本次考试成绩与作答记录，并重新开始 ${EXAM_MINUTES} 分钟计时。确定吗？</p></div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-close>取消</button>
+    <button type="button" class="btn danger" data-action="retake-confirm">重新开始</button>
+  </div>`;
+}
+
+function scoreComment(score){
+  const pct = totalPoints() ? score / totalPoints() * 100 : 0;
+  if (pct >= 90) return '表现优异，考点掌握扎实';
+  if (pct >= 80) return '状态不错，再巩固错题';
+  if (pct >= 70) return '基础较好，重点查漏补缺';
+  if (pct >= 60) return '基本及格，建议回看提纲';
+  return '还需加强，先过一遍考点速查';
+}
+
+function openReport(bannerText){
+  const s = computeStats();
+  const ex = getPaperState().exam;
+  const usedSec = ex.submittedAt && ex.startedAt ? Math.max(0, Math.round((ex.submittedAt - ex.startedAt) / 1000)) : 0;
+  const usedMin = Math.floor(usedSec / 60), usedRest = usedSec % 60;
+  const C = 2 * Math.PI * 56;
+  const ratio = Math.max(0, Math.min(1, s.score / totalPoints()));
+  const rows = SECTIONS.map(sec => {
+    const b = s.bySec[sec.id];
+    const pct = sec.points ? Math.min(100, Math.round(b.score / sec.points * 100)) : 0;
+    return `<div class="sec-row">
+      <span class="sr-dot" style="background:${sec.color}"></span>
+      <span class="sr-name">${sec.name}</span>
+      <span class="sr-count">${b.correct}/${b.total} 题</span>
+      <span class="sr-bar"><i style="width:${pct}%;background:${sec.color}"></i></span>
+      <span class="sr-score">${fmt(b.score)}<em>/${sec.points}</em></span>
+    </div>`;
+  }).join('');
+  const wrongIds = ALL_IDS.filter(id => needsReview(QMAP.get(id), ex.answers[id]));
+  const objScore = s.bySec.single.score + s.bySec.multi.score + s.bySec.fill.score;
+  const subjScore = s.bySec.short.score + s.bySec.essay.score;
+  let html = `${modalHead(`${ACTIVE_PAPER.name} · 模拟考试成绩单`, (bannerText ? bannerText + ' · ' : '') + '提交时间 ' + fmtTime(ex.submittedAt))}
+  <div class="report-top">
+    <div class="score-ring">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle class="track" cx="70" cy="70" r="56"></circle><circle class="val" cx="70" cy="70" r="56" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - ratio)).toFixed(1)}"></circle></svg>
+      <div class="score-ring-label"><b>${fmt(s.score)}</b><span>总分 ${totalPoints()}</span></div>
+    </div>
+    <div class="report-summary">
+      <h3>${scoreComment(s.score)}</h3>
+      <p>客观题 <b>${fmt(objScore)}</b> / ${objPoints()} 分　·　主观题自评 <b>${fmt(subjScore)}</b> / ${totalPoints() - objPoints()} 分</p>
+      <p>用时 <b>${usedMin}</b> 分 <b>${usedRest}</b> 秒　·　答对客观题 <b>${s.objCor}</b> / ${s.objAns} 题</p>
+    </div>
+  </div>
+  <div class="sec-rows">${rows}</div>`;
+  if (s.pending > 0) {
+    html += `<div class="notice"><span>还有 <b>${s.pending}</b> 道主观题尚未自评（暂按 0 分计），对照参考答案评分后总分会自动更新。</span><button type="button" class="btn accent sm" data-action="goto-pending">去自评</button></div>`;
+  }
+  if (wrongIds.length) {
+    html += `<div class="wrong-block"><h4>错题与待巩固题目（点击查看解析）</h4><div class="w-chips">${wrongIds.map(id => `<button type="button" class="w-chip" data-goto="${id}">${id}</button>`).join('')}</div></div>`;
+  }
+  html += `<div class="modal-foot">
+    <button type="button" class="btn ghost" data-action="retake-exam">重新考试</button>
+    <button type="button" class="btn primary" data-action="review-exam">查看试卷解析</button>
+  </div>`;
+  openModal(html, { wide: true });
+}
+
+function openPracticeSummary(){
+  const s = computeStats();
+  const C = 2 * Math.PI * 56;
+  const ratio = Math.max(0, Math.min(1, s.score / totalPoints()));
+  const rows = SECTIONS.map(sec => {
+    const b = s.bySec[sec.id];
+    const pct = sec.points ? Math.min(100, Math.round(b.score / sec.points * 100)) : 0;
+    return `<div class="sec-row"><span class="sr-dot" style="background:${sec.color}"></span><span class="sr-name">${sec.name}</span><span class="sr-count">${b.answered}/${b.total} 题</span><span class="sr-bar"><i style="width:${pct}%;background:${sec.color}"></i></span><span class="sr-score">${fmt(b.score)}<em>/${sec.points}</em></span></div>`;
+  }).join('');
+  const wrongCount = ALL_IDS.filter(id => needsReview(QMAP.get(id), getStore().answers[id])).length;
+  const html = `${modalHead(`${ACTIVE_PAPER.name} · 练习小结`, `已答 ${s.answered} / ${CUR_QS.length} 题 · 客观题正确率 ${s.accuracy == null ? '—' : s.accuracy + '%'}`)}
+  <div class="report-top">
+    <div class="score-ring">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle class="track" cx="70" cy="70" r="56"></circle><circle class="val" cx="70" cy="70" r="56" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - ratio)).toFixed(1)}"></circle></svg>
+      <div class="score-ring-label"><b>${fmt(s.score)}</b><span>当前得分</span></div>
+    </div>
+    <div class="report-summary">
+      <h3>${s.answered >= CUR_QS.length ? '本套试卷已练完' : '还可以继续练习'}</h3>
+      <p>待巩固 <b>${wrongCount}</b> 道（含部分掌握）　·　待自评主观题 <b>${s.pending}</b> 道</p>
+      <p>${s.pending ? '主观题自评后，得分会更接近真实水平。' : '建议把错题再过一遍，并对照考点速查回顾薄弱环节。'}</p>
+    </div>
+  </div>
+  <div class="sec-rows">${rows}</div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-action="reset-practice">重置练习</button>
+    ${wrongCount ? `<button type="button" class="btn ghost" data-action="wrong-filter">只练错题</button>` : ''}
+    <button type="button" class="btn primary" data-close>继续查看</button>
+  </div>`;
+  openModal(html, { wide: true });
+}
+
+function openHelp(){
+  const rows = SECTIONS.map(s => {
+    const rule = s.desc.replace(/^.*?分。/, '');
+    return `<tr><td>${s.name}</td><td><b>${s.to - s.from + 1}</b> 题</td><td><b>${s.per}</b> 分</td><td><b>${s.points}</b> 分</td><td>${rule}</td></tr>`;
+  }).join('');
+  openModal(`${modalHead('答题说明', '题型、分值与本页操作')}
+  <div class="modal-body">
+    <table class="help-table"><thead><tr><th>题型</th><th>题量</th><th>每题</th><th>合计</th><th>评分规则</th></tr></thead><tbody>${rows}</tbody></table>
+    <ul class="help-list">
+      <li><b>多套试卷：</b>题库共 ${PAPERS.length} 套模拟卷（每套 ${CUR_QS.length} 题、${totalPoints()} 分），在练习模式顶部切换；每套试卷的作答、考试与成绩独立保存。</li>
+      <li><b>练习模式：</b>单选点击选项即判分；多选、填空选好后点“提交答案”；简答、问答先写要点，再对照参考答案自评（完全掌握 / 基本掌握 / 未掌握）。</li>
+      <li><b>模拟考试：</b>限时 ${EXAM_MINUTES} 分钟，交卷前不显示答案；交卷后客观题自动评分，主观题自评，可查看成绩单与逐题解析。</li>
+      <li><b>答题卡：</b>绿底为答对，红底为答错，黄底为部分掌握，虚线为待自评；可按“错题 / 未答”筛选（“错题”含部分掌握的题目），点击题号即可跳转。</li>
+      <li><b>快捷键：</b><kbd>A</kbd>–<kbd>E</kbd> 或 <kbd>1</kbd>–<kbd>5</kbd> 选择选项，<kbd>Enter</kbd> 提交 / 下一题，<kbd>←</kbd> <kbd>→</kbd> 切换题目。</li>
+      <li><b>记录保存：</b>各套试卷的作答进度自动保存在本机浏览器中，刷新或关闭页面后仍可继续。</li>
+    </ul>
+  </div>
+  <div class="modal-foot"><button type="button" class="btn primary" data-close>知道了</button></div>`, { wide: true });
+}
+
+function openSyllabus(){
+  const html = SYLLABUS.map((g, i) => `<div class="syl-group"><h4><span>${i + 1}</span>${g.title}</h4><ul>${g.items.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('');
+  openModal(`${modalHead('考点速查', '依据复习提纲整理 · 考前快速过一遍')}<div class="modal-body">${html}</div><div class="modal-foot"><button type="button" class="btn primary" data-close>关闭</button></div>`, { wide: true });
+}
+
+/* ===================== 提示条 ===================== */
+let toastTimer = null;
+function toast(msg){
+  el.toast.textContent = msg;
+  el.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2000);
+}
+
+/* ===================== 事件绑定 ===================== */
+const el = {
+  qCard: $('#qCard'), banner: $('#examBanner'), palette: $('#palette'), legend: $('#paletteLegend'), paperBar: $('#paperBar'),
+  sectionNav: $('#sectionNav'), filterChips: $('#filterChips'), statChips: $('#statChips'),
+  timerChip: $('#timerChip'), ringBar: $('#ringBar'), ringScore: $('#ringScore'), ringSub: $('#ringSub'),
+  pKicker: $('#pKicker'), pSub: $('#pSub'), pBar: $('#pBar'), pMeta: $('#pMeta'),
+  btnPrev: $('#btnPrev'), btnNext: $('#btnNext'), modalRoot: $('#modalRoot'), toast: $('#toast')
+};
+
+el.qCard.addEventListener('click', e => {
+  const opt = e.target.closest('.option');
+  if (opt && !opt.disabled) { handleOption(opt.dataset.opt); return; }
+  if (e.target.closest('#btnSubmit')) { submitCurrent(); return; }
+  if (e.target.closest('#btnReveal')) { revealCurrent(); return; }
+  const g = e.target.closest('[data-grade]');
+  if (g) { gradeCurrent(g.dataset.grade); return; }
+  const actBtn = e.target.closest('[data-act]');
+  if (!actBtn) return;
+  if (actBtn.dataset.act === 'show-all') { state.filter = 'all'; save(); goTo(1); return; }
+  if (actBtn.dataset.act === 'redo') { redoCurrent(); }
+});
+
+el.qCard.addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList.contains('blank-input')) {
+    const q = currentQ(); if (!q || q.type !== 'fill') return;
+    const a = ensureAnswer(q.id);
+    const i = Number(t.dataset.blank);
+    if (!Array.isArray(a.value)) a.value = q.answer.map(() => '');
+    a.value[i] = t.value;
+    save();
+    const btn = $('#btnSubmit');
+    if (btn) btn.disabled = !allBlanksFilled(q, a);
+    if (isExamActive()) { renderTop(); renderSidebar(); }
+  } else if (t.classList.contains('draft')) {
+    const q = currentQ(); if (!q) return;
+    const a = ensureAnswer(q.id);
+    a.value = t.value;
+    save();
+    const wrap = t.closest('.draft-wrap');
+    const cnt = wrap && wrap.querySelector('.draft-hint span:last-child');
+    if (cnt) cnt.textContent = t.value.length + ' 字';
+    if (isExamActive()) { renderTop(); renderSidebar(); }
+  }
+});
+
+el.btnPrev.addEventListener('click', onPrev);
+el.btnNext.addEventListener('click', onNext);
+
+el.paperBar.addEventListener('click', e => {
+  const b = e.target.closest('[data-paper]');
+  if (!b) return;
+  switchPaper(b.dataset.paper);
+});
+
+el.palette.addEventListener('click', e => {
+  const b = e.target.closest('[data-goto]');
+  if (!b) return;
+  state.filter = 'all';
+  goTo(Number(b.dataset.goto));
+});
+
+el.sectionNav.addEventListener('click', e => {
+  const b = e.target.closest('[data-sec]');
+  if (!b) return;
+  const sec = SECTIONS.find(s => s.id === b.dataset.sec);
+  if (!sec) return;
+  state.filter = 'all';
+  goTo(sec.from);
+});
+
+el.filterChips.addEventListener('click', e => {
+  const b = e.target.closest('[data-filter]');
+  if (!b || isExamActive()) return;
+  state.filter = b.dataset.filter;
+  save();
+  closeSidebar();
+  renderAll();
+});
+
+el.banner.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  if (b.dataset.act === 'submit-exam') confirmSubmitExam();
+  else if (b.dataset.act === 'open-report') openReport();
+});
+
+$$('.mode-switch button').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
+
+$('#brandHome').addEventListener('click', e => { e.preventDefault(); state.filter = 'all'; goTo(1); });
+$('#btnReset').addEventListener('click', () => openModal(confirmResetHTML()));
+$('#btnSyllabus').addEventListener('click', openSyllabus);
+$('#btnHelp').addEventListener('click', openHelp);
+$('#btnCard').addEventListener('click', () => document.body.classList.add('sidebar-open'));
+$('#btnCloseSide').addEventListener('click', closeSidebar);
+$('#scrim').addEventListener('click', closeSidebar);
+
+el.modalRoot.addEventListener('click', e => {
+  if (e.target === el.modalRoot && !modalLocked) { closeModal(); return; }
+  if (e.target.closest('[data-close]')) { closeModal(); return; }
+  const gotoBtn = e.target.closest('[data-goto]');
+  if (gotoBtn) { closeModal(); state.filter = 'all'; goTo(Number(gotoBtn.dataset.goto)); return; }
+  const actBtn = e.target.closest('[data-action]');
+  if (!actBtn) return;
+  const act = actBtn.dataset.action;
+  if (act === 'cancel') closeModal();
+  else if (act === 'start-exam') startExam();
+  else if (act === 'reset-confirm') resetCurrent();
+  else if (act === 'submit-exam-confirm') { closeModal(); finalizeExam(false); }
+  else if (act === 'retake-exam') openModal(confirmRetakeHTML());
+  else if (act === 'retake-confirm') startExam();
+  else if (act === 'review-exam') { closeModal(); goTo(1); }
+  else if (act === 'goto-pending') {
+    const id = firstPending();
+    closeModal();
+    if (id) goTo(id); else toast('主观题已全部自评');
+  }
+  else if (act === 'wrong-filter') {
+    closeModal();
+    state.filter = 'wrong';
+    const w = getVisibleIds();
+    if (w.length) goTo(w[0]); else { save(); renderAll(); toast('暂无错题'); }
+  }
+  else if (act === 'reset-practice') openModal(confirmResetPracticeHTML());
+  else if (act === 'reset-practice-confirm') {
+    getPaperState().practice = { answers: {}, current: 1 };
+    state.filter = 'all';
+    save(); closeModal(); renderAll();
+    toast(`已重置${ACTIVE_PAPER.name}练习记录`);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!el.modalRoot.hidden) { if (e.key === 'Escape') closeModal(); return; }
+  const t = e.target;
+  const tag = (t.tagName || '').toLowerCase();
+  const typing = tag === 'input' || tag === 'textarea' || t.isContentEditable;
+  if (typing) {
+    if (e.key === 'Enter' && tag === 'input') {
+      e.preventDefault();
+      if (isExamActive()) return;
+      const q = currentQ(); if (!q || q.type !== 'fill') return;
+      const a = getAnswer(q.id);
+      if (a && !a.submitted) submitCurrent();
+    }
+    return;
+  }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); onPrev(); return; }
+  if (e.key === 'ArrowRight') { e.preventDefault(); onNext(); return; }
+  const q = currentQ(); if (!q) return;
+  const examActive = isExamActive();
+  const a = getAnswer(q.id);
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (examActive) return;
+    if (a && a.submitted) { onNext(); return; }
+    if (q.type === 'multi' || q.type === 'fill') submitCurrent();
+    else if (q.type === 'short' || q.type === 'essay') revealCurrent();
+    return;
+  }
+  let key = null;
+  if (/^[a-eA-E]$/.test(e.key)) key = e.key.toUpperCase();
+  else if (/^[1-5]$/.test(e.key)) key = 'ABCDE'[Number(e.key) - 1];
+  if (!key) return;
+  if (q.type === 'single' || q.type === 'multi') {
+    if (key.charCodeAt(0) - 65 >= q.options.length) return;
+    e.preventDefault();
+    handleOption(key);
+  }
+});
+
+/* ===================== 启动 ===================== */
+if (typeof META !== 'undefined') {
+  if (META.title) document.title = META.title;
+  const t = $('#brandTitle'), seal = $('#brandSeal'), sub = $('#brandSub');
+  if (t && META.title) t.textContent = META.title;
+  if (seal && META.seal) seal.textContent = META.seal;
+  if (sub && META.subtitle) sub.textContent = META.subtitle;
+}
+loadState();
+setActivePaper(state.currentPaper);
+renderAll();
+setInterval(() => {
+  const ex = getPaperState().exam;
+  if (state.mode === 'exam' && !ex.submitted && ex.deadline) {
+    if (Date.now() >= ex.deadline) finalizeExam(true);
+    else updateTimerChip();
+  }
+}, 1000);
+
+})();
+</script>
+</body>
+</html>

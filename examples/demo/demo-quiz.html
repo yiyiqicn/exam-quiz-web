@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>计算机网络基础 · 自测题库</title>
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B4452F'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23FBF3E6' font-family='SimSun,serif'%3E%E7%BD%91%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F3EEE3;
+  --paper-2:#F9F6EE;
+  --card:#FCFAF4;
+  --paper-3:#EAE3D2;
+  --ink:#22302E;
+  --ink-2:#465652;
+  --ink-3:#7B8883;
+  --line:#DDD4C1;
+  --line-2:#C9BEA6;
+  --accent:#1F5C4F;
+  --accent-2:#2C7566;
+  --accent-soft:#E2EEE8;
+  --gold:#A9792F;
+  --gold-soft:#F5EAD3;
+  --correct:#2C7A5B;
+  --correct-bg:#E6F1E9;
+  --correct-line:#B9D8C6;
+  --wrong:#B4452F;
+  --wrong-bg:#F8E6DF;
+  --wrong-line:#E7BFB2;
+  --pending:#8A6A2A;
+  --pending-bg:#F7EEDB;
+  --shadow:0 24px 50px -34px rgba(34,48,46,.45);
+  --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",system-ui,sans-serif;
+  --num:"Georgia","Times New Roman",serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(1100px 460px at 88% -8%, rgba(169,121,47,.13), transparent 62%),
+    radial-gradient(900px 420px at -8% 4%, rgba(31,92,79,.10), transparent 60%),
+    linear-gradient(rgba(34,48,46,.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,48,46,.032) 1px, transparent 1px);
+  background-size:auto,auto,26px 26px,26px 26px;
+  background-attachment:fixed;
+  min-height:100vh;
+}
+button{font-family:inherit;color:inherit;}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+[hidden]{display:none !important;}
+.sprite{position:absolute;width:0;height:0;overflow:hidden;}
+.ico{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px;}
+
+/* ---------- Top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(246,242,233,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:1240px;margin:0 auto;padding:10px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;min-width:0;}
+.brand-seal{width:42px;height:42px;border-radius:10px;background:linear-gradient(145deg,#C6583E,#9C3A26);color:#FBF3E6;font-family:var(--serif);font-weight:700;font-size:23px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,248,235,.32),0 8px 16px -10px rgba(156,58,38,.85);flex:none;}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+.brand-text strong{font-family:var(--serif);font-size:19px;letter-spacing:.05em;white-space:nowrap;}
+.brand-text small{font-size:11.5px;color:var(--ink-3);letter-spacing:.1em;white-space:nowrap;margin-top:2px;}
+.topbar-ctrl{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end;}
+.mode-switch{display:flex;background:var(--paper-3);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;}
+.mode-switch button{border:0;background:transparent;padding:7px 15px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.18s;white-space:nowrap;}
+.mode-switch button:hover{color:var(--ink);}
+.mode-switch button.is-active{background:var(--ink);color:#FBF8F0;box-shadow:0 4px 10px -6px rgba(34,48,46,.7);}
+.timer-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--gold-soft);border:1px solid #E3D0A9;color:#6E521F;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.timer-chip.warn{background:#FBE9D2;border-color:#E9C48F;color:#8A5215;}
+.timer-chip.danger{background:var(--wrong-bg);border-color:var(--wrong-line);color:var(--wrong);animation:pulse 1.2s infinite;}
+@keyframes pulse{50%{opacity:.6;}}
+.stat-chips{display:flex;gap:6px;}
+.chip{display:inline-flex;align-items:baseline;gap:5px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid var(--line);font-size:12px;color:var(--ink-3);white-space:nowrap;}
+.chip b{font-family:var(--num);font-size:14px;color:var(--ink);font-weight:700;}
+.ghost-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5);font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.16s;white-space:nowrap;}
+.ghost-btn:hover{border-color:var(--ink-2);color:var(--ink);background:#fff;}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.6);display:inline-grid;place-items:center;cursor:pointer;color:var(--ink-2);flex:none;}
+.icon-btn:hover{border-color:var(--ink);color:var(--ink);}
+.mobile-only{display:none;}
+
+/* ---------- Shell ---------- */
+.shell{max-width:1240px;margin:0 auto;padding:26px 26px 70px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start;}
+
+/* ---------- Sidebar ---------- */
+.sidebar{position:sticky;top:86px;display:flex;flex-direction:column;gap:11px;max-height:calc(100vh - 104px);overflow-y:auto;padding:2px 4px 10px 2px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:99px;}
+.side-mobile-head{display:none;}
+.panel{background:rgba(252,250,244,.88);border:1px solid var(--line);border-radius:16px;padding:14px 15px;}
+.progress-panel{display:flex;gap:13px;align-items:center;background:linear-gradient(160deg,#FCFAF4,#F2ECDD);}
+.ring{position:relative;width:84px;height:84px;flex:none;}
+.ring svg{width:84px;height:84px;transform:rotate(-90deg);display:block;}
+.ring .track{fill:none;stroke:var(--paper-3);stroke-width:7;}
+.ring .bar{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .5s ease;}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;}
+.ring-label b{font-family:var(--num);font-size:23px;font-weight:700;letter-spacing:-.01em;}
+.ring-label span{font-size:10px;color:var(--ink-3);letter-spacing:.04em;margin-top:2px;}
+.progress-info{min-width:0;flex:1;}
+.p-kicker{font-size:11px;color:var(--ink-3);letter-spacing:.14em;}
+.p-sub{font-family:var(--num);font-size:14.5px;color:var(--ink-2);margin-top:3px;font-weight:600;}
+.p-bar{height:6px;border-radius:99px;background:var(--paper-3);overflow:hidden;margin:8px 0 7px;}
+.p-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s ease;}
+.p-meta{font-size:11.5px;color:var(--ink-3);line-height:1.55;}
+.panel-title{font-family:var(--serif);font-size:15px;letter-spacing:.06em;margin:0 0 10px;display:flex;align-items:center;gap:7px;font-weight:700;}
+.panel-title::before{content:"";width:3px;height:13px;background:var(--gold);border-radius:2px;}
+.sec-item{display:flex;align-items:center;gap:10px;width:100%;padding:7px 9px;border-radius:11px;border:1px solid transparent;background:transparent;cursor:pointer;text-align:left;transition:.16s;}
+.sec-item:hover{background:rgba(31,92,79,.06);}
+.sec-item.is-active{background:#fff;border-color:var(--line);box-shadow:0 8px 18px -16px rgba(34,48,46,.55);}
+.sec-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--sec);box-shadow:0 0 0 3px var(--sec-soft);}
+.sec-main{flex:1;min-width:0;}
+.sec-name{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline;}
+.sec-name em{font-style:normal;font-family:var(--num);font-size:12px;color:var(--ink-3);font-weight:400;}
+.sec-prog{height:3px;border-radius:99px;background:var(--paper-3);margin-top:6px;overflow:hidden;}
+.sec-prog i{display:block;height:100%;width:0;background:var(--sec);border-radius:99px;transition:width .35s;}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.panel-head .panel-title{margin:0;}
+.filter-chips{display:flex;gap:2px;background:var(--paper-3);padding:2px;border-radius:99px;}
+.filter-chips button{border:0;background:transparent;font-size:11.5px;padding:4px 9px;border-radius:99px;color:var(--ink-2);cursor:pointer;font-weight:600;white-space:nowrap;}
+.filter-chips button.is-active{background:#fff;color:var(--ink);box-shadow:0 2px 6px -3px rgba(0,0,0,.25);}
+body.exam-live .filter-chips{display:none;}
+.pal-group{margin-bottom:10px;}
+.pal-group:last-child{margin-bottom:0;}
+.pal-label{font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
+.pal-label i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sec);margin-right:4px;vertical-align:1px;}
+.pal-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;}
+.pal-btn{aspect-ratio:1/1;border:1px solid var(--line);border-radius:7px;background:#FDFBF6;font-family:var(--num);font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .14s,border-color .14s,background .14s;position:relative;}
+.pal-btn:hover{border-color:var(--sec);color:var(--sec);transform:translateY(-1px);}
+.pal-btn.is-correct{background:var(--correct-bg);border-color:var(--correct-line);color:#1E6248;}
+.pal-btn.is-wrong{background:var(--wrong-bg);border-color:var(--wrong-line);color:var(--wrong);}
+.pal-btn.is-partial{background:var(--gold-soft);border-color:#E3CFA8;color:#7A5A22;}
+.pal-btn.is-pending{background:#FBF4E4;border-color:#E0C99A;color:#8A6A2A;border-style:dashed;}
+.pal-btn.is-done{background:var(--ink);border-color:var(--ink);color:#FBF8F0;}
+.pal-btn.is-dim{opacity:.25;}
+.pal-btn.is-current{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--accent);z-index:1;}
+.legend{display:flex;flex-wrap:wrap;gap:4px 11px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-3);}
+.legend span{display:inline-flex;align-items:center;gap:4px;}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block;border:1px solid var(--line-2);background:#FDFBF6;}
+.legend i.lg-ok{background:var(--correct-bg);border-color:var(--correct-line);}
+.legend i.lg-bad{background:var(--wrong-bg);border-color:var(--wrong-line);}
+.legend i.lg-part{background:var(--gold-soft);border-color:#E3CFA8;}
+.legend i.lg-pend{background:#FBF4E4;border-color:#E0C99A;border-style:dashed;}
+.legend i.lg-done{background:var(--ink);border-color:var(--ink);}
+.tools-panel{display:flex;gap:8px;padding:10px;}
+.tool-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:#FDFBF6;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.15s;white-space:nowrap;}
+.tool-btn:hover{border-color:var(--accent);color:var(--accent);background:#fff;}
+
+/* ---------- Paper bar ---------- */
+.paper-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.paper-tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px;}
+.paper-tabs::-webkit-scrollbar{display:none;}
+.paper-tab{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(252,250,244,.82);cursor:pointer;font-size:13px;color:var(--ink-2);white-space:nowrap;transition:.16s;}
+.paper-tab:hover{border-color:var(--accent);color:var(--accent);background:#fff;}
+.paper-tab .pt-name{font-weight:700;font-family:var(--serif);letter-spacing:.03em;font-size:13.5px;}
+.paper-tab .pt-tag{font-size:11px;color:var(--ink-3);}
+.paper-tab .pt-count{font-family:var(--num);font-size:11.5px;color:var(--ink-3);background:var(--paper-3);border-radius:99px;padding:1px 7px;}
+.paper-tab.is-active{background:var(--ink);border-color:var(--ink);color:#FBF8F0;box-shadow:0 8px 16px -12px rgba(34,48,46,.8);}
+.paper-tab.is-active .pt-tag,.paper-tab.is-active .pt-count{color:rgba(251,248,240,.78);}
+.paper-tab.is-active .pt-count{background:rgba(255,255,255,.16);}
+.paper-note{font-size:11.5px;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap;}
+
+/* ---------- Stage ---------- */
+.stage{min-width:0;}
+.exam-banner{display:flex;align-items:center;gap:10px;padding:10px 15px;border-radius:13px;margin-bottom:13px;font-size:13.5px;border:1px solid;line-height:1.55;flex-wrap:wrap;}
+.exam-banner.live{background:var(--gold-soft);border-color:#E3CFA8;color:#6E521F;}
+.exam-banner.done{background:var(--accent-soft);border-color:#BBD6CB;color:#1B5346;}
+.exam-banner .grow{flex:1;min-width:160px;}
+.exam-banner b{font-weight:700;}
+.q-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 34px 30px;box-shadow:var(--shadow);overflow:hidden;--sec:#1F5C4F;--sec-soft:#E2EEE8;}
+.q-card::after{content:"";position:absolute;right:-46px;top:-56px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 35% 35%, var(--sec-soft), transparent 68%);opacity:.95;pointer-events:none;}
+.q-inner{position:relative;z-index:1;}
+.q-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px;}
+.q-sec{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--sec-soft);color:var(--sec);font-size:12.5px;font-weight:700;letter-spacing:.03em;}
+.q-sec i{width:6px;height:6px;border-radius:50%;background:var(--sec);}
+.q-index{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+.q-points{margin-left:auto;font-family:var(--num);font-size:12.5px;color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);padding:4px 11px;border-radius:999px;white-space:nowrap;}
+.q-points b{font-size:15px;color:var(--ink);}
+.q-stem{font-size:19px;line-height:1.8;font-weight:700;margin:0 0 21px;letter-spacing:.01em;color:var(--ink);}
+.options{display:flex;flex-direction:column;gap:10px;}
+.option{display:flex;align-items:flex-start;gap:13px;width:100%;text-align:left;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#FDFBF6;font:inherit;font-size:16px;line-height:1.65;color:var(--ink);cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s,transform .16s;}
+.option:hover:not(:disabled){border-color:var(--accent);background:#fff;box-shadow:0 8px 18px -14px rgba(31,92,79,.55);transform:translateY(-1px);}
+.option .key{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--num);font-weight:700;font-size:13.5px;color:var(--ink-2);background:var(--paper);margin-top:1px;transition:.16s;}
+.option .opt-text{flex:1;min-width:0;}
+.option .mark{flex:none;width:22px;height:22px;display:grid;place-items:center;margin-top:4px;}
+.option .mark svg{width:17px;height:17px;}
+.option.selected{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent);}
+.option.selected .key{background:var(--accent);border-color:var(--accent);color:#fff;}
+.option.correct{border-color:#4E9A7C;background:var(--correct-bg);box-shadow:inset 0 0 0 1px #4E9A7C;}
+.option.correct .key{background:var(--correct);border-color:var(--correct);color:#fff;}
+.option.correct .mark{color:var(--correct);}
+.option.wrong{border-color:#C96852;background:var(--wrong-bg);box-shadow:inset 0 0 0 1px #C96852;}
+.option.wrong .key{background:var(--wrong);border-color:var(--wrong);color:#fff;}
+.option.wrong .mark{color:var(--wrong);}
+.option.dim{opacity:.52;}
+.option:disabled{cursor:default;}
+.q-actions{display:flex;align-items:center;gap:12px;margin-top:19px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:11px 22px;font-size:14.5px;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.16s;white-space:nowrap;line-height:1.4;}
+.btn.primary{background:var(--ink);color:#FBF8F0;box-shadow:0 10px 20px -14px rgba(34,48,46,.9);}
+.btn.primary:hover:not(:disabled){background:#1A2725;transform:translateY(-1px);}
+.btn.primary:disabled{opacity:.32;cursor:not-allowed;transform:none;box-shadow:none;}
+.btn.accent{background:var(--accent);color:#fff;box-shadow:0 10px 20px -14px rgba(31,92,79,.9);}
+.btn.accent:hover:not(:disabled){background:#184C41;transform:translateY(-1px);}
+.btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink-2);}
+.btn.ghost:hover{border-color:var(--ink-2);background:rgba(255,255,255,.6);}
+.btn.danger{background:var(--wrong);color:#fff;}
+.btn.danger:hover{background:#9C3824;}
+.btn.sm{padding:7px 14px;font-size:13px;border-radius:9px;}
+.action-hint{font-size:12.5px;color:var(--ink-3);line-height:1.6;}
+
+/* ---------- Feedback & analysis ---------- */
+.feedback{margin-top:21px;padding-top:19px;border-top:1px dashed var(--line-2);animation:rise .3s ease both;}
+@keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.result{display:flex;align-items:center;gap:11px;padding:11px 15px;border-radius:13px;border:1px solid;flex-wrap:wrap;}
+.result .r-ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;}
+.result .r-ico svg{width:15px;height:15px;}
+.result .r-main{font-weight:700;font-size:15.5px;}
+.result .r-sub{font-size:13px;opacity:.88;font-weight:400;margin-top:1px;}
+.result .r-score{margin-left:auto;font-family:var(--num);font-size:19px;font-weight:700;white-space:nowrap;}
+.result.ok{background:var(--correct-bg);border-color:var(--correct-line);color:#1C5B44;}
+.result.ok .r-ico{background:var(--correct);}
+.result.bad{background:var(--wrong-bg);border-color:var(--wrong-line);color:#8C3320;}
+.result.bad .r-ico{background:var(--wrong);}
+.result.pending{background:var(--pending-bg);border-color:#E3CFA8;color:#6E521F;}
+.result.pending .r-ico{background:var(--gold);}
+.ans-line{display:flex;flex-wrap:wrap;gap:7px 10px;margin-top:11px;font-size:13px;color:var(--ink-2);align-items:center;}
+.ans-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.5;}
+.ans-chip em{font-style:normal;font-family:var(--num);color:var(--ink-3);font-weight:400;font-size:12px;}
+.ans-chip.ok{color:#1C5B44;border-color:var(--correct-line);background:var(--correct-bg);}
+.ans-chip.bad{color:var(--wrong);border-color:var(--wrong-line);background:var(--wrong-bg);}
+.analysis{margin-top:13px;background:#FAF7EF;border:1px solid var(--line);border-radius:15px;padding:17px 20px 16px;}
+.analysis-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;}
+.a-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.08em;color:var(--sec);}
+.a-tag::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--sec);}
+.kp{margin-left:auto;font-size:11.5px;color:var(--ink-3);border:1px solid var(--line);padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.65);white-space:nowrap;}
+.analysis p{font-size:15px;line-height:1.9;color:#33423F;margin:0 0 10px;text-align:justify;}
+.analysis p:last-child{margin-bottom:0;}
+.analysis b{color:var(--ink);}
+.tip{margin-top:11px;padding:10px 13px;background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:0 9px 9px 0;font-size:13.5px;line-height:1.75;color:#6B4E1F;}
+.tip b{display:inline-block;margin-right:6px;color:#8A5F1D;letter-spacing:.04em;}
+.model-body p{font-size:15px;line-height:1.9;color:#33423F;margin:0 0 10px;text-align:justify;}
+.model-body p:last-child{margin-bottom:0;}
+.model-body .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 2px;padding:11px 13px;background:#fff;border:1px dashed var(--line-2);border-radius:12px;font-size:12.5px;font-weight:600;color:var(--ink-2);line-height:1.6;}
+.model-body .flow i{font-style:normal;color:var(--gold);font-weight:700;}
+.model-body .flow span{padding:3px 8px;background:var(--accent-soft);border-radius:7px;color:#1B5346;}
+.rubric{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line-2);}
+.rubric h5{margin:0 0 8px;font-size:12.5px;letter-spacing:.08em;color:var(--ink-2);font-weight:700;}
+.rubric ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.rubric li{display:flex;gap:10px;font-size:13.5px;line-height:1.65;color:#3B4A46;align-items:flex-start;}
+.rubric li .pts{flex:none;min-width:46px;text-align:center;font-family:var(--num);font-size:11.5px;font-weight:700;color:#1B5346;background:var(--accent-soft);border-radius:6px;padding:2px 6px;white-space:nowrap;}
+.grade-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:13px;background:var(--paper-2);border:1px solid var(--line);}
+.grade-row .g-label{font-size:13px;color:var(--ink-2);font-weight:600;margin-right:2px;}
+.redo-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:13px;font-size:12.5px;color:var(--ink-3);}
+.redo-row .btn{padding:6px 12px;font-size:12.5px;}
+.grade-btn{border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.15s;}
+.grade-btn:hover{border-color:var(--accent);color:var(--accent);}
+.grade-btn.g-full.is-on{background:var(--correct-bg);border-color:var(--correct);color:#1C5B44;}
+.grade-btn.g-half.is-on{background:var(--gold-soft);border-color:var(--gold);color:#6E521F;}
+.grade-btn.g-none.is-on{background:var(--wrong-bg);border-color:var(--wrong);color:#8C3320;}
+.draft-wrap{margin-top:2px;}
+.draft{width:100%;min-height:116px;border:1px solid var(--line);border-radius:13px;background:#FDFBF6;padding:13px 15px;font:inherit;font-size:15px;line-height:1.8;resize:vertical;outline:none;color:var(--ink);transition:.15s;display:block;}
+.draft:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(31,92,79,.12);}
+.draft-hint{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-3);margin-top:6px;flex-wrap:wrap;}
+.my-draft{margin:0 0 13px;padding:11px 14px;border-left:3px solid var(--line-2);background:rgba(255,255,255,.6);border-radius:0 10px 10px 0;font-size:14px;line-height:1.8;color:var(--ink-2);white-space:pre-wrap;}
+.my-draft b{display:block;font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;margin-bottom:3px;font-weight:600;}
+.blank-input{width:9em;max-width:100%;border:0;border-bottom:2px solid var(--accent);background:rgba(31,92,79,.06);padding:1px 8px 3px;font:inherit;font-size:.94em;font-weight:600;color:var(--accent);text-align:center;border-radius:6px 6px 0 0;outline:none;transition:.15s;margin:0 2px;vertical-align:baseline;}
+.blank-input::placeholder{color:var(--ink-3);font-weight:400;opacity:.5;}
+.blank-input:focus{background:#fff;border-color:var(--gold);box-shadow:0 3px 0 -1px rgba(169,121,47,.25);}
+.blank-input.ok{color:#1C5B44;border-color:#4E9A7C;background:var(--correct-bg);}
+.blank-input.bad{color:var(--wrong);border-color:#C96852;background:var(--wrong-bg);}
+.stage-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px;}
+.nav-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:12px;border:1px solid var(--line-2);background:rgba(252,250,244,.82);font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:.16s;white-space:nowrap;}
+.nav-btn:hover:not(:disabled){border-color:var(--ink);color:var(--ink);background:#fff;transform:translateY(-1px);}
+.nav-btn:disabled{opacity:.36;cursor:not-allowed;}
+.nav-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 10px 20px -14px rgba(31,92,79,.9);}
+.nav-btn.primary:hover:not(:disabled){background:#184C41;color:#fff;}
+.nav-btn.exam-finish{background:var(--wrong);border-color:var(--wrong);color:#fff;box-shadow:0 10px 20px -14px rgba(180,69,47,.9);}
+.nav-btn.exam-finish:hover:not(:disabled){background:#9C3824;color:#fff;}
+.kbd-hint{font-size:11.5px;color:var(--ink-3);text-align:center;line-height:1.7;}
+.kbd-hint kbd{font-family:var(--num);font-size:11px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:#FDFBF6;color:var(--ink-2);margin:0 1px;}
+.empty-card{text-align:center;padding:64px 24px 58px;}
+.empty-mark{width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,#C6583E,#9C3A26);color:#FBF3E6;font-family:var(--serif);font-size:28px;font-weight:700;display:grid;place-items:center;margin:0 auto 18px;box-shadow:inset 0 0 0 2px rgba(255,248,235,.3);}
+.empty-card h2{font-family:var(--serif);font-size:21px;margin:0 0 8px;letter-spacing:.04em;}
+.empty-card p{font-size:14px;color:var(--ink-3);margin:0 0 20px;line-height:1.7;}
+
+/* ---------- Modal ---------- */
+.modal-root{position:fixed;inset:0;z-index:90;background:rgba(22,32,30,.52);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;overflow-y:auto;}
+.modal{width:min(560px,100%);max-height:88vh;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:pop .22s ease both;}
+.modal.wide{width:min(700px,100%);}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985);}to{opacity:1;transform:none;}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.modal-title{font-family:var(--serif);font-size:21px;letter-spacing:.04em;margin:0;font-weight:700;}
+.modal-sub{font-size:12.5px;color:var(--ink-3);margin-top:4px;line-height:1.6;}
+.modal-close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--ink-2);flex:none;}
+.modal-close:hover{border-color:var(--ink);color:var(--ink);}
+.modal-body p{font-size:14.5px;line-height:1.85;color:#33423F;margin:0 0 10px;}
+.modal-body p:last-child{margin-bottom:0;}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap;}
+.report-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:2px 0 18px;border-bottom:1px dashed var(--line-2);}
+.score-ring{position:relative;width:132px;height:132px;flex:none;}
+.score-ring svg{width:132px;height:132px;transform:rotate(-90deg);display:block;}
+.score-ring .track{fill:none;stroke:var(--paper-3);stroke-width:9;}
+.score-ring .val{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s ease;}
+.score-ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;}
+.score-ring-label b{font-family:var(--num);font-size:38px;font-weight:700;letter-spacing:-.01em;}
+.score-ring-label span{font-size:11px;color:var(--ink-3);letter-spacing:.08em;margin-top:5px;}
+.report-summary{flex:1;min-width:210px;}
+.report-summary h3{font-family:var(--serif);font-size:16px;margin:0 0 6px;letter-spacing:.04em;}
+.report-summary p{font-size:13.5px;color:var(--ink-2);margin:0 0 4px;line-height:1.7;}
+.report-summary b{font-family:var(--num);font-size:15px;color:var(--ink);}
+.sec-rows{display:flex;flex-direction:column;gap:9px;margin:16px 0 4px;}
+.sec-row{display:flex;align-items:center;gap:9px;font-size:13.5px;}
+.sr-dot{width:8px;height:8px;border-radius:50%;flex:none;}
+.sr-name{width:84px;flex:none;font-weight:600;color:var(--ink-2);}
+.sr-count{width:54px;flex:none;color:var(--ink-3);font-size:12px;font-variant-numeric:tabular-nums;}
+.sr-bar{flex:1;height:6px;border-radius:99px;background:var(--paper-3);overflow:hidden;min-width:50px;}
+.sr-bar i{display:block;height:100%;border-radius:99px;}
+.sr-score{width:64px;text-align:right;font-family:var(--num);font-weight:700;font-size:14px;flex:none;}
+.sr-score em{font-style:normal;font-weight:400;font-size:11.5px;color:var(--ink-3);}
+.notice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:10px 13px;border-radius:11px;background:var(--pending-bg);border:1px solid #E3CFA8;color:#6E521F;font-size:13px;line-height:1.6;}
+.notice .btn{margin-left:auto;}
+.wrong-block{margin-top:15px;}
+.wrong-block h4{font-size:12px;letter-spacing:.1em;color:var(--ink-3);margin:0 0 8px;font-weight:600;}
+.w-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.w-chip{width:34px;height:34px;border-radius:9px;border:1px solid var(--wrong-line);background:var(--wrong-bg);color:var(--wrong);font-family:var(--num);font-weight:700;font-size:13px;cursor:pointer;transition:.15s;}
+.w-chip:hover{background:var(--wrong);color:#fff;}
+.syl-group{margin-bottom:15px;}
+.syl-group:last-child{margin-bottom:0;}
+.syl-group h4{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:15px;margin:0 0 7px;letter-spacing:.04em;}
+.syl-group h4 span{width:21px;height:21px;border-radius:6px;background:var(--accent-soft);color:#1B5346;font-family:var(--num);font-size:11.5px;display:grid;place-items:center;flex:none;}
+.syl-group ul{list-style:none;margin:0;padding:0 0 0 29px;display:flex;flex-direction:column;gap:4px;}
+.syl-group li{position:relative;font-size:13.5px;line-height:1.7;color:#384743;}
+.syl-group li::before{content:"";position:absolute;left:-14px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+.help-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:4px 0 14px;}
+.help-table th,.help-table td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+.help-table th{font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.04em;white-space:nowrap;}
+.help-table td:nth-child(1),.help-table td:nth-child(2),.help-table td:nth-child(3),.help-table td:nth-child(4){white-space:nowrap;}
+.help-table td:nth-child(1){font-weight:600;color:var(--ink);}
+.help-table td b{font-family:var(--num);}
+.help-list{margin:0 0 12px;padding:0 0 0 18px;font-size:14px;line-height:1.85;color:#33423F;}
+.help-list li{margin-bottom:3px;}
+body.modal-open{overflow:hidden;}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,18px);background:var(--ink);color:#FBF8F0;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:120;box-shadow:0 16px 30px -12px rgba(0,0,0,.5);white-space:nowrap;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.scrim{display:none;}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1120px){
+  .shell{grid-template-columns:minmax(0,1fr);max-width:900px;padding:18px 18px 64px;}
+  .brand{flex:1;}
+  .mobile-only{display:inline-flex;}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(336px,88vw);max-height:none;z-index:70;background:var(--paper);padding:14px 14px 26px;transform:translateX(-105%);transition:transform .26s ease;box-shadow:22px 0 50px -30px rgba(0,0,0,.55);overflow-y:auto;border-right:1px solid var(--line);}
+  body.sidebar-open .sidebar{transform:none;}
+  .side-mobile-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 2px;}
+  .side-mobile-head b{font-family:var(--serif);font-size:16px;letter-spacing:.06em;}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(22,32,30,.45);z-index:65;opacity:0;pointer-events:none;transition:.25s;}
+  body.sidebar-open .scrim{opacity:1;pointer-events:auto;}
+  .brand-text small{display:none;}
+}
+@media (max-width:380px){
+  .paper-tab{padding:6px 6px;gap:4px;}
+  .paper-tab .pt-name{font-size:12.5px;}
+  .paper-tab .pt-count{font-size:10.5px;padding:1px 5px;}
+}
+@media (max-width:380px){
+  .paper-tab{padding:6px 6px;gap:4px;}
+  .paper-tab .pt-name{font-size:12.5px;}
+  .paper-tab .pt-count{font-size:10.5px;padding:1px 5px;}
+}
+@media (max-width:720px){
+  .topbar-inner{padding:8px 14px;gap:8px;flex-wrap:wrap;}
+  .brand{flex:1;}
+  .brand-seal{width:36px;height:36px;font-size:20px;border-radius:9px;}
+  .brand-text strong{font-size:16.5px;}
+  .topbar-ctrl{gap:4px;width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow:visible;padding-bottom:0;}
+  .mode-switch button{padding:6px 8px;font-size:12px;}
+  .stat-chips{gap:4px;}
+  .chip{padding:5px 7px;font-size:11px;gap:4px;}
+  .chip b{font-size:12.5px;}
+  .topbar-ctrl .chip:nth-child(3){display:none;}
+  .ghost-btn{padding:7px 8px;font-size:12px;}
+  .ghost-btn .btn-label{display:none;}
+  .timer-chip{padding:5px 7px;font-size:12px;gap:5px;}
+  .timer-word{display:none;}
+  .shell{padding:14px 12px 60px;}
+  .q-card{padding:20px 17px 22px;border-radius:16px;}
+  .q-stem{font-size:17px;line-height:1.78;margin-bottom:17px;}
+  .option{font-size:15px;padding:11px 12px;gap:10px;border-radius:11px;}
+  .option .key{width:26px;height:26px;font-size:12.5px;}
+  .analysis{padding:14px 14px 12px;border-radius:13px;}
+  .analysis p,.model-body p{font-size:14.5px;line-height:1.85;}
+  .kbd-hint{display:none;}
+  .paper-bar{margin-bottom:10px;}
+  .paper-tabs{width:100%;gap:5px;}
+  .paper-tab{flex:1;justify-content:center;padding:6px 8px;gap:5px;}
+  .paper-tab .pt-tag,.paper-note{display:none;}
+  .stage-nav{gap:8px;}
+  .nav-btn{padding:10px 14px;font-size:13px;flex:1;justify-content:center;}
+  .btn{padding:10px 18px;font-size:14px;}
+  .modal{padding:20px 18px;border-radius:17px;}
+  .modal-title{font-size:19px;}
+  .sr-name{width:70px;font-size:13px;}
+  .sr-count{width:46px;}
+  .report-top{gap:16px;}
+  .score-ring,.score-ring svg{width:112px;height:112px;}
+  .score-ring-label b{font-size:32px;}
+  .grade-row{padding:11px 12px;}
+  .grade-btn{padding:6px 10px;font-size:12.5px;}
+  .kbd-hint{display:none;}
+  .toast{white-space:normal;max-width:86vw;text-align:center;}
+}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.5 4.5v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.8-.8 5.5-.4 8 1.2 2.5-1.6 5.2-2 8-1.2v12.6c-2.8-.8-5.5-.4-8 1.2-2.5-1.6-5.2-2-8-1.2V5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.7v12.6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4.5M6 5h11.5l-2.6 3.6 2.6 3.6H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" id="brandHome" aria-label="返回第 1 题">
+      <span class="brand-seal" id="brandSeal">题</span>
+      <span class="brand-text">
+        <strong id="brandTitle">自测题库</strong>
+        <small id="brandSub">离线刷题 · 自动判分 · 错题回顾</small>
+      </span>
+    </a>
+    <button type="button" class="icon-btn mobile-only" id="btnCard" aria-label="打开答题卡" title="答题卡"><svg class="ico"><use href="#i-card"></use></svg></button>
+    <div class="topbar-ctrl">
+      <div class="mode-switch" role="tablist" aria-label="模式切换">
+        <button type="button" data-mode="practice" class="is-active" role="tab">练习模式</button>
+        <button type="button" data-mode="exam" role="tab">模拟考试</button>
+      </div>
+      <div class="timer-chip" id="timerChip" hidden></div>
+      <div class="stat-chips" id="statChips"></div>
+      <button type="button" class="ghost-btn" id="btnReset" title="重置当前模式的作答记录" aria-label="重置当前模式的作答记录"><svg class="ico" style="width:14px;height:14px"><use href="#i-reset"></use></svg><span class="btn-label">重置</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="答题卡与导航">
+    <div class="side-mobile-head">
+      <b>答题卡</b>
+      <button type="button" class="icon-btn" id="btnCloseSide" aria-label="收起答题卡"><svg class="ico"><use href="#i-close"></use></svg></button>
+    </div>
+
+    <section class="panel progress-panel">
+      <div class="ring">
+        <svg viewBox="0 0 84 84" aria-hidden="true">
+          <circle class="track" cx="42" cy="42" r="34"></circle>
+          <circle class="bar" id="ringBar" cx="42" cy="42" r="34" stroke-dasharray="213.63" stroke-dashoffset="213.63"></circle>
+        </svg>
+        <div class="ring-label"><b id="ringScore">0</b><span id="ringSub">得分 / 100</span></div>
+      </div>
+      <div class="progress-info">
+        <div class="p-kicker" id="pKicker">答题进度</div>
+        <div class="p-sub" id="pSub">已答 0 / 35</div>
+        <div class="p-bar"><i id="pBar"></i></div>
+        <div class="p-meta" id="pMeta">尚未开始作答</div>
+      </div>
+    </section>
+
+    <section class="panel tools-panel">
+      <button type="button" class="tool-btn" id="btnSyllabus"><svg class="ico" style="width:14px;height:14px"><use href="#i-book"></use></svg>考点速查</button>
+      <button type="button" class="tool-btn" id="btnHelp"><svg class="ico" style="width:14px;height:14px"><use href="#i-info"></use></svg>答题说明</button>
+    </section>
+
+    <section class="panel">
+      <h3 class="panel-title">题型导航</h3>
+      <nav class="section-nav" id="sectionNav"></nav>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">答题卡</h3>
+        <div class="filter-chips" id="filterChips" role="group" aria-label="题目筛选">
+          <button type="button" data-filter="all" class="is-active">全部</button>
+          <button type="button" data-filter="wrong">错题</button>
+          <button type="button" data-filter="unanswered">未答</button>
+        </div>
+      </div>
+      <div class="palette" id="palette"></div>
+      <div class="legend" id="paletteLegend"></div>
+    </section>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="stage">
+    <div class="paper-bar" id="paperBar"></div>
+    <div class="exam-banner" id="examBanner" hidden></div>
+    <article class="q-card" id="qCard"></article>
+    <div class="stage-nav">
+      <button type="button" class="nav-btn" id="btnPrev"><svg class="ico"><use href="#i-left"></use></svg>上一题</button>
+      <div class="kbd-hint"><kbd>A</kbd>–<kbd>E</kbd> 选择 · <kbd>Enter</kbd> 提交 / 下一题 · <kbd>←</kbd> <kbd>→</kbd> 切换题目</div>
+      <button type="button" class="nav-btn primary" id="btnNext">下一题<svg class="ico"><use href="#i-right"></use></svg></button>
+    </div>
+  </main>
+</div>
+
+<div class="modal-root" id="modalRoot" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+ * 示例题库：计算机网络基础（1 套卷 · 12 题 · 40 分）
+ * 用于演示数据格式与快速验证构建流程，覆盖五种题型。
+ * 字段说明见 SKILL.md 的「数据格式」一节。
+ * ============================================================ */
+
+const META = {
+  title: '计算机网络基础 · 自测题库',
+  seal: '网',
+  subtitle: '示例题库 · 1 套模拟卷 · 12 题',
+  paperNote: '示例 · 1 套模拟卷 · 12 题',
+  examMinutes: 30,
+  storeKey: 'demo-net-quiz'
+};
+
+const SECTIONS = [
+  { id:'single', name:'单项选择题', short:'单选', from:1,  to:4,  per:2,  points:8,  color:'#1F5C4F', soft:'#E2EEE8',
+    desc:'每题 2 分，共 8 分。每题只有一个正确选项。' },
+  { id:'multi',  name:'多项选择题', short:'多选', from:5,  to:7,  per:3,  points:9,  color:'#8A5A2B', soft:'#F3E8D5',
+    desc:'每题 3 分，共 9 分。每题有两个或两个以上正确选项，多选、少选、错选均不得分。' },
+  { id:'fill',   name:'填空题',     short:'填空', from:8,  to:10, per:2,  points:6,  color:'#2F5D7C', soft:'#E1EBF2',
+    desc:'每题 2 分，共 6 分。每空 1 分，按标准答案评阅。' },
+  { id:'short',  name:'简答题',     short:'简答', from:11, to:11, per:7,  points:7,  color:'#9C4A2F', soft:'#F6E4DB',
+    desc:'共 7 分。写出要点即可，对照参考答案自评。' },
+  { id:'essay',  name:'问答题',     short:'问答', from:12, to:12, per:10, points:10, color:'#5B4A7A', soft:'#ECE7F3',
+    desc:'共 10 分。要求论述完整、条理清楚，对照参考答案与评分要点自评。' }
+];
+
+const PAPER1_QUESTIONS = [
+  /* ---------------- 单项选择题 ---------------- */
+  {
+    id: 1, type: 'single',
+    stem: '在 OSI 参考模型中，负责路由选择与分组转发的是（　）。',
+    options: ['物理层', '数据链路层', '网络层', '传输层'],
+    answer: 'C',
+    knowledge: '网络体系结构 · OSI 参考模型',
+    analysis: '网络层（Network Layer）的核心功能是逻辑寻址、路由选择和分组转发，IP 协议就工作在这一层。物理层负责比特流传输；数据链路层负责相邻结点间的帧传输与介质访问控制；传输层负责端到端的进程间通信。',
+    tip: '记住关键词对应关系：比特—物理层，帧—数据链路层，分组/路由—网络层，端到端—传输层。'
+  },
+  {
+    id: 2, type: 'single',
+    stem: '下列关于 TCP 与 UDP 的说法，正确的是（　）。',
+    options: [
+      'TCP 是无连接的，UDP 是面向连接的',
+      'TCP 提供可靠交付，UDP 提供尽最大努力交付',
+      'UDP 具有拥塞控制机制，TCP 没有',
+      'TCP 首部固定为 8 字节，UDP 首部固定为 20 字节'
+    ],
+    answer: 'B',
+    knowledge: '传输层 · TCP 与 UDP',
+    analysis: 'TCP 是面向连接的、可靠的传输协议，通过序号、确认、重传、流量控制和拥塞控制保证可靠性；UDP 是无连接的、尽最大努力交付的协议，开销小、时延低，适合实时音视频和 DNS 查询等场景。TCP 首部固定部分为 20 字节，UDP 首部固定为 8 字节，选项 D 说反了；UDP 没有拥塞控制，选项 C 错误。',
+    tip: '“TCP 可靠但慢、UDP 快但不可靠”，首部长度也是常考点：TCP 20 字节起，UDP 8 字节。'
+  },
+  {
+    id: 3, type: 'single',
+    stem: '在 TCP/IP 网络中，把域名解析为 IP 地址所使用的协议是（　）。',
+    options: ['DHCP', 'DNS', 'ARP', 'ICMP'],
+    answer: 'B',
+    knowledge: '应用层 · 常用协议',
+    analysis: 'DNS（域名系统）负责把便于记忆的域名解析为对应的 IP 地址。DHCP 用于自动分配 IP 地址、子网掩码、默认网关等配置；ARP 用于把 IP 地址解析为 MAC 地址；ICMP 用于传递差错报告和网络诊断信息（如 ping 命令）。',
+    tip: '注意区分 DNS（域名 → IP）与 ARP（IP → MAC），两者方向不同。'
+  },
+  {
+    id: 4, type: 'single',
+    stem: '子网掩码 255.255.255.0 对应的网络前缀长度是（　）。',
+    options: ['/16', '/24', '/26', '/32'],
+    answer: 'B',
+    knowledge: '网络层 · IPv4 子网划分',
+    analysis: '子网掩码 255.255.255.0 的二进制形式为 24 个连续的 1 后接 8 个 0，因此网络前缀长度为 24，即 /24。它表示主机号占 8 位，每个子网可容纳 2^8 − 2 = 254 台主机。',
+    tip: '把每段 255 记作 8 个 1，255.255.255.0 就是 8×3 = 24 位。'
+  },
+
+  /* ---------------- 多项选择题 ---------------- */
+  {
+    id: 5, type: 'multi',
+    stem: '下列协议中，属于应用层协议的有（　）。',
+    options: ['HTTP', 'DNS', 'SMTP', 'FTP', 'TCP'],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '应用层 · 常见协议',
+    analysis: 'HTTP（超文本传输）、DNS（域名解析）、SMTP（电子邮件发送）、FTP（文件传输）都属于应用层协议；TCP 是传输层协议，为应用层提供端到端的可靠传输服务。',
+    tip: '看到 TCP、UDP、IP 就要立刻反应：它们分别属于传输层和网络层，不是应用层协议。'
+  },
+  {
+    id: 6, type: 'multi',
+    stem: '关于交换机与路由器，下列说法正确的有（　）。',
+    options: [
+      '交换机工作在数据链路层，依据 MAC 地址转发帧',
+      '路由器工作在网络层，依据 IP 地址转发分组',
+      '路由器可以隔离广播域',
+      '交换机的每个端口是一个独立的冲突域',
+      '交换机可以隔离广播域'
+    ],
+    answer: ['A', 'B', 'C', 'D'],
+    knowledge: '网络设备 · 交换机与路由器',
+    analysis: '交换机是数据链路层设备，根据 MAC 地址表转发帧，其每个端口构成一个独立的冲突域，但默认情况下所有端口同属一个广播域；路由器是网络层设备，根据路由表转发分组，不转发广播帧，因此可以隔离广播域。E 项错误。',
+    tip: '“交换机隔离冲突域、路由器隔离广播域”是选择题的高频结论。'
+  },
+  {
+    id: 7, type: 'multi',
+    stem: '下列措施中，有助于提升 Web 应用安全性的有（　）。',
+    options: [
+      '使用 HTTPS 加密传输',
+      '对用户输入进行校验，防止 SQL 注入',
+      '用户密码加盐后进行哈希存储',
+      '在 URL 中明文传递会话令牌',
+      '及时更新系统与组件补丁'
+    ],
+    answer: ['A', 'B', 'C', 'E'],
+    knowledge: '应用安全 · 常见防护措施',
+    analysis: 'HTTPS 通过 TLS 加密传输内容，防止窃听与篡改（A）；输入校验与参数化查询可以防止 SQL 注入（B）；加盐哈希使攻击者难以从泄露的数据库中还原明文密码（C）；及时打补丁可修复已知漏洞（E）。把会话令牌放在 URL 中会留在浏览器历史、代理日志和 Referer 头里，容易被窃取，D 错误。',
+    tip: '“令牌放 URL”和“密码明文存储”都是典型的不安全做法。'
+  },
+
+  /* ---------------- 填空题 ---------------- */
+  {
+    id: 8, type: 'fill',
+    stem: 'OSI 参考模型共分为 {{1}} 层；TCP/IP 体系结构常概括为应用层、传输层、{{2}} 和网络接口层四层。',
+    answer: [['7', '七'], ['网际层', '网络层', 'IP 层', 'IP层']],
+    knowledge: '网络体系结构 · 分层模型',
+    analysis: 'OSI 参考模型自下而上分为物理层、数据链路层、网络层、传输层、会话层、表示层、应用层共 7 层。TCP/IP 四层体系结构为应用层、传输层、网际层（网络层）和网络接口层。',
+    tip: '注意 TCP/IP 的四层叫法：网际层 = 网络层 = IP 层。'
+  },
+  {
+    id: 9, type: 'fill',
+    stem: 'IPv4 中 C 类地址的默认子网掩码是 {{1}}；将其等分为 4 个子网后，子网掩码变为 {{2}}。',
+    answer: [['255.255.255.0'], ['255.255.255.192', '/26']],
+    knowledge: '网络层 · 子网划分',
+    analysis: 'C 类地址默认使用 24 位网络前缀，子网掩码为 255.255.255.0。等分为 4 个子网需要从主机号中借 2 位（2^2 = 4），前缀变为 /26，掩码为 255.255.255.192（最后一段 11000000 = 192），每个子网可用主机数为 2^6 − 2 = 62 台。',
+    tip: '借 n 位可划分 2^n 个子网；掩码最后一段按“连续 1”计算：128、192、224、240、248、252、254。'
+  },
+  {
+    id: 10, type: 'fill',
+    stem: 'HTTP 的默认端口号是 {{1}}，HTTPS 的默认端口号是 {{2}}。',
+    answer: [['80'], ['443']],
+    knowledge: '应用层 · HTTP 与 HTTPS',
+    analysis: 'HTTP 默认使用 TCP 80 端口；HTTPS 是在 HTTP 与 TCP 之间加入 TLS/SSL 加密层，默认使用 TCP 443 端口。',
+    tip: '常见默认端口：HTTP 80、HTTPS 443、DNS 53、SMTP 25、FTP 21（控制）/20（数据）、SSH 22。'
+  },
+
+  /* ---------------- 简答题 ---------------- */
+  {
+    id: 11, type: 'short',
+    stem: '简述 TCP 建立连接的三次握手过程，并说明为什么需要三次握手。',
+    knowledge: '传输层 · TCP 连接管理',
+    model: `
+      <p><b>一、三次握手的过程</b></p>
+      <p><b>① 第一次握手：</b>客户端向服务器发送 SYN 报文段（SYN = 1，seq = x），请求建立连接，并声明自己的初始序号 x，随后进入 SYN-SENT 状态。</p>
+      <p><b>② 第二次握手：</b>服务器收到 SYN 后，向客户端发送 SYN+ACK 报文段（SYN = 1，ACK = 1，seq = y，ack = x + 1），既确认客户端的请求，也声明自己的初始序号 y，服务器进入 SYN-RCVD 状态。</p>
+      <p><b>③ 第三次握手：</b>客户端收到后，向服务器发送 ACK 报文段（ACK = 1，seq = x + 1，ack = y + 1），服务器收到后双方进入 ESTABLISHED 状态，连接建立完成。</p>
+      <p><b>二、为什么需要三次握手</b></p>
+      <p>① <b>确认双方的收发能力：</b>通过三次报文交互，客户端和服务器都能确认自己和对方的发送、接收功能正常。</p>
+      <p>② <b>同步初始序号：</b>双方各自声明初始序号并得到对方确认，为后续可靠传输、按序交付和重传奠定基础。</p>
+      <p>③ <b>防止已失效的连接请求：</b>若客户端某个滞留的旧连接请求报文延迟到达服务器，三次握手可以使服务器不会在未确认客户端意愿的情况下单方面建立连接，避免浪费资源。</p>
+      <div class="flow"><span>客户端 SYN (seq=x)</span><i>→</i><span>服务器 SYN+ACK (seq=y, ack=x+1)</span><i>→</i><span>客户端 ACK (ack=y+1)</span><i>→</i><span>连接建立</span></div>
+    `,
+    rubric: [
+      { s: '3 分', p: '三次握手过程：第一次 SYN（seq=x）、第二次 SYN+ACK（seq=y, ack=x+1）、第三次 ACK（ack=y+1），顺序与标志位正确。' },
+      { s: '2 分', p: '同步双方初始序号，为可靠传输奠定基础。' },
+      { s: '1 分', p: '确认双方的发送与接收能力均正常。' },
+      { s: '1 分', p: '防止已失效的连接请求报文突然到达而建立无效连接。' }
+    ]
+  },
+
+  /* ---------------- 问答题 ---------------- */
+  {
+    id: 12, type: 'essay',
+    stem: '试述在浏览器地址栏输入网址到页面显示的主要过程，并说明其中涉及的主要协议。',
+    knowledge: '网络综合 · 一次 Web 访问的完整流程',
+    model: `
+      <p><b>一、域名解析</b></p>
+      <p>浏览器首先检查自身缓存、操作系统 hosts 文件与本地 DNS 缓存；若未命中，则向本地 DNS 服务器发起递归查询，按根域名服务器、顶级域名服务器、权威域名服务器的顺序逐级查询，最终获得目标服务器的 IP 地址。此过程使用 <b>DNS 协议</b>（默认 UDP 53 端口）。</p>
+      <p><b>二、建立 TCP 连接</b></p>
+      <p>浏览器与服务器通过<b>三次握手</b>建立 TCP 连接：客户端发送 SYN，服务器回复 SYN+ACK，客户端再发送 ACK。若同一局域网内需要解析网关或目标主机的 MAC 地址，还会使用 <b>ARP 协议</b>。若使用 HTTPS，还需在 TCP 连接之上进行 TLS 握手，协商加密套件与会话密钥。</p>
+      <p><b>三、发送 HTTP 请求</b></p>
+      <p>连接建立后，浏览器构造 HTTP 请求报文（包含请求行、请求头和请求体），如 GET /index.html HTTP/1.1，通过 TCP 发送给服务器。</p>
+      <p><b>四、服务器处理并返回响应</b></p>
+      <p>服务器接收请求后交给 Web 应用处理，可能查询数据库或调用后端服务，随后返回 HTTP 响应报文（状态码、响应头和 HTML 等内容）。数据在网络中由 <b>IP 协议</b>负责寻址与路由，由 <b>TCP 协议</b>保证可靠、按序到达。</p>
+      <p><b>五、浏览器解析与渲染</b></p>
+      <p>浏览器解析 HTML 构建 DOM 树，解析 CSS 构建样式树，合并为渲染树后布局、绘制；遇到图片、脚本、样式等资源时再次发起请求，全部完成后页面呈现给用户。</p>
+      <div class="flow"><span>DNS 解析</span><i>→</i><span>TCP 三次握手</span><i>→</i><span>HTTP 请求</span><i>→</i><span>服务器响应</span><i>→</i><span>浏览器渲染</span></div>
+    `,
+    rubric: [
+      { s: '2 分', p: '域名解析：说明 DNS 查询过程（缓存 → 递归/迭代查询），得到服务器 IP。' },
+      { s: '2 分', p: '建立连接：说明 TCP 三次握手，提及 HTTPS 时的 TLS 握手可加分点覆盖。' },
+      { s: '2 分', p: '发送请求与接收响应：HTTP 请求报文、服务器处理、HTTP 响应报文。' },
+      { s: '2 分', p: '浏览器渲染：DOM 树、样式树、渲染树、布局绘制，以及资源子请求。' },
+      { s: '2 分', p: '协议归纳：至少正确指出 DNS、TCP、IP、HTTP（HTTPS）及其作用，条理清楚。' }
+    ]
+  }
+];
+
+const PAPERS = [
+  { id: 'p1', name: '示例卷', tag: '格式演示', desc: '计算机网络基础示例题，用于验证五种题型的渲染与判分。', questions: PAPER1_QUESTIONS }
+];
+
+/* 考点速查 */
+const SYLLABUS = [
+  { title: '网络体系结构', items: [
+    'OSI 七层：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层',
+    'TCP/IP 四层：应用层、传输层、网际层（网络层）、网络接口层',
+    '网络层核心功能：逻辑寻址、路由选择、分组转发',
+    '交换机工作在数据链路层（依据 MAC 地址），路由器工作在网络层（依据 IP 地址）',
+    '交换机隔离冲突域，路由器隔离广播域'
+  ]},
+  { title: '传输层', items: [
+    'TCP：面向连接、可靠、字节流服务，首部固定 20 字节',
+    'UDP：无连接、尽最大努力交付、首部固定 8 字节，无拥塞控制',
+    'TCP 三次握手：SYN → SYN+ACK → ACK，同步初始序号并确认收发能力',
+    'TCP 可靠传输机制：序号、确认、超时重传、流量控制、拥塞控制'
+  ]},
+  { title: '应用层与计算', items: [
+    'DNS：域名 → IP；ARP：IP → MAC；DHCP：自动分配网络配置；ICMP：差错报告与诊断',
+    '默认端口：HTTP 80、HTTPS 443、DNS 53、SMTP 25、FTP 21/20、SSH 22',
+    '子网划分：借 n 位划分 2^n 个子网；C 类默认 /24，等分 4 个子网为 /26（255.255.255.192）',
+    '可用主机数 = 2^主机位数 − 2'
+  ]}
+];
+(function(){
+'use strict';
+
+/* ===================== 基础工具 ===================== */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const STORE_KEY = (typeof META !== 'undefined' && META.storeKey) || 'quiz-state-v1';
+const EXAM_MINUTES = (typeof META !== 'undefined' && META.examMinutes) || 120;
+function sectionOf(q){
+  for (const s of SECTIONS) if (q.id >= s.from && q.id <= s.to) return s;
+  return SECTIONS[0];
+}
+const PAPER_IDS = PAPERS.map(p => p.id);
+const PAPER_MAPS = {};
+PAPERS.forEach(p => {
+  p.questions.forEach(q => { const s = sectionOf(q); q.points = s.per; q.sec = s.id; });
+  PAPER_MAPS[p.id] = new Map(p.questions.map(q => [q.id, q]));
+});
+let ACTIVE_PAPER = PAPERS[0];
+let CUR_QS = ACTIVE_PAPER.questions;
+let QMAP = PAPER_MAPS[ACTIVE_PAPER.id];
+let ALL_IDS = CUR_QS.map(q => q.id);
+function setActivePaper(id){
+  ACTIVE_PAPER = PAPERS.find(p => p.id === id) || PAPERS[0];
+  CUR_QS = ACTIVE_PAPER.questions;
+  QMAP = PAPER_MAPS[ACTIVE_PAPER.id];
+  ALL_IDS = CUR_QS.map(q => q.id);
+}
+function totalPoints(){ return CUR_QS.reduce((a, q) => a + q.points, 0); }
+function objPoints(){ return CUR_QS.filter(q => q.type === 'single' || q.type === 'multi' || q.type === 'fill').reduce((a, q) => a + q.points, 0); }
+
+function icon(name, cls){
+  return `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+}
+function escapeHTML(s){
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escapeAttr(s){
+  return escapeHTML(s).replace(/"/g, '&quot;');
+}
+function fmt(n){
+  n = Math.round((Number(n) || 0) * 10) / 10;
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+function fmtTime(ts){
+  if (!ts) return '—';
+  const d = new Date(ts), p = n => String(n).padStart(2, '0');
+  return `${d.getMonth() + 1} 月 ${d.getDate()} 日 ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function norm(s){
+  return String(s == null ? '' : s).normalize('NFKC').toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[，。；、,.;:：!?！？]/g, '')
+    .replace(/[（]/g, '(').replace(/[）]/g, ')')
+    .replace(/[／]/g, '/').replace(/[－−–—]/g, '-')
+    .replace(/[＋]/g, '+');
+}
+function matchBlank(val, accepted){
+  const v = norm(val);
+  if (!v) return false;
+  return (accepted || []).some(a => norm(a) === v);
+}
+function sameSet(a, b){
+  const A = Array.from(new Set(a || [])).sort();
+  const B = Array.from(new Set(b || [])).sort();
+  return A.length === B.length && A.every((v, i) => v === B[i]);
+}
+
+/* ===================== 状态 ===================== */
+function defaultExam(){
+  return { answers: {}, current: 1, startedAt: null, deadline: null, submitted: false, submittedAt: null };
+}
+function defaultPaperState(){
+  return { practice: { answers: {}, current: 1 }, exam: defaultExam() };
+}
+function defaultState(){
+  const papers = {};
+  PAPERS.forEach(p => { papers[p.id] = defaultPaperState(); });
+  return { version: 2, currentPaper: PAPERS[0].id, mode: 'practice', filter: 'all', papers };
+}
+let state = defaultState();
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const obj = JSON.parse(raw);
+    if (!obj) return;
+    if (obj.version === 1) {
+      const d = defaultState();
+      d.papers.p1 = { practice: Object.assign({ answers: {}, current: 1 }, obj.practice || {}), exam: Object.assign(defaultExam(), obj.exam || {}) };
+      d.mode = obj.mode === 'exam' ? 'exam' : 'practice';
+      d.filter = ['all', 'wrong', 'unanswered'].includes(obj.filter) ? obj.filter : 'all';
+      state = d;
+      save();
+      return;
+    }
+    if (obj.version !== 2) return;
+    state = Object.assign(defaultState(), obj);
+    PAPERS.forEach(p => {
+      const src = (obj.papers && obj.papers[p.id]) || {};
+      const ps = { practice: Object.assign({ answers: {}, current: 1 }, src.practice || {}), exam: Object.assign(defaultExam(), src.exam || {}) };
+      if (!ps.practice.answers || typeof ps.practice.answers !== 'object') ps.practice.answers = {};
+      if (!ps.exam.answers || typeof ps.exam.answers !== 'object') ps.exam.answers = {};
+      if (!PAPER_MAPS[p.id].has(ps.practice.current)) ps.practice.current = 1;
+      if (!PAPER_MAPS[p.id].has(ps.exam.current)) ps.exam.current = 1;
+      state.papers[p.id] = ps;
+    });
+    if (!PAPER_IDS.includes(state.currentPaper)) state.currentPaper = PAPERS[0].id;
+    if (state.mode !== 'exam') state.mode = 'practice';
+    if (!['all', 'wrong', 'unanswered'].includes(state.filter)) state.filter = 'all';
+  } catch (e) { state = defaultState(); }
+}
+function save(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ===================== 作答存取 ===================== */
+function getPaperState(){ return state.papers[state.currentPaper]; }
+function getStore(){ return getPaperState()[state.mode]; }
+function isExamActive(){ return state.mode === 'exam' && !getPaperState().exam.submitted; }
+function currentQ(){ const id = getStore().current; return id ? QMAP.get(id) : null; }
+function getAnswer(id){ return getStore().answers[id] || null; }
+function ensureAnswer(id){
+  const store = getStore();
+  if (!store.answers[id]) {
+    store.answers[id] = { value: null, submitted: false, correct: null, score: 0, grade: null, blankOk: null };
+  }
+  return store.answers[id];
+}
+function hasValue(q, a){
+  if (!a) return false;
+  if (q.type === 'single') return typeof a.value === 'string' && a.value.length > 0;
+  if (q.type === 'multi') return Array.isArray(a.value) && a.value.length > 0;
+  if (q.type === 'fill') return Array.isArray(a.value) && a.value.some(v => String(v == null ? '' : v).trim() !== '');
+  return typeof a.value === 'string' && a.value.trim() !== '';
+}
+function isDone(q, a){
+  if (!a) return false;
+  if (state.mode === 'exam' && !getPaperState().exam.submitted) return hasValue(q, a);
+  return !!a.submitted;
+}
+function isWrong(q, a){
+  if (!a || !a.submitted) return false;
+  if (q.type === 'short' || q.type === 'essay') return a.grade === 'none';
+  return a.correct === false;
+}
+function isPartial(q, a){
+  if (!a || !a.submitted) return false;
+  if (q.type === 'short' || q.type === 'essay') return a.grade === 'half';
+  if (q.type === 'fill') return a.correct === false && (Number(a.score) || 0) > 0;
+  return false;
+}
+function needsReview(q, a){ return isWrong(q, a) || isPartial(q, a); }
+function allBlanksFilled(q, a){
+  const vals = Array.isArray(a.value) ? a.value : [];
+  return q.answer.every((_, i) => String(vals[i] == null ? '' : vals[i]).trim() !== '');
+}
+
+/* ===================== 判分 ===================== */
+function evaluateObjective(q, a){
+  if (q.type === 'single') {
+    const ok = a.value === q.answer;
+    a.correct = ok; a.score = ok ? q.points : 0;
+  } else if (q.type === 'multi') {
+    const ok = Array.isArray(a.value) && a.value.length > 0 && sameSet(a.value, q.answer);
+    a.correct = ok; a.score = ok ? q.points : 0;
+  } else if (q.type === 'fill') {
+    const vals = Array.isArray(a.value) ? a.value : [];
+    a.blankOk = q.answer.map((acc, i) => matchBlank(vals[i], acc));
+    const n = a.blankOk.filter(Boolean).length;
+    a.correct = n === q.answer.length;
+    a.score = n * (q.points / q.answer.length);
+  }
+  a.submitted = true;
+}
+
+function computeStats(){
+  const store = getStore();
+  const res = { answered: 0, objAns: 0, objCor: 0, score: 0, wrong: 0, partial: 0, pending: 0, bySec: {}, examActive: isExamActive() };
+  SECTIONS.forEach(s => { res.bySec[s.id] = { answered: 0, correct: 0, score: 0, total: s.to - s.from + 1, points: s.points }; });
+  CUR_QS.forEach(q => {
+    const a = store.answers[q.id];
+    const b = res.bySec[q.sec];
+    if (isDone(q, a)) { res.answered++; b.answered++; }
+    if (a && a.submitted) {
+      const sc = Number(a.score) || 0;
+      res.score += sc; b.score += sc;
+      if (q.type === 'single' || q.type === 'multi' || q.type === 'fill') {
+        res.objAns++;
+        if (a.correct) { res.objCor++; b.correct++; }
+        else if (isPartial(q, a)) res.partial++;
+        else res.wrong++;
+      } else {
+        if (a.grade === 'full') b.correct++;
+        else if (a.grade === 'half') res.partial++;
+        else if (a.grade === 'none') res.wrong++;
+        if (!a.grade) res.pending++;
+      }
+    }
+  });
+  res.accuracy = res.objAns ? Math.round(res.objCor / res.objAns * 100) : null;
+  return res;
+}
+
+function getVisibleIds(){
+  const store = getStore();
+  if (isExamActive() || state.filter === 'all') return ALL_IDS.slice();
+  if (state.filter === 'wrong') {
+    return ALL_IDS.filter(id => needsReview(QMAP.get(id), store.answers[id]));
+  }
+  return ALL_IDS.filter(id => !isDone(QMAP.get(id), store.answers[id]));
+}
+
+/* ===================== 渲染：顶部 ===================== */
+function renderTop(){
+  const s = computeStats();
+  $$('.mode-switch button').forEach(b => {
+    const on = b.dataset.mode === state.mode;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  let html = `<span class="chip"><i>已答</i><b>${s.answered}/${CUR_QS.length}</b></span>`;
+  if (!s.examActive) {
+    html += `<span class="chip"><i>得分</i><b>${fmt(s.score)}</b></span>`;
+    html += `<span class="chip"><i>正确率</i><b>${s.accuracy == null ? '—' : s.accuracy + '%'}</b></span>`;
+  }
+  el.statChips.innerHTML = html;
+}
+
+/* ===================== 渲染：侧栏 ===================== */
+function renderSidebar(){
+  const s = computeStats();
+  const store = getStore();
+  const examActive = s.examActive;
+  const examSubmitted = state.mode === 'exam' && getPaperState().exam.submitted;
+  const C = 2 * Math.PI * 34;
+  const ratio = examActive ? s.answered / CUR_QS.length : Math.min(1, s.score / totalPoints());
+  el.ringBar.style.strokeDashoffset = String(C * (1 - Math.max(0, Math.min(1, ratio))));
+  el.ringScore.textContent = examActive ? String(s.answered) : fmt(s.score);
+  el.ringSub.textContent = examActive ? `已答 / ${CUR_QS.length}` : `得分 / ${totalPoints()}`;
+  el.pKicker.textContent = `${ACTIVE_PAPER.name} · ${examActive ? '考试进度' : (examSubmitted ? '考试得分' : '答题进度')}`;
+  el.pSub.textContent = `已答 ${s.answered} / ${CUR_QS.length}`;
+  el.pBar.style.width = (s.answered / CUR_QS.length * 100) + '%';
+
+  let meta;
+  if (examActive) meta = '交卷前不显示正误与解析';
+  else if (s.answered === 0) meta = '尚未开始作答';
+  else {
+    meta = `客观题正确率 ${s.accuracy == null ? '—' : s.accuracy + '%'}`;
+    if (s.wrong) meta += ` · 错题 ${s.wrong}`;
+    if (s.partial) meta += ` · 部分 ${s.partial}`;
+    if (s.pending) meta += ` · 待自评 ${s.pending}`;
+  }
+  el.pMeta.textContent = meta;
+
+  const cur = currentQ();
+  el.sectionNav.innerHTML = SECTIONS.map(sec => {
+    const b = s.bySec[sec.id];
+    const active = cur && cur.sec === sec.id ? ' is-active' : '';
+    const pct = b.total ? Math.round(b.answered / b.total * 100) : 0;
+    return `<button type="button" class="sec-item${active}" data-sec="${sec.id}" style="--sec:${sec.color};--sec-soft:${sec.soft}">
+      <span class="sec-dot"></span>
+      <span class="sec-main">
+        <span class="sec-name"><span>${sec.name}</span><em>${b.answered}/${b.total}</em></span>
+        <span class="sec-prog"><i style="width:${pct}%"></i></span>
+      </span>
+    </button>`;
+  }).join('');
+
+  const visible = new Set(getVisibleIds());
+  el.palette.innerHTML = SECTIONS.map(sec => {
+    const btns = [];
+    for (let id = sec.from; id <= sec.to; id++) {
+      const q = QMAP.get(id);
+      const a = store.answers[id];
+      let cls = 'pal-btn';
+      if (examActive) {
+        if (a && hasValue(q, a)) cls += ' is-done';
+      } else if (a && a.submitted) {
+        if (q.type === 'short' || q.type === 'essay') {
+          cls += a.grade === 'full' ? ' is-correct' : a.grade === 'half' ? ' is-partial' : a.grade === 'none' ? ' is-wrong' : ' is-pending';
+        } else {
+          cls += a.correct ? ' is-correct' : (isPartial(q, a) ? ' is-partial' : ' is-wrong');
+        }
+      }
+      if (!examActive && state.filter !== 'all' && !visible.has(id)) cls += ' is-dim';
+      if (store.current === id) cls += ' is-current';
+      btns.push(`<button type="button" class="${cls}" data-goto="${id}" title="第 ${id} 题" aria-label="第 ${id} 题">${id}</button>`);
+    }
+    return `<div class="pal-group" style="--sec:${sec.color}">
+      <div class="pal-label"><span><i></i>${sec.short} · ${sec.per} 分</span><span>${sec.from}–${sec.to}</span></div>
+      <div class="pal-grid">${btns.join('')}</div>
+    </div>`;
+  }).join('');
+
+  if (examActive) {
+    el.legend.innerHTML = `<span><i class="lg-done"></i>已答</span><span><i></i>未答</span>`;
+  } else {
+    el.legend.innerHTML = `<span><i class="lg-ok"></i>答对</span><span><i class="lg-bad"></i>答错</span><span><i class="lg-part"></i>部分掌握</span><span><i class="lg-pend"></i>待自评</span><span><i></i>未答</span>`;
+  }
+  $$('#filterChips button').forEach(b => b.classList.toggle('is-active', b.dataset.filter === state.filter));
+}
+
+/* ===================== 渲染：题目 ===================== */
+function fillStemHTML(q, a, submitted){
+  const vals = Array.isArray(a.value) ? a.value : [];
+  return q.stem.replace(/\{\{(\d+)\}\}/g, (m, n) => {
+    const i = Number(n) - 1;
+    const val = vals[i] == null ? '' : String(vals[i]);
+    let cls = 'blank-input';
+    if (submitted) cls += (a.blankOk && a.blankOk[i]) ? ' ok' : ' bad';
+    const acc = q.answer[i] || [];
+    const w = Math.min(12, Math.max(3.8, String(acc[0] || '').length + 1.3));
+    return `<input class="${cls}" data-blank="${i}" type="text" autocomplete="off" spellcheck="false" value="${escapeAttr(val)}" style="width:${w}em" ${submitted ? 'disabled' : ''} aria-label="第 ${i + 1} 空" placeholder="填写答案">`;
+  });
+}
+
+function optionsHTML(q, a, submitted){
+  const keys = 'ABCDE';
+  const multi = q.type === 'multi';
+  return q.options.map((text, i) => {
+    const key = keys[i];
+    const selected = multi ? (Array.isArray(a.value) && a.value.includes(key)) : a.value === key;
+    const correctOpt = multi ? q.answer.includes(key) : q.answer === key;
+    let cls = 'option', mark = '';
+    if (submitted) {
+      cls += ' locked';
+      if (correctOpt) { cls += ' correct'; mark = icon('check'); }
+      else if (selected) { cls += ' wrong'; mark = icon('x'); }
+      else cls += ' dim';
+    } else if (selected) {
+      cls += ' selected';
+    }
+    return `<button type="button" class="${cls}" data-opt="${key}" ${submitted ? 'disabled' : ''} aria-pressed="${selected ? 'true' : 'false'}">
+      <span class="key">${key}</span>
+      <span class="opt-text">${text}</span>
+      <span class="mark">${mark}</span>
+    </button>`;
+  }).join('');
+}
+
+function actionsHTML(q, a, submitted, examActive){
+  if (submitted) return '';
+  if (q.type === 'single') {
+    return `<div class="q-actions"><span class="action-hint">${examActive ? '请选择一个选项；交卷前可随时修改。' : '点击选项即可作答，作答后立即显示答案与解析。'}</span></div>`;
+  }
+  if (q.type === 'multi') {
+    if (examActive) return `<div class="q-actions"><span class="action-hint">可选择多个选项；交卷前可随时修改。</span></div>`;
+    const has = Array.isArray(a.value) && a.value.length > 0;
+    return `<div class="q-actions">
+      <button type="button" class="btn primary" id="btnSubmit" ${has ? '' : 'disabled'}>提交答案</button>
+      <span class="action-hint">每题有两个或两个以上正确选项；多选、少选、错选均不得分。</span>
+    </div>`;
+  }
+  if (q.type === 'fill') {
+    if (examActive) return `<div class="q-actions"><span class="action-hint">在空格中填写答案；交卷前可随时修改。</span></div>`;
+    const filled = allBlanksFilled(q, a);
+    return `<div class="q-actions">
+      <button type="button" class="btn primary" id="btnSubmit" ${filled ? '' : 'disabled'}>提交答案</button>
+      <span class="action-hint">每空 1 分，共 ${q.points} 分；全部填完后提交。</span>
+    </div>`;
+  }
+  return '';
+}
+
+function subjectiveHTML(q, a, submitted, examActive){
+  if (submitted) return '';
+  const draft = typeof a.value === 'string' ? a.value : '';
+  let html = `<div class="draft-wrap">
+    <textarea class="draft" id="draftBox" placeholder="先自己梳理要点，在这里写下答题思路（可选）……">${escapeHTML(draft)}</textarea>
+    <div class="draft-hint"><span>建议分点作答：先写概念，再写分类或要点，最后作简要比较或总结。</span><span>${draft.length} 字</span></div>
+  </div>`;
+  if (examActive) {
+    html += `<div class="q-actions"><span class="action-hint">考试中可先写下要点；交卷后可对照参考答案自评得分。</span></div>`;
+  } else {
+    html += `<div class="q-actions">
+      <button type="button" class="btn primary" id="btnReveal">对照参考答案</button>
+      <span class="action-hint">先独立作答，再展开参考答案与评分要点，按掌握程度自评。</span>
+    </div>`;
+  }
+  return html;
+}
+
+function resultHTML(kind, title, sub, score){
+  const ic = kind === 'ok' ? 'check' : kind === 'bad' ? 'x' : 'minus';
+  return `<div class="result ${kind}">
+    <span class="r-ico">${icon(ic)}</span>
+    <div><div class="r-main">${title}</div>${sub ? `<div class="r-sub">${sub}</div>` : ''}</div>
+    <span class="r-score">${score}</span>
+  </div>`;
+}
+function gradeBtn(g, label, pts, a){
+  const on = a && a.grade === g ? ' is-on' : '';
+  return `<button type="button" class="grade-btn g-${g}${on}" data-grade="${g}">${label} · ${fmt(pts)} 分</button>`;
+}
+
+function feedbackHTML(q, a){
+  const isSubj = q.type === 'short' || q.type === 'essay';
+  if (isSubj) {
+    let html = `<div class="feedback">`;
+    if (a.grade) {
+      const kind = a.grade === 'full' ? 'ok' : a.grade === 'half' ? 'pending' : 'bad';
+      const label = a.grade === 'full' ? '完全掌握' : a.grade === 'half' ? '基本掌握' : '尚未掌握';
+      html += resultHTML(kind, `自评：${label}`, '', `${fmt(a.score)} / ${q.points} 分`);
+    }
+    const draft = typeof a.value === 'string' ? a.value.trim() : '';
+    if (draft) html += `<div class="my-draft" style="margin-top:12px"><b>我的作答</b>${escapeHTML(draft)}</div>`;
+    html += `<div class="analysis">
+      <div class="analysis-head"><span class="a-tag">参考答案</span><span class="kp">${q.knowledge}</span></div>
+      <div class="model-body">${q.model}</div>
+      <div class="rubric"><h5>评分要点 · 满分 ${q.points} 分</h5><ul>${q.rubric.map(r => `<li><span class="pts">${r.s}</span><span>${r.p}</span></li>`).join('')}</ul></div>
+    </div>
+    <div class="grade-row">
+      <span class="g-label">对照参考答案，给自己评分：</span>
+      ${gradeBtn('full', '完全掌握', q.points, a)}
+      ${gradeBtn('half', '基本掌握', q.points / 2, a)}
+      ${gradeBtn('none', '尚未掌握', 0, a)}
+    </div>
+    </div>`;
+    return html;
+  }
+
+  const correctAns = q.type === 'single' ? q.answer : q.answer.join('、');
+  let banner = '';
+  if (q.type === 'fill') {
+    const n = (a.blankOk || []).filter(Boolean).length;
+    if (a.correct) banner = resultHTML('ok', '回答正确', `答对 ${n} 空，得 ${fmt(a.score)} 分`, `+${fmt(a.score)} 分`);
+    else banner = resultHTML('bad', '回答错误', `答对 ${n} 空，得 ${fmt(a.score)} 分`, `${fmt(a.score)} / ${q.points} 分`);
+  } else if (a.correct) {
+    banner = resultHTML('ok', '回答正确', '', `+${q.points} 分`);
+  } else {
+    const your = q.type === 'single' ? (a.value || '未作答') : (Array.isArray(a.value) && a.value.length ? a.value.slice().sort().join('、') : '未作答');
+    banner = resultHTML('bad', '回答错误', `你的答案：${your}　·　正确答案：${correctAns}`, `0 / ${q.points} 分`);
+  }
+  let ansLine = '';
+  if (q.type === 'fill') {
+    ansLine = `<div class="ans-line"><span>正确答案：</span>${q.answer.map((acc, i) => {
+      const ok = a.blankOk && a.blankOk[i];
+      return `<span class="ans-chip ${ok ? 'ok' : 'bad'}"><em>${i + 1}</em>${acc[0]}</span>`;
+    }).join('')}</div>`;
+  }
+  return `<div class="feedback">
+    ${banner}
+    ${ansLine}
+    <div class="analysis">
+      <div class="analysis-head"><span class="a-tag">解析</span><span class="kp">${q.knowledge}</span></div>
+      <p>${q.analysis}</p>
+      ${q.tip ? `<div class="tip"><b>易错提醒</b>${q.tip}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function questionHTML(q){
+  const sec = sectionOf(q);
+  const store = getStore();
+  const examActive = isExamActive();
+  const a = store.answers[q.id] || {};
+  const submitted = !!a.submitted && !examActive;
+  const idx = q.id - sec.from + 1;
+  const total = sec.to - sec.from + 1;
+
+  let html = `<div class="q-inner">
+    <div class="q-top">
+      <span class="q-sec"><i></i>${sec.name}</span>
+      <span class="q-index">第 ${q.id} 题 · 本类 ${idx}/${total}</span>
+      <span class="q-points"><b>${q.points}</b> 分</span>
+    </div>`;
+  if (q.type === 'fill') html += `<h2 class="q-stem">${fillStemHTML(q, a, submitted)}</h2>`;
+  else html += `<h2 class="q-stem">${q.stem}</h2>`;
+
+  if (q.type === 'single' || q.type === 'multi') {
+    html += `<div class="options" role="group" aria-label="选项">${optionsHTML(q, a, submitted)}</div>`;
+    html += actionsHTML(q, a, submitted, examActive);
+  } else if (q.type === 'fill') {
+    html += actionsHTML(q, a, submitted, examActive);
+  } else {
+    html += subjectiveHTML(q, a, submitted, examActive);
+  }
+  if (submitted) {
+    html += feedbackHTML(q, a);
+    if (state.mode === 'practice') {
+      html += `<div class="redo-row"><span>想再练一次？</span><button type="button" class="btn ghost sm" data-act="redo">${icon('reset')}重做本题</button></div>`;
+    }
+  }
+  html += `</div>`;
+  return html;
+}
+
+function emptyHTML(){
+  let title = '暂无题目', text = '';
+  if (state.filter === 'wrong') { title = '暂无错题'; text = '当前还没有答错或自评未掌握的题目，继续保持。'; }
+  else if (state.filter === 'unanswered') { title = '题目已全部作答'; text = '可以切换到“错题”回顾，或重置后重新练习。'; }
+  return `<div class="empty-card">
+    <div class="empty-mark">${(typeof META !== 'undefined' && META.seal) || '题'}</div>
+    <h2>${title}</h2>
+    <p>${text}</p>
+    <button type="button" class="btn primary" data-act="show-all">查看全部题目</button>
+  </div>`;
+}
+
+function renderBanner(){
+  const b = el.banner;
+  if (state.mode !== 'exam') { b.hidden = true; b.innerHTML = ''; return; }
+  const ex = getPaperState().exam;
+  b.hidden = false;
+  if (!ex.submitted) {
+    b.className = 'exam-banner live';
+    b.innerHTML = `${icon('clock')}<span class="grow"><b>模拟考试进行中</b> · 限时 ${EXAM_MINUTES} 分钟，交卷前不显示答案与解析，可随时修改作答。</span><button type="button" class="btn danger sm" data-act="submit-exam">交卷</button>`;
+  } else {
+    b.className = 'exam-banner done';
+    b.innerHTML = `${icon('flag')}<span class="grow"><b>考试已交卷</b> · 可逐题查看解析，并为简答题、问答题自评得分。</span><button type="button" class="btn ghost sm" data-act="open-report">查看成绩单</button>`;
+  }
+}
+
+function renderNav(visible, q){
+  const idx = q ? visible.indexOf(q.id) : -1;
+  el.btnPrev.disabled = idx <= 0;
+  let label = '下一题', cls = 'nav-btn primary', disabled = false;
+  if (!q) { disabled = true; }
+  else if (idx === visible.length - 1) {
+    if (state.mode === 'exam' && !getPaperState().exam.submitted) { label = '交卷'; cls = 'nav-btn exam-finish'; }
+    else if (state.mode === 'practice') { label = '完成练习'; }
+    else { label = '已到末尾'; disabled = true; }
+  }
+  el.btnNext.className = cls;
+  el.btnNext.disabled = disabled;
+  el.btnNext.innerHTML = `${label} ${icon('right')}`;
+}
+
+function normalizeCurrent(){
+  const store = getStore();
+  const visible = getVisibleIds();
+  if (visible.length) {
+    if (!visible.includes(store.current)) { store.current = visible[0]; save(); }
+  } else {
+    store.current = null;
+  }
+  return visible;
+}
+
+function renderStage(){
+  const store = getStore();
+  const visible = normalizeCurrent();
+  renderBanner();
+  const q = store.current ? QMAP.get(store.current) : null;
+  if (!q) {
+    el.qCard.removeAttribute('style');
+    el.qCard.innerHTML = emptyHTML();
+  } else {
+    const sec = sectionOf(q);
+    el.qCard.style.setProperty('--sec', sec.color);
+    el.qCard.style.setProperty('--sec-soft', sec.soft);
+    el.qCard.innerHTML = questionHTML(q);
+  }
+  renderNav(visible, q);
+}
+
+function paperProgress(pid){
+  const ps = state.papers[pid]; if (!ps) return 0;
+  const map = PAPER_MAPS[pid];
+  let n = 0;
+  Object.keys(ps.practice.answers || {}).forEach(k => {
+    const a = ps.practice.answers[k];
+    const q = map.get(Number(k));
+    if (q && a && a.submitted) n++;
+  });
+  return n;
+}
+
+function renderPaperBar(){
+  const bar = el.paperBar;
+  if (!bar) return;
+  if (state.mode === 'exam') { bar.hidden = true; bar.innerHTML = ''; return; }
+  bar.hidden = false;
+  const tabs = PAPERS.map(p => {
+    const on = p.id === state.currentPaper;
+    const n = paperProgress(p.id);
+    return `<button type="button" class="paper-tab${on ? ' is-active' : ''}" data-paper="${p.id}" role="tab" aria-selected="${on}">
+      <span class="pt-name">${p.name}</span><span class="pt-tag">${p.tag}</span><span class="pt-count">${n}/${CUR_QS.length}</span>
+    </button>`;
+  }).join('');
+  const note = (typeof META !== 'undefined' && META.paperNote) || `${PAPERS.length} 套模拟卷 · 共 ${PAPERS.reduce((a, p) => a + p.questions.length, 0)} 题`;
+  bar.innerHTML = `<div class="paper-tabs" role="tablist" aria-label="试卷选择">${tabs}</div><div class="paper-note">${note}</div>`;
+}
+
+function switchPaper(id){
+  if (state.mode !== 'practice') return;
+  if (!PAPER_IDS.includes(id) || id === state.currentPaper) return;
+  state.currentPaper = id;
+  state.filter = 'all';
+  setActivePaper(id);
+  save();
+  renderAll();
+  const p = PAPERS.find(x => x.id === id);
+  toast(`已切换到${p.name}（${p.tag}）`);
+}
+
+function renderAll(){
+  setActivePaper(state.currentPaper);
+  document.body.classList.toggle('exam-live', isExamActive());
+  normalizeCurrent();
+  renderTop();
+  renderPaperBar();
+  renderSidebar();
+  renderStage();
+  updateTimerChip();
+}
+
+/* ===================== 倒计时 ===================== */
+function updateTimerChip(){
+  const chip = el.timerChip;
+  if (state.mode !== 'exam') { chip.hidden = true; chip.innerHTML = ''; return; }
+  const ex = getPaperState().exam;
+  chip.hidden = false;
+  if (ex.submitted) {
+    chip.className = 'timer-chip';
+    chip.innerHTML = `${icon('flag')} 已交卷`;
+    return;
+  }
+  if (!ex.deadline) { chip.hidden = true; return; }
+  const left = Math.max(0, Math.floor((ex.deadline - Date.now()) / 1000));
+  const m = Math.floor(left / 60), s = left % 60;
+  chip.className = 'timer-chip' + (left <= 120 ? ' danger' : left <= 600 ? ' warn' : '');
+  chip.innerHTML = `${icon('clock')}<span class="timer-word">剩余 </span>${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+/* ===================== 作答动作 ===================== */
+function handleOption(key){
+  const q = currentQ(); if (!q) return;
+  if (q.type !== 'single' && q.type !== 'multi') return;
+  const examActive = isExamActive();
+  const a = ensureAnswer(q.id);
+  if (!examActive && a.submitted) return;
+  if (q.type === 'single') {
+    a.value = key;
+    if (examActive) { save(); renderAll(); }
+    else { evaluateObjective(q, a); save(); renderAll(); }
+  } else {
+    const arr = Array.isArray(a.value) ? a.value.slice() : [];
+    const i = arr.indexOf(key);
+    if (i >= 0) arr.splice(i, 1); else arr.push(key);
+    a.value = arr.sort();
+    save(); renderAll();
+  }
+}
+
+function submitCurrent(){
+  const q = currentQ(); if (!q || isExamActive()) return;
+  const a = ensureAnswer(q.id);
+  if (a.submitted) return;
+  if (q.type === 'multi') {
+    if (!Array.isArray(a.value) || !a.value.length) { toast('请至少选择一个选项'); return; }
+  } else if (q.type === 'fill') {
+    if (!allBlanksFilled(q, a)) { toast('请先填写所有空格'); return; }
+  } else if (q.type === 'single') {
+    if (!a.value) return;
+  } else {
+    return;
+  }
+  evaluateObjective(q, a);
+  save();
+  renderAll();
+}
+
+function revealCurrent(){
+  const q = currentQ(); if (!q) return;
+  if (q.type !== 'short' && q.type !== 'essay') return;
+  if (isExamActive()) return;
+  const a = ensureAnswer(q.id);
+  if (a.submitted) return;
+  a.submitted = true; a.correct = null; a.score = 0; a.grade = null;
+  save(); renderAll();
+}
+
+function redoCurrent(){
+  const q = currentQ(); if (!q) return;
+  if (state.mode !== 'practice') return;
+  delete getStore().answers[q.id];
+  state.filter = 'all';
+  save();
+  renderAll();
+  toast('已清除本题作答，可以重新练习');
+}
+
+function gradeCurrent(g){
+  const q = currentQ(); if (!q) return;
+  if (q.type !== 'short' && q.type !== 'essay') return;
+  const a = ensureAnswer(q.id);
+  if (!a.submitted) return;
+  a.grade = g;
+  a.correct = g === 'full';
+  a.score = g === 'full' ? q.points : g === 'half' ? q.points / 2 : 0;
+  save(); renderAll();
+}
+
+/* ===================== 导航 ===================== */
+function closeSidebar(){ document.body.classList.remove('sidebar-open'); }
+
+function goTo(id){
+  if (!QMAP.has(id)) return;
+  getStore().current = id;
+  save();
+  closeSidebar();
+  renderAll();
+  window.scrollTo(0, 0);
+}
+function onPrev(){
+  const visible = getVisibleIds();
+  const i = visible.indexOf(getStore().current);
+  if (i > 0) goTo(visible[i - 1]);
+}
+function onNext(){
+  const visible = getVisibleIds();
+  if (!visible.length) return;
+  const i = visible.indexOf(getStore().current);
+  if (i >= 0 && i < visible.length - 1) { goTo(visible[i + 1]); return; }
+  if (state.mode === 'exam' && !getPaperState().exam.submitted) { confirmSubmitExam(); return; }
+  if (state.mode === 'practice') { openPracticeSummary(); return; }
+  toast('已经是最后一题');
+}
+
+/* ===================== 模式切换 ===================== */
+function switchMode(mode){
+  if (mode === state.mode) return;
+  if (mode === 'practice') {
+    state.mode = 'practice'; state.filter = 'all'; save(); closeSidebar(); renderAll();
+    toast('已切换到练习模式');
+    return;
+  }
+  const ex = getPaperState().exam;
+  if (ex.submitted) {
+    state.mode = 'exam'; state.filter = 'all'; save(); closeSidebar(); renderAll();
+    toast('已进入考试回顾，可查看解析或重新考试');
+    return;
+  }
+  if (ex.deadline) {
+    state.mode = 'exam'; state.filter = 'all'; save(); closeSidebar(); renderAll();
+    toast('继续模拟考试');
+    return;
+  }
+  openModal(confirmStartExamHTML());
+}
+
+function startExam(){
+  const ps = getPaperState();
+  ps.exam = defaultExam();
+  ps.exam.startedAt = Date.now();
+  ps.exam.deadline = Date.now() + EXAM_MINUTES * 60000;
+  state.mode = 'exam';
+  state.filter = 'all';
+  save(); closeModal(); closeSidebar(); renderAll();
+  toast(`${ACTIVE_PAPER.name} · 模拟考试开始（${EXAM_MINUTES} 分钟）`);
+}
+
+function finalizeExam(auto){
+  const ex = getPaperState().exam;
+  if (state.mode !== 'exam' || ex.submitted) return;
+  CUR_QS.forEach(q => {
+    const a = ex.answers[q.id] || (ex.answers[q.id] = { value: null, submitted: false, correct: null, score: 0, grade: null, blankOk: null });
+    if (q.type === 'single' || q.type === 'multi' || q.type === 'fill') {
+      if (hasValue(q, a)) {
+        if (q.type === 'fill' && !Array.isArray(a.value)) a.value = [];
+        evaluateObjective(q, a);
+      } else {
+        a.submitted = true; a.correct = false; a.score = 0;
+        if (q.type === 'fill') { a.blankOk = q.answer.map(() => false); if (!Array.isArray(a.value)) a.value = []; }
+      }
+    } else {
+      a.submitted = true; a.correct = null; a.score = 0; a.grade = null;
+    }
+  });
+  ex.submitted = true;
+  ex.submittedAt = Date.now();
+  save();
+  renderAll();
+  openReport(auto ? '考试时间到，已自动交卷' : '');
+  if (auto) toast('考试时间到，已自动交卷');
+}
+
+function resetCurrent(){
+  const ps = getPaperState();
+  if (state.mode === 'exam') {
+    ps.exam = defaultExam();
+    state.mode = 'practice';
+    state.filter = 'all';
+    ps.practice.current = 1;
+    save(); closeModal(); renderAll();
+    toast(`已清空${ACTIVE_PAPER.name}考试记录，返回练习模式`);
+  } else {
+    ps.practice = { answers: {}, current: 1 };
+    state.filter = 'all';
+    save(); closeModal(); renderAll();
+    toast(`已重置${ACTIVE_PAPER.name}练习记录`);
+  }
+}
+
+function firstPending(){
+  return ALL_IDS.find(id => {
+    const a = getPaperState().exam.answers[id];
+    const q = QMAP.get(id);
+    return a && a.submitted && (q.type === 'short' || q.type === 'essay') && !a.grade;
+  });
+}
+
+/* ===================== 弹窗 ===================== */
+let modalLocked = false;
+function openModal(html, opts){
+  opts = opts || {};
+  modalLocked = !!opts.locked;
+  el.modalRoot.innerHTML = `<div class="modal${opts.wide ? ' wide' : ''}" role="dialog" aria-modal="true">${html}</div>`;
+  el.modalRoot.hidden = false;
+  document.body.classList.add('modal-open');
+  el.modalRoot.scrollTop = 0;
+}
+function closeModal(){
+  el.modalRoot.hidden = true;
+  el.modalRoot.innerHTML = '';
+  document.body.classList.remove('modal-open');
+  modalLocked = false;
+}
+function modalHead(title, sub){
+  return `<div class="modal-head">
+    <div><h3 class="modal-title">${title}</h3>${sub ? `<div class="modal-sub">${sub}</div>` : ''}</div>
+    <button type="button" class="modal-close" data-close aria-label="关闭">${icon('close')}</button>
+  </div>`;
+}
+
+function confirmStartExamHTML(){
+  return `${modalHead(`${ACTIVE_PAPER.name} · 开始模拟考试`, `限时 ${EXAM_MINUTES} 分钟 · 满分 ${totalPoints()} 分`)}
+  <div class="modal-body">
+    <p>${ACTIVE_PAPER.name}（${ACTIVE_PAPER.tag}）按正式考试的题型与分值组卷：${SECTIONS.map(s => `${s.name} ${s.to - s.from + 1} 题（${s.points} 分）`).join('、')}，满分 ${totalPoints()} 分。</p>
+    <p>考试过程中<b>不显示答案与解析</b>；交卷后客观题自动评分，简答题与问答题由你对照参考答案自评。练习模式下的作答记录不受影响。</p>
+  </div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-action="cancel">再想想</button>
+    <button type="button" class="btn accent" data-action="start-exam">开始考试</button>
+  </div>`;
+}
+
+function confirmSubmitExam(){
+  const ex = getPaperState().exam;
+  let unanswered = 0;
+  CUR_QS.forEach(q => { if (!hasValue(q, ex.answers[q.id])) unanswered++; });
+  const txt = unanswered ? `还有 <b>${unanswered}</b> 道题未作答，确定现在交卷吗？` : '全部题目均已作答，确定交卷吗？';
+  openModal(`${modalHead('交卷确认', '交卷后将显示答案与解析，并自动评阅客观题')}
+  <div class="modal-body"><p>${txt}交卷后不能再修改答案，简答题与问答题可在解析页对照参考答案自评得分。</p></div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-close>继续答题</button>
+    <button type="button" class="btn danger" data-action="submit-exam-confirm">确认交卷</button>
+  </div>`);
+}
+
+function confirmResetHTML(){
+  const isExam = state.mode === 'exam';
+  return `${modalHead('重置作答记录', '')}
+  <div class="modal-body"><p>${isExam ? `将清空${ACTIVE_PAPER.name}的本次模拟考试作答与成绩，并返回练习模式。` : `将清空${ACTIVE_PAPER.name}练习模式下的全部作答、得分与错题记录。`}此操作不可撤销。</p></div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-close>取消</button>
+    <button type="button" class="btn danger" data-action="reset-confirm">确认重置</button>
+  </div>`;
+}
+
+function confirmResetPracticeHTML(){
+  return `${modalHead('重置练习', '')}
+  <div class="modal-body"><p>将清空${ACTIVE_PAPER.name}练习模式下的全部作答、得分与错题记录，此操作不可撤销。</p></div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-close>取消</button>
+    <button type="button" class="btn danger" data-action="reset-practice-confirm">确认重置</button>
+  </div>`;
+}
+
+function confirmRetakeHTML(){
+  return `${modalHead('重新考试', '')}
+  <div class="modal-body"><p>重新考试将清空${ACTIVE_PAPER.name}的本次考试成绩与作答记录，并重新开始 ${EXAM_MINUTES} 分钟计时。确定吗？</p></div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-close>取消</button>
+    <button type="button" class="btn danger" data-action="retake-confirm">重新开始</button>
+  </div>`;
+}
+
+function scoreComment(score){
+  const pct = totalPoints() ? score / totalPoints() * 100 : 0;
+  if (pct >= 90) return '表现优异，考点掌握扎实';
+  if (pct >= 80) return '状态不错，再巩固错题';
+  if (pct >= 70) return '基础较好，重点查漏补缺';
+  if (pct >= 60) return '基本及格，建议回看提纲';
+  return '还需加强，先过一遍考点速查';
+}
+
+function openReport(bannerText){
+  const s = computeStats();
+  const ex = getPaperState().exam;
+  const usedSec = ex.submittedAt && ex.startedAt ? Math.max(0, Math.round((ex.submittedAt - ex.startedAt) / 1000)) : 0;
+  const usedMin = Math.floor(usedSec / 60), usedRest = usedSec % 60;
+  const C = 2 * Math.PI * 56;
+  const ratio = Math.max(0, Math.min(1, s.score / totalPoints()));
+  const rows = SECTIONS.map(sec => {
+    const b = s.bySec[sec.id];
+    const pct = sec.points ? Math.min(100, Math.round(b.score / sec.points * 100)) : 0;
+    return `<div class="sec-row">
+      <span class="sr-dot" style="background:${sec.color}"></span>
+      <span class="sr-name">${sec.name}</span>
+      <span class="sr-count">${b.correct}/${b.total} 题</span>
+      <span class="sr-bar"><i style="width:${pct}%;background:${sec.color}"></i></span>
+      <span class="sr-score">${fmt(b.score)}<em>/${sec.points}</em></span>
+    </div>`;
+  }).join('');
+  const wrongIds = ALL_IDS.filter(id => needsReview(QMAP.get(id), ex.answers[id]));
+  const objScore = s.bySec.single.score + s.bySec.multi.score + s.bySec.fill.score;
+  const subjScore = s.bySec.short.score + s.bySec.essay.score;
+  let html = `${modalHead(`${ACTIVE_PAPER.name} · 模拟考试成绩单`, (bannerText ? bannerText + ' · ' : '') + '提交时间 ' + fmtTime(ex.submittedAt))}
+  <div class="report-top">
+    <div class="score-ring">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle class="track" cx="70" cy="70" r="56"></circle><circle class="val" cx="70" cy="70" r="56" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - ratio)).toFixed(1)}"></circle></svg>
+      <div class="score-ring-label"><b>${fmt(s.score)}</b><span>总分 ${totalPoints()}</span></div>
+    </div>
+    <div class="report-summary">
+      <h3>${scoreComment(s.score)}</h3>
+      <p>客观题 <b>${fmt(objScore)}</b> / ${objPoints()} 分　·　主观题自评 <b>${fmt(subjScore)}</b> / ${totalPoints() - objPoints()} 分</p>
+      <p>用时 <b>${usedMin}</b> 分 <b>${usedRest}</b> 秒　·　答对客观题 <b>${s.objCor}</b> / ${s.objAns} 题</p>
+    </div>
+  </div>
+  <div class="sec-rows">${rows}</div>`;
+  if (s.pending > 0) {
+    html += `<div class="notice"><span>还有 <b>${s.pending}</b> 道主观题尚未自评（暂按 0 分计），对照参考答案评分后总分会自动更新。</span><button type="button" class="btn accent sm" data-action="goto-pending">去自评</button></div>`;
+  }
+  if (wrongIds.length) {
+    html += `<div class="wrong-block"><h4>错题与待巩固题目（点击查看解析）</h4><div class="w-chips">${wrongIds.map(id => `<button type="button" class="w-chip" data-goto="${id}">${id}</button>`).join('')}</div></div>`;
+  }
+  html += `<div class="modal-foot">
+    <button type="button" class="btn ghost" data-action="retake-exam">重新考试</button>
+    <button type="button" class="btn primary" data-action="review-exam">查看试卷解析</button>
+  </div>`;
+  openModal(html, { wide: true });
+}
+
+function openPracticeSummary(){
+  const s = computeStats();
+  const C = 2 * Math.PI * 56;
+  const ratio = Math.max(0, Math.min(1, s.score / totalPoints()));
+  const rows = SECTIONS.map(sec => {
+    const b = s.bySec[sec.id];
+    const pct = sec.points ? Math.min(100, Math.round(b.score / sec.points * 100)) : 0;
+    return `<div class="sec-row"><span class="sr-dot" style="background:${sec.color}"></span><span class="sr-name">${sec.name}</span><span class="sr-count">${b.answered}/${b.total} 题</span><span class="sr-bar"><i style="width:${pct}%;background:${sec.color}"></i></span><span class="sr-score">${fmt(b.score)}<em>/${sec.points}</em></span></div>`;
+  }).join('');
+  const wrongCount = ALL_IDS.filter(id => needsReview(QMAP.get(id), getStore().answers[id])).length;
+  const html = `${modalHead(`${ACTIVE_PAPER.name} · 练习小结`, `已答 ${s.answered} / ${CUR_QS.length} 题 · 客观题正确率 ${s.accuracy == null ? '—' : s.accuracy + '%'}`)}
+  <div class="report-top">
+    <div class="score-ring">
+      <svg viewBox="0 0 140 140" aria-hidden="true"><circle class="track" cx="70" cy="70" r="56"></circle><circle class="val" cx="70" cy="70" r="56" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - ratio)).toFixed(1)}"></circle></svg>
+      <div class="score-ring-label"><b>${fmt(s.score)}</b><span>当前得分</span></div>
+    </div>
+    <div class="report-summary">
+      <h3>${s.answered >= CUR_QS.length ? '本套试卷已练完' : '还可以继续练习'}</h3>
+      <p>待巩固 <b>${wrongCount}</b> 道（含部分掌握）　·　待自评主观题 <b>${s.pending}</b> 道</p>
+      <p>${s.pending ? '主观题自评后，得分会更接近真实水平。' : '建议把错题再过一遍，并对照考点速查回顾薄弱环节。'}</p>
+    </div>
+  </div>
+  <div class="sec-rows">${rows}</div>
+  <div class="modal-foot">
+    <button type="button" class="btn ghost" data-action="reset-practice">重置练习</button>
+    ${wrongCount ? `<button type="button" class="btn ghost" data-action="wrong-filter">只练错题</button>` : ''}
+    <button type="button" class="btn primary" data-close>继续查看</button>
+  </div>`;
+  openModal(html, { wide: true });
+}
+
+function openHelp(){
+  const rows = SECTIONS.map(s => {
+    const rule = s.desc.replace(/^.*?分。/, '');
+    return `<tr><td>${s.name}</td><td><b>${s.to - s.from + 1}</b> 题</td><td><b>${s.per}</b> 分</td><td><b>${s.points}</b> 分</td><td>${rule}</td></tr>`;
+  }).join('');
+  openModal(`${modalHead('答题说明', '题型、分值与本页操作')}
+  <div class="modal-body">
+    <table class="help-table"><thead><tr><th>题型</th><th>题量</th><th>每题</th><th>合计</th><th>评分规则</th></tr></thead><tbody>${rows}</tbody></table>
+    <ul class="help-list">
+      <li><b>多套试卷：</b>题库共 ${PAPERS.length} 套模拟卷（每套 ${CUR_QS.length} 题、${totalPoints()} 分），在练习模式顶部切换；每套试卷的作答、考试与成绩独立保存。</li>
+      <li><b>练习模式：</b>单选点击选项即判分；多选、填空选好后点“提交答案”；简答、问答先写要点，再对照参考答案自评（完全掌握 / 基本掌握 / 未掌握）。</li>
+      <li><b>模拟考试：</b>限时 ${EXAM_MINUTES} 分钟，交卷前不显示答案；交卷后客观题自动评分，主观题自评，可查看成绩单与逐题解析。</li>
+      <li><b>答题卡：</b>绿底为答对，红底为答错，黄底为部分掌握，虚线为待自评；可按“错题 / 未答”筛选（“错题”含部分掌握的题目），点击题号即可跳转。</li>
+      <li><b>快捷键：</b><kbd>A</kbd>–<kbd>E</kbd> 或 <kbd>1</kbd>–<kbd>5</kbd> 选择选项，<kbd>Enter</kbd> 提交 / 下一题，<kbd>←</kbd> <kbd>→</kbd> 切换题目。</li>
+      <li><b>记录保存：</b>各套试卷的作答进度自动保存在本机浏览器中，刷新或关闭页面后仍可继续。</li>
+    </ul>
+  </div>
+  <div class="modal-foot"><button type="button" class="btn primary" data-close>知道了</button></div>`, { wide: true });
+}
+
+function openSyllabus(){
+  const html = SYLLABUS.map((g, i) => `<div class="syl-group"><h4><span>${i + 1}</span>${g.title}</h4><ul>${g.items.map(t => `<li>${t}</li>`).join('')}</ul></div>`).join('');
+  openModal(`${modalHead('考点速查', '依据复习提纲整理 · 考前快速过一遍')}<div class="modal-body">${html}</div><div class="modal-foot"><button type="button" class="btn primary" data-close>关闭</button></div>`, { wide: true });
+}
+
+/* ===================== 提示条 ===================== */
+let toastTimer = null;
+function toast(msg){
+  el.toast.textContent = msg;
+  el.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2000);
+}
+
+/* ===================== 事件绑定 ===================== */
+const el = {
+  qCard: $('#qCard'), banner: $('#examBanner'), palette: $('#palette'), legend: $('#paletteLegend'), paperBar: $('#paperBar'),
+  sectionNav: $('#sectionNav'), filterChips: $('#filterChips'), statChips: $('#statChips'),
+  timerChip: $('#timerChip'), ringBar: $('#ringBar'), ringScore: $('#ringScore'), ringSub: $('#ringSub'),
+  pKicker: $('#pKicker'), pSub: $('#pSub'), pBar: $('#pBar'), pMeta: $('#pMeta'),
+  btnPrev: $('#btnPrev'), btnNext: $('#btnNext'), modalRoot: $('#modalRoot'), toast: $('#toast')
+};
+
+el.qCard.addEventListener('click', e => {
+  const opt = e.target.closest('.option');
+  if (opt && !opt.disabled) { handleOption(opt.dataset.opt); return; }
+  if (e.target.closest('#btnSubmit')) { submitCurrent(); return; }
+  if (e.target.closest('#btnReveal')) { revealCurrent(); return; }
+  const g = e.target.closest('[data-grade]');
+  if (g) { gradeCurrent(g.dataset.grade); return; }
+  const actBtn = e.target.closest('[data-act]');
+  if (!actBtn) return;
+  if (actBtn.dataset.act === 'show-all') { state.filter = 'all'; save(); goTo(1); return; }
+  if (actBtn.dataset.act === 'redo') { redoCurrent(); }
+});
+
+el.qCard.addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList.contains('blank-input')) {
+    const q = currentQ(); if (!q || q.type !== 'fill') return;
+    const a = ensureAnswer(q.id);
+    const i = Number(t.dataset.blank);
+    if (!Array.isArray(a.value)) a.value = q.answer.map(() => '');
+    a.value[i] = t.value;
+    save();
+    const btn = $('#btnSubmit');
+    if (btn) btn.disabled = !allBlanksFilled(q, a);
+    if (isExamActive()) { renderTop(); renderSidebar(); }
+  } else if (t.classList.contains('draft')) {
+    const q = currentQ(); if (!q) return;
+    const a = ensureAnswer(q.id);
+    a.value = t.value;
+    save();
+    const wrap = t.closest('.draft-wrap');
+    const cnt = wrap && wrap.querySelector('.draft-hint span:last-child');
+    if (cnt) cnt.textContent = t.value.length + ' 字';
+    if (isExamActive()) { renderTop(); renderSidebar(); }
+  }
+});
+
+el.btnPrev.addEventListener('click', onPrev);
+el.btnNext.addEventListener('click', onNext);
+
+el.paperBar.addEventListener('click', e => {
+  const b = e.target.closest('[data-paper]');
+  if (!b) return;
+  switchPaper(b.dataset.paper);
+});
+
+el.palette.addEventListener('click', e => {
+  const b = e.target.closest('[data-goto]');
+  if (!b) return;
+  state.filter = 'all';
+  goTo(Number(b.dataset.goto));
+});
+
+el.sectionNav.addEventListener('click', e => {
+  const b = e.target.closest('[data-sec]');
+  if (!b) return;
+  const sec = SECTIONS.find(s => s.id === b.dataset.sec);
+  if (!sec) return;
+  state.filter = 'all';
+  goTo(sec.from);
+});
+
+el.filterChips.addEventListener('click', e => {
+  const b = e.target.closest('[data-filter]');
+  if (!b || isExamActive()) return;
+  state.filter = b.dataset.filter;
+  save();
+  closeSidebar();
+  renderAll();
+});
+
+el.banner.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  if (b.dataset.act === 'submit-exam') confirmSubmitExam();
+  else if (b.dataset.act === 'open-report') openReport();
+});
+
+$$('.mode-switch button').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
+
+$('#brandHome').addEventListener('click', e => { e.preventDefault(); state.filter = 'all'; goTo(1); });
+$('#btnReset').addEventListener('click', () => openModal(confirmResetHTML()));
+$('#btnSyllabus').addEventListener('click', openSyllabus);
+$('#btnHelp').addEventListener('click', openHelp);
+$('#btnCard').addEventListener('click', () => document.body.classList.add('sidebar-open'));
+$('#btnCloseSide').addEventListener('click', closeSidebar);
+$('#scrim').addEventListener('click', closeSidebar);
+
+el.modalRoot.addEventListener('click', e => {
+  if (e.target === el.modalRoot && !modalLocked) { closeModal(); return; }
+  if (e.target.closest('[data-close]')) { closeModal(); return; }
+  const gotoBtn = e.target.closest('[data-goto]');
+  if (gotoBtn) { closeModal(); state.filter = 'all'; goTo(Number(gotoBtn.dataset.goto)); return; }
+  const actBtn = e.target.closest('[data-action]');
+  if (!actBtn) return;
+  const act = actBtn.dataset.action;
+  if (act === 'cancel') closeModal();
+  else if (act === 'start-exam') startExam();
+  else if (act === 'reset-confirm') resetCurrent();
+  else if (act === 'submit-exam-confirm') { closeModal(); finalizeExam(false); }
+  else if (act === 'retake-exam') openModal(confirmRetakeHTML());
+  else if (act === 'retake-confirm') startExam();
+  else if (act === 'review-exam') { closeModal(); goTo(1); }
+  else if (act === 'goto-pending') {
+    const id = firstPending();
+    closeModal();
+    if (id) goTo(id); else toast('主观题已全部自评');
+  }
+  else if (act === 'wrong-filter') {
+    closeModal();
+    state.filter = 'wrong';
+    const w = getVisibleIds();
+    if (w.length) goTo(w[0]); else { save(); renderAll(); toast('暂无错题'); }
+  }
+  else if (act === 'reset-practice') openModal(confirmResetPracticeHTML());
+  else if (act === 'reset-practice-confirm') {
+    getPaperState().practice = { answers: {}, current: 1 };
+    state.filter = 'all';
+    save(); closeModal(); renderAll();
+    toast(`已重置${ACTIVE_PAPER.name}练习记录`);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!el.modalRoot.hidden) { if (e.key === 'Escape') closeModal(); return; }
+  const t = e.target;
+  const tag = (t.tagName || '').toLowerCase();
+  const typing = tag === 'input' || tag === 'textarea' || t.isContentEditable;
+  if (typing) {
+    if (e.key === 'Enter' && tag === 'input') {
+      e.preventDefault();
+      if (isExamActive()) return;
+      const q = currentQ(); if (!q || q.type !== 'fill') return;
+      const a = getAnswer(q.id);
+      if (a && !a.submitted) submitCurrent();
+    }
+    return;
+  }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); onPrev(); return; }
+  if (e.key === 'ArrowRight') { e.preventDefault(); onNext(); return; }
+  const q = currentQ(); if (!q) return;
+  const examActive = isExamActive();
+  const a = getAnswer(q.id);
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (examActive) return;
+    if (a && a.submitted) { onNext(); return; }
+    if (q.type === 'multi' || q.type === 'fill') submitCurrent();
+    else if (q.type === 'short' || q.type === 'essay') revealCurrent();
+    return;
+  }
+  let key = null;
+  if (/^[a-eA-E]$/.test(e.key)) key = e.key.toUpperCase();
+  else if (/^[1-5]$/.test(e.key)) key = 'ABCDE'[Number(e.key) - 1];
+  if (!key) return;
+  if (q.type === 'single' || q.type === 'multi') {
+    if (key.charCodeAt(0) - 65 >= q.options.length) return;
+    e.preventDefault();
+    handleOption(key);
+  }
+});
+
+/* ===================== 启动 ===================== */
+if (typeof META !== 'undefined') {
+  if (META.title) document.title = META.title;
+  const t = $('#brandTitle'), seal = $('#brandSeal'), sub = $('#brandSub');
+  if (t && META.title) t.textContent = META.title;
+  if (seal && META.seal) seal.textContent = META.seal;
+  if (sub && META.subtitle) sub.textContent = META.subtitle;
+}
+loadState();
+setActivePaper(state.currentPaper);
+renderAll();
+setInterval(() => {
+  const ex = getPaperState().exam;
+  if (state.mode === 'exam' && !ex.submitted && ex.deadline) {
+    if (Date.now() >= ex.deadline) finalizeExam(true);
+    else updateTimerChip();
+  }
+}, 1000);
+
+})();
+</script>
+</body>
+</html>
