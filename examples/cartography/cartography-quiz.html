@@ -2745,7 +2745,12 @@ const STORE_KEY = (typeof META !== 'undefined' && META.storeKey) || 'quiz-state-
 const EXAM_MINUTES = (typeof META !== 'undefined' && META.examMinutes) || 120;
 /* 题型名称（分节 id）与作答方式（kind）解耦：文档给什么题型，分节就叫什么 id，kind 决定作答与判分方式 */
 const LEGACY_KIND = { single:'single', multi:'multi', fill:'fill', judge:'judge', short:'subjective', essay:'subjective' };
-SECTIONS.forEach(s => { if (!s.kind) s.kind = LEGACY_KIND[s.id] || s.id; });
+const VALID_KINDS = ['single', 'multi', 'judge', 'fill', 'subjective'];
+SECTIONS.forEach(s => {
+  if (!s.kind) s.kind = LEGACY_KIND[s.id] || s.id;
+  /* 兜底：数据未经校验时，未知作答方式按主观题处理，避免整题无法作答 */
+  if (!VALID_KINDS.includes(s.kind)) s.kind = 'subjective';
+});
 function sectionOf(q){
   for (const s of SECTIONS) if (q.id >= s.from && q.id <= s.to) return s;
   return SECTIONS[0];
@@ -3265,7 +3270,7 @@ function renderBanner(){
     b.innerHTML = `${icon('clock')}<span class="grow"><b>模拟考试进行中</b> · 限时 ${EXAM_MINUTES} 分钟，交卷前不显示答案与解析，可随时修改作答。</span><button type="button" class="btn danger sm" data-act="submit-exam">交卷</button>`;
   } else {
     b.className = 'exam-banner done';
-    b.innerHTML = `${icon('flag')}<span class="grow"><b>考试已交卷</b> · 可逐题查看解析，并为简答题、问答题自评得分。</span><button type="button" class="btn ghost sm" data-act="open-report">查看成绩单</button>`;
+    b.innerHTML = `${icon('flag')}<span class="grow"><b>考试已交卷</b> · 可逐题查看解析，并为主观题自评得分。</span><button type="button" class="btn ghost sm" data-act="open-report">查看成绩单</button>`;
   }
 }
 
@@ -3591,8 +3596,8 @@ function modalHead(title, sub){
 function confirmStartExamHTML(){
   return `${modalHead(`${ACTIVE_PAPER.name} · 开始模拟考试`, `限时 ${EXAM_MINUTES} 分钟 · 满分 ${totalPoints()} 分`)}
   <div class="modal-body">
-    <p>${ACTIVE_PAPER.name}（${ACTIVE_PAPER.tag}）按正式考试的题型与分值组卷：${SECTIONS.map(s => `${s.name} ${s.to - s.from + 1} 题（${s.points} 分）`).join('、')}，满分 ${totalPoints()} 分。</p>
-    <p>考试过程中<b>不显示答案与解析</b>；交卷后客观题自动评分，简答题与问答题由你对照参考答案自评。练习模式下的作答记录不受影响。</p>
+    <p>${ACTIVE_PAPER.name}${ACTIVE_PAPER.tag ? `（${ACTIVE_PAPER.tag}）` : ''}按正式考试的题型与分值组卷：${SECTIONS.map(s => `${s.name} ${s.to - s.from + 1} 题（${s.points} 分）`).join('、')}，满分 ${totalPoints()} 分。</p>
+    <p>考试过程中<b>不显示答案与解析</b>；交卷后客观题自动评分，主观题由你对照参考答案自评。练习模式下的作答记录不受影响。</p>
   </div>
   <div class="modal-foot">
     <button type="button" class="btn ghost" data-action="cancel">再想想</button>
@@ -3606,7 +3611,7 @@ function confirmSubmitExam(){
   CUR_QS.forEach(q => { if (!hasValue(q, ex.answers[q.id])) unanswered++; });
   const txt = unanswered ? `还有 <b>${unanswered}</b> 道题未作答，确定现在交卷吗？` : '全部题目均已作答，确定交卷吗？';
   openModal(`${modalHead('交卷确认', '交卷后将显示答案与解析，并自动评阅客观题')}
-  <div class="modal-body"><p>${txt}交卷后不能再修改答案，简答题与问答题可在解析页对照参考答案自评得分。</p></div>
+  <div class="modal-body"><p>${txt}交卷后不能再修改答案，主观题可在解析页对照参考答案自评得分。</p></div>
   <div class="modal-foot">
     <button type="button" class="btn ghost" data-close>继续答题</button>
     <button type="button" class="btn danger" data-action="submit-exam-confirm">确认交卷</button>

@@ -26,6 +26,7 @@ import argparse
 import io
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -73,6 +74,8 @@ def load_preset(name):
         fail('找不到预设 %s（可用：%s，或传入自定义预设 JSON 路径）' % (name, avail))
     with io.open(path, encoding='utf-8') as f:
         preset = json.load(f)
+    if not isinstance(preset, dict) or not isinstance(preset.get('sections'), list) or not preset['sections']:
+        fail('预设 %s 格式不正确：需要包含非空的 sections 数组' % path)
     for s in preset.get('sections', []):
         if not s.get('kind'):
             s['kind'] = LEGACY_KIND.get(s.get('id'), s.get('id'))
@@ -82,6 +85,7 @@ def load_preset(name):
 def parse_structure(spec):
     """把 "single:10:2,judge:10:1,term:5:4" 解析为 SECTIONS。"""
     sections = []
+    seen = set()
     qid = 1
     parts = [p.strip() for p in spec.replace('，', ',').split(',') if p.strip()]
     if not parts:
@@ -90,9 +94,17 @@ def parse_structure(spec):
         f = [x.strip() for x in part.split(':')]
         if len(f) not in (3, 4):
             fail('--structure 片段格式应为 题型:题数:每题分值[:作答方式]，实际为 "%s"' % part)
-        tid, cnt, per = f[0], int(f[1]), num(f[2])
-        if not (tid and tid[0].isalpha()):
-            fail('题型 id "%s" 必须以字母开头' % tid)
+        tid = f[0]
+        if not re.match(r'^[A-Za-z][A-Za-z0-9_-]*$', tid):
+            fail('题型 id "%s" 不合法：只能由字母、数字、-、_ 组成，且必须以英文字母开头（如 single / judge / term / calc / case）' % tid)
+        if tid in seen:
+            fail('题型 id "%s" 重复，请为每种题型使用不同 id' % tid)
+        seen.add(tid)
+        try:
+            cnt = int(f[1])
+            per = num(f[2])
+        except (TypeError, ValueError, OverflowError):
+            fail('题型 "%s" 的题数与分值必须为数字（题数为正整数，分值可为小数），实际为 "%s:%s"' % (tid, f[1], f[2]))
         if cnt < 1 or per <= 0:
             fail('题型 "%s" 的题数与分值必须为正数' % tid)
         defn = TYPE_DEFS.get(tid, {})
@@ -218,6 +230,8 @@ def main():
 
     if args.papers < 1:
         fail('--papers 至少为 1')
+    if args.minutes < 1:
+        fail('--minutes 必须为正整数（分钟）')
 
     if args.structure:
         sections = parse_structure(args.structure)
@@ -235,7 +249,14 @@ def main():
         fail('目标文件已存在：%s（加 --force 覆盖）' % out_path)
 
     seal = args.seal[:1] or '题'
-    store_key = args.store_key or ('quiz-' + os.path.splitext(os.path.basename(out_path))[0])
+    if args.store_key:
+        store_key = args.store_key
+        if not re.match(r'^[A-Za-z0-9_-]+$', store_key):
+            fail('--store-key 只能包含英文字母、数字、-、_，实际为 "%s"' % store_key)
+    else:
+        base = os.path.splitext(os.path.basename(out_path))[0]
+        base = re.sub(r'[^A-Za-z0-9_-]+', '-', base).strip('-_')
+        store_key = 'quiz-' + (base or 'subject')
     subtitle = args.subtitle or ('%d 套%s · 共 %d 题 · 满分 %d 分' % (args.papers, args.paper_prefix, args.papers * total_q, total_pts))
     paper_note = '%d 套%s · 共 %d 题' % (args.papers, args.paper_prefix, args.papers * total_q)
 

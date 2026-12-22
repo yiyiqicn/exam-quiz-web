@@ -16,6 +16,11 @@ let raw;
 try { raw = fs.readFileSync(path.resolve(file), 'utf8'); }
 catch (e) { console.error('无法读取数据文件: ' + e.message); process.exit(1); }
 
+if (/<\/script/i.test(raw)) {
+  console.error('✗ 校验未通过：数据文件中包含 "</script"（会提前结束页面脚本、破坏页面）。请改写为 &lt;/script&gt; 或避免出现该字符串。');
+  process.exit(1);
+}
+
 let DATA;
 try {
   if (/\.json$/i.test(file)) {
@@ -166,9 +171,19 @@ else {
       if (kind === 'subjective') {
         if (!isStr(q.model)) err(`${qat}.model（参考答案，可含 HTML）不能为空`);
         if (!Array.isArray(q.rubric) || !q.rubric.length) err(`${qat}.rubric（评分要点）必须是非空数组`);
-        else q.rubric.forEach((r, i) => {
-          if (!isObj(r) || !isStr(r.s) || !isStr(r.p)) err(`${qat}.rubric[${i}] 必须是 { s: '得分点', p: '评分说明' } 对象`);
-        });
+        else {
+          q.rubric.forEach((r, i) => {
+            if (!isObj(r) || !isStr(r.s) || !isStr(r.p)) err(`${qat}.rubric[${i}] 必须是 { s: '得分点', p: '评分说明' } 对象`);
+          });
+          const nums = q.rubric.map(r => {
+            const m = isObj(r) ? String(r.s == null ? '' : r.s).match(/\d+(?:\.\d+)?/) : null;
+            return m ? parseFloat(m[0]) : NaN;
+          });
+          if (nums.every(n => !isNaN(n))) {
+            const sum = Math.round(nums.reduce((a, b) => a + b, 0) * 100) / 100;
+            if (Math.abs(sum - Number(sec.per)) > 0.01) warn(`${qat} 评分要点分值合计为 ${sum} 分，与每题分值 ${sec.per} 分不一致`);
+          }
+        }
       }
     });
     stats.papers++;

@@ -14,6 +14,7 @@
     - 输出为单文件 HTML，无任何外部依赖，双击即可在浏览器中使用
 """
 import argparse
+import html as html_lib
 import io
 import json
 import os
@@ -101,11 +102,15 @@ def main():
         tmp = None
 
     report = None
-    if not args.skip_validate:
-        report = run_validate(os.path.join(HERE, 'validate.js'), check_path)
-    if tmp and os.path.exists(tmp):
-        os.remove(tmp)
+    try:
+        if not args.skip_validate:
+            report = run_validate(os.path.join(HERE, 'validate.js'), check_path)
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.remove(tmp)
 
+    if '</script' in data_js.lower():
+        fail('数据中包含 "</script"（会提前结束页面脚本、破坏页面）。请改写为 &lt;/script&gt; 或避免出现该字符串。')
     if 'const SYLLABUS' not in data_js:
         data_js = data_js.rstrip() + '\n\nconst SYLLABUS = [];\n'
     if not data_js.endswith('\n'):
@@ -116,7 +121,7 @@ def main():
     seal = str(meta.get('seal') or '题')[:1]
 
     head = io.open(os.path.join(tdir, 'head.html'), encoding='utf-8').read()
-    head = head.replace('{{TITLE}}', title).replace('{{SEAL_URL}}', urllib.parse.quote(seal)).replace('{{SEAL}}', seal)
+    head = head.replace('{{TITLE}}', html_lib.escape(title, quote=True)).replace('{{SEAL_URL}}', urllib.parse.quote(seal)).replace('{{SEAL}}', html_lib.escape(seal))
     engine = io.open(os.path.join(tdir, 'engine.js'), encoding='utf-8').read()
     tail = io.open(os.path.join(tdir, 'tail.html'), encoding='utf-8').read()
     if not engine.endswith('\n'):
