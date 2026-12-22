@@ -2781,7 +2781,7 @@ function setActivePaper(id){
   ALL_IDS = CUR_QS.map(q => q.id);
 }
 function totalPoints(){ return CUR_QS.reduce((a, q) => a + q.points, 0); }
-function objPoints(){ return CUR_QS.filter(q => q.type === 'single' || q.type === 'multi' || q.type === 'fill').reduce((a, q) => a + q.points, 0); }
+function objPoints(){ return CUR_QS.filter(q => q.secKind !== 'subjective').reduce((a, q) => a + q.points, 0); }
 
 function icon(name, cls){
   return `<svg class="ico${cls ? ' ' + cls : ''}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
@@ -3669,8 +3669,8 @@ function openReport(bannerText){
     </div>`;
   }).join('');
   const wrongIds = ALL_IDS.filter(id => needsReview(QMAP.get(id), ex.answers[id]));
-  const objScore = s.bySec.single.score + s.bySec.multi.score + s.bySec.fill.score;
-  const subjScore = s.bySec.short.score + s.bySec.essay.score;
+  const objScore = SECTIONS.reduce((a, sec) => a + (sec.kind !== 'subjective' ? s.bySec[sec.id].score : 0), 0);
+  const subjScore = SECTIONS.reduce((a, sec) => a + (sec.kind === 'subjective' ? s.bySec[sec.id].score : 0), 0);
   let html = `${modalHead(`${ACTIVE_PAPER.name} · 模拟考试成绩单`, (bannerText ? bannerText + ' · ' : '') + '提交时间 ' + fmtTime(ex.submittedAt))}
   <div class="report-top">
     <div class="score-ring">
@@ -3738,7 +3738,7 @@ function openHelp(){
     <table class="help-table"><thead><tr><th>题型</th><th>题量</th><th>每题</th><th>合计</th><th>评分规则</th></tr></thead><tbody>${rows}</tbody></table>
     <ul class="help-list">
       <li><b>多套试卷：</b>题库共 ${PAPERS.length} 套模拟卷（每套 ${CUR_QS.length} 题、${totalPoints()} 分），在练习模式顶部切换；每套试卷的作答、考试与成绩独立保存。</li>
-      <li><b>练习模式：</b>单选点击选项即判分；多选、填空选好后点“提交答案”；简答、问答先写要点，再对照参考答案自评（完全掌握 / 基本掌握 / 未掌握）。</li>
+      <li><b>练习模式：</b>单选、判断点击选项即判分；多选、填空选好后点“提交答案”；主观题（名词解释、简答、论述等）先写要点，再对照参考答案自评（完全掌握 / 基本掌握 / 未掌握）。</li>
       <li><b>模拟考试：</b>限时 ${EXAM_MINUTES} 分钟，交卷前不显示答案；交卷后客观题自动评分，主观题自评，可查看成绩单与逐题解析。</li>
       <li><b>答题卡：</b>绿底为答对，红底为答错，黄底为部分掌握，虚线为待自评；可按“错题 / 未答”筛选（“错题”含部分掌握的题目），点击题号即可跳转。</li>
       <li><b>快捷键：</b><kbd>A</kbd>–<kbd>E</kbd> 或 <kbd>1</kbd>–<kbd>5</kbd> 选择选项，<kbd>Enter</kbd> 提交 / 下一题，<kbd>←</kbd> <kbd>→</kbd> 切换题目。</li>
